@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-db
+  namespace: 3-tier-app-eks
+  labels:
+    service: database
+spec:
+  type: ExternalName
+  # Reemplazar por el output `rds_endpoint` de Terraform (ej: three-tier-eks-cluster-postgres.xxxx.eu-west-1.rds.amazonaws.com)
+  externalName: REPLACE_WITH_RDS_ENDPOINT
+  ports:
+    - name: postgres
+      port: 5432

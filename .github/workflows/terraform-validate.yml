@@ -1,0 +1,89 @@
+name: Terraform & K8s Validate
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "terraform/**"
+      - "k8s/**"
+      - ".github/workflows/terraform-validate.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "terraform/**"
+      - "k8s/**"
+      - ".github/workflows/terraform-validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-validate:
+    name: Terraform (fmt, validate & tflint)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init (no backend)
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: "v0.53.0"
+
+      - name: Run TFLint
+        run: |
+          tflint --init
+          tflint --format=compact
+
+  k8s-validate:
+    name: Kubernetes Manifests (kubeconform)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar -xz -C /usr/local/bin kubeconform
+
+      - name: Validate k8s/ manifests
+        run: |
+          kubeconform -strict -summary -ignore-missing-schemas k8s/*.yaml
+
+  iac-security-scan:
+    name: Security Scan (Trivy IaC)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Trivy config scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "config"
+          scan-ref: "."
+          format: "table"
+          severity: "HIGH,CRITICAL"
+          # Cambiar a "1" cuando quieras bloquear PRs por hallazgos HIGH/CRITICAL
+          exit-code: "0"
