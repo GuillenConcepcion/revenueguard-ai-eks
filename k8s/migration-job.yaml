@@ -1,16 +1,16 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: db-migration
+  name: etl-rfm-load
   namespace: 3-tier-app-eks
   labels:
-    app: db-migration
+    app: etl-rfm-load
 spec:
   backoffLimit: 3
   template:
     metadata:
       labels:
-        app: db-migration
+        app: etl-rfm-load
     spec:
       restartPolicy: OnFailure
       initContainers:
@@ -25,12 +25,11 @@ spec:
             capabilities:
               drop: ["ALL"]
       containers:
-        - name: migrate
-          # Recomendado en prod: fijar un tag inmutable o digest sha256
-          image: livingdevopswithakhilesh/devopsdozo:backend-latest
+        - name: etl
+          # Reemplazar por tu imagen en ECR con tag inmutable (ej. <account>.dkr.ecr.eu-west-1.amazonaws.com/churn-etl:v1.0.0)
+          image: REPLACE_WITH_ECR_REPO/churn-etl:v1.0.0
           imagePullPolicy: IfNotPresent
-          # Ajustar el comando al entrypoint real de migraciones (sin `|| true` para no ocultar fallos)
-          command: ["sh", "-c", "flask db upgrade"]
+          command: ["python", "etl_pipeline.py"]
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -41,20 +40,10 @@ spec:
                 secretKeyRef:
                   name: db-secrets
                   key: DATABASE_URL
-            - name: SECRET_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: db-secrets
-                  key: SECRET_KEY
-            - name: FLASK_DEBUG
-              valueFrom:
-                configMapKeyRef:
-                  name: app-config
-                  key: FLASK_DEBUG
           resources:
             requests:
-              memory: "128Mi"
+              memory: "256Mi"
               cpu: "100m"
             limits:
-              memory: "256Mi"
-              cpu: "300m"
+              memory: "512Mi"
+              cpu: "500m"

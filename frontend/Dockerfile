@@ -1,33 +1,16 @@
-# Build stage
-FROM node:20-alpine as build
+FROM python:3.11-slim
 
-# Set working directory
 WORKDIR /app
 
-# Copy package files
-COPY package*.json ./
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Install dependencies and the missing tailwind forms plugin
-RUN npm install
-RUN npm install @tailwindcss/forms
+COPY app.py .
 
-# Copy source code
-COPY . .
+# Usuario no-root por seguridad en producción
+RUN useradd --create-home appuser && chown -R appuser:appuser /app
+USER appuser
 
-# Build the application
-RUN npm run build
+EXPOSE 8501
 
-# Production stage
-FROM nginx:alpine
-
-# Copy built assets from build stage
-COPY --from=build /app/build /usr/share/nginx/html
-
-# Copy nginx configuration
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Expose port
-EXPOSE 80
-
-# Start nginx
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]

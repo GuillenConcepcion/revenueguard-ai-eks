@@ -1,0 +1,2501 @@
+customer_id,tenure_months,contract_type,internet_service,monthly_charges,total_charges,discount_pct,support_tickets_90d,recency_days,frequency_orders_12m,autopay_enabled,churned
+CUST-00001,7,Month-to-Month,Fiber Optic,111.79,719.24,0,2,45,4,False,1
+CUST-00002,56,Month-to-Month,DSL,56.22,3152.28,0,3,11,8,True,0
+CUST-00003,48,Month-to-Month,Fiber Optic,80.26,3096.79,20,1,1,13,True,0
+CUST-00004,32,One Year,DSL,60.61,1970.42,0,2,28,10,True,0
+CUST-00005,32,Month-to-Month,Fiber Optic,89.54,2419.92,15,0,18,16,False,0
+CUST-00006,62,Two Year,Fiber Optic,117.17,7268.57,0,0,20,13,False,0
+CUST-00007,7,One Year,Fiber Optic,91.31,591.54,10,4,74,7,False,1
+CUST-00008,51,Two Year,Fiber Optic,91.94,4425.1,5,1,1,12,True,0
+CUST-00009,15,One Year,None,34.38,538.58,0,1,14,5,False,0
+CUST-00010,7,Two Year,Fiber Optic,103.08,728.42,0,2,2,8,True,0
+CUST-00011,38,Month-to-Month,None,42.25,1590.36,0,7,1,11,False,1
+CUST-00012,71,Month-to-Month,Fiber Optic,71.44,4314.94,15,4,8,14,True,0
+CUST-00013,53,Month-to-Month,Fiber Optic,82.36,3925.09,10,2,48,10,True,0
+CUST-00014,55,Two Year,Fiber Optic,102.64,5664.7,0,0,21,16,False,0
+CUST-00015,52,One Year,Fiber Optic,85.93,4235.93,5,0,40,15,True,0
+CUST-00016,57,Two Year,DSL,63.16,3605.8,0,1,13,8,False,0
+CUST-00017,37,Month-to-Month,DSL,45.1,1486.31,10,0,15,8,True,1
+CUST-00018,10,Two Year,Fiber Optic,105.66,874.66,15,1,12,10,False,0
+CUST-00019,61,Month-to-Month,DSL,94.36,4609.06,20,0,35,9,True,0
+CUST-00020,33,Month-to-Month,DSL,61.64,1604.88,20,0,20,13,True,0
+CUST-00021,37,Two Year,None,27.13,1023.82,0,0,28,8,False,0
+CUST-00022,27,Month-to-Month,None,35.46,972.23,0,0,16,11,True,0
+CUST-00023,14,Month-to-Month,DSL,51.8,561.03,20,3,3,11,False,0
+CUST-00024,67,One Year,DSL,46.47,3118.83,0,0,4,7,True,0
+CUST-00025,57,Month-to-Month,DSL,83.24,4725.44,0,2,1,10,True,0
+CUST-00026,47,Month-to-Month,DSL,70.8,3287.49,0,1,15,9,False,0
+CUST-00027,29,Month-to-Month,DSL,62.15,1517.07,15,1,8,6,True,0
+CUST-00028,60,Month-to-Month,Fiber Optic,95.28,5143.86,10,2,72,7,False,1
+CUST-00029,40,Two Year,DSL,54.27,1641.14,25,1,14,17,False,0
+CUST-00030,32,One Year,None,18.0,579.74,0,0,6,12,True,0
+CUST-00031,33,Month-to-Month,Fiber Optic,58.19,1942.96,0,4,4,13,False,0
+CUST-00032,17,Month-to-Month,None,27.24,438.55,0,4,5,10,True,0
+CUST-00033,7,Month-to-Month,None,24.11,134.04,15,2,10,5,True,0
+CUST-00034,40,One Year,Fiber Optic,88.51,3581.51,0,2,9,8,True,1
+CUST-00035,64,Two Year,DSL,62.12,3132.27,20,1,20,11,False,0
+CUST-00036,5,Two Year,None,21.6,91.3,5,2,4,9,False,0
+CUST-00037,62,Month-to-Month,None,32.29,1674.9,15,2,9,14,False,0
+CUST-00038,60,Month-to-Month,Fiber Optic,92.77,4726.39,15,3,54,12,False,0
+CUST-00039,20,Month-to-Month,Fiber Optic,72.18,1360.56,5,0,5,9,True,0
+CUST-00040,46,One Year,DSL,43.24,1805.19,10,1,1,13,False,0
+CUST-00041,12,Month-to-Month,Fiber Optic,86.18,1040.55,0,2,62,6,False,1
+CUST-00042,55,One Year,Fiber Optic,107.65,5000.0,15,2,9,12,False,0
+CUST-00043,51,One Year,Fiber Optic,97.59,4215.82,15,1,25,17,False,0
+CUST-00044,26,Month-to-Month,Fiber Optic,76.56,1891.03,5,3,21,10,False,1
+CUST-00045,5,Month-to-Month,DSL,72.65,381.73,0,3,31,2,True,1
+CUST-00046,70,Month-to-Month,DSL,52.51,2817.6,25,1,120,8,False,0
+CUST-00047,33,Month-to-Month,DSL,53.07,1418.62,20,1,16,18,False,0
+CUST-00048,65,Month-to-Month,DSL,53.52,3105.61,10,1,39,11,False,1
+CUST-00049,49,One Year,Fiber Optic,89.25,3277.59,25,1,14,9,True,0
+CUST-00050,57,Month-to-Month,Fiber Optic,84.75,4593.74,5,2,37,12,False,0
+CUST-00051,55,Month-to-Month,Fiber Optic,85.74,4702.72,0,0,5,8,True,0
+CUST-00052,15,One Year,Fiber Optic,85.2,1225.86,5,2,120,14,False,0
+CUST-00053,27,One Year,Fiber Optic,88.36,2328.94,0,1,6,17,False,0
+CUST-00054,34,Month-to-Month,Fiber Optic,96.64,3135.3,5,1,15,15,True,0
+CUST-00055,36,Two Year,Fiber Optic,90.39,2916.73,10,0,8,7,False,0
+CUST-00056,4,Two Year,Fiber Optic,83.45,331.06,0,0,5,7,True,0
+CUST-00057,40,One Year,DSL,68.98,2795.84,0,2,31,9,False,0
+CUST-00058,12,One Year,DSL,56.22,575.64,10,0,1,6,False,0
+CUST-00059,54,Month-to-Month,None,31.85,1468.73,15,1,43,13,True,0
+CUST-00060,50,Two Year,DSL,58.21,2202.72,25,2,57,5,False,0
+CUST-00061,67,Month-to-Month,DSL,65.03,4361.27,0,2,20,13,True,0
+CUST-00062,54,Two Year,Fiber Optic,70.36,3189.17,15,0,1,9,False,0
+CUST-00063,27,One Year,DSL,65.48,1801.72,0,2,20,9,False,0
+CUST-00064,70,Month-to-Month,Fiber Optic,66.57,4654.62,0,4,3,13,True,0
+CUST-00065,30,Month-to-Month,Fiber Optic,82.47,2213.5,10,2,18,9,False,0
+CUST-00066,24,One Year,Fiber Optic,72.8,1739.44,0,0,11,10,False,1
+CUST-00067,66,One Year,Fiber Optic,123.01,6891.31,15,1,57,11,False,0
+CUST-00068,27,Month-to-Month,Fiber Optic,79.95,2128.9,0,5,57,6,False,1
+CUST-00069,6,One Year,DSL,47.99,292.06,0,0,34,4,False,0
+CUST-00070,34,Two Year,None,25.24,800.32,5,2,12,9,False,0
+CUST-00071,58,Month-to-Month,DSL,49.83,2906.91,0,2,15,6,True,0
+CUST-00072,14,Month-to-Month,DSL,61.08,868.06,0,1,12,7,True,0
+CUST-00073,34,Month-to-Month,DSL,64.24,2224.8,0,3,9,10,False,0
+CUST-00074,10,Two Year,Fiber Optic,31.53,310.01,0,0,3,7,True,0
+CUST-00075,50,Month-to-Month,DSL,51.95,2187.79,15,2,26,6,False,0
+CUST-00076,35,Two Year,DSL,60.92,2095.46,0,2,4,9,True,0
+CUST-00077,24,Month-to-Month,Fiber Optic,104.62,2314.63,10,5,22,16,False,1
+CUST-00078,17,One Year,Fiber Optic,108.94,1775.93,5,2,94,14,False,0
+CUST-00079,41,Month-to-Month,None,29.37,1126.65,5,2,15,17,True,0
+CUST-00080,49,Month-to-Month,DSL,49.32,2338.17,5,2,8,8,True,0
+CUST-00081,68,Two Year,Fiber Optic,70.37,4340.55,10,0,37,16,True,0
+CUST-00082,32,Month-to-Month,DSL,62.71,1671.93,15,3,48,14,False,1
+CUST-00083,12,One Year,Fiber Optic,78.84,927.24,0,0,1,4,False,0
+CUST-00084,60,Two Year,Fiber Optic,69.04,3517.73,15,2,1,8,False,0
+CUST-00085,46,Two Year,Fiber Optic,85.03,3884.63,0,3,101,11,False,1
+CUST-00086,51,Two Year,Fiber Optic,110.41,5346.95,5,0,8,10,True,0
+CUST-00087,8,Month-to-Month,DSL,38.11,307.44,5,2,23,7,True,0
+CUST-00088,23,One Year,Fiber Optic,111.94,2540.29,0,1,1,9,True,0
+CUST-00089,56,Two Year,DSL,52.98,2974.21,0,2,3,12,True,0
+CUST-00090,60,Month-to-Month,Fiber Optic,104.77,6315.41,0,2,5,6,False,1
+CUST-00091,32,Month-to-Month,DSL,53.83,1732.57,0,0,18,11,False,1
+CUST-00092,58,Two Year,DSL,77.98,4294.81,5,3,4,12,False,0
+CUST-00093,61,Month-to-Month,DSL,41.46,2512.36,0,3,8,19,False,0
+CUST-00094,28,One Year,DSL,54.61,1320.49,15,2,22,14,True,0
+CUST-00095,65,Two Year,None,20.71,1047.5,20,0,42,12,True,0
+CUST-00096,21,One Year,DSL,62.9,1326.97,0,0,17,14,False,0
+CUST-00097,18,Month-to-Month,DSL,53.59,965.26,0,3,15,11,False,1
+CUST-00098,50,Month-to-Month,DSL,56.12,2834.14,0,5,26,13,False,0
+CUST-00099,46,Month-to-Month,Fiber Optic,78.66,2880.12,20,4,36,6,False,0
+CUST-00100,11,Month-to-Month,Fiber Optic,58.64,632.6,0,5,10,4,False,1
+CUST-00101,60,Two Year,Fiber Optic,95.99,5728.35,0,0,10,6,False,0
+CUST-00102,15,Two Year,Fiber Optic,82.7,941.31,25,1,43,13,False,0
+CUST-00103,58,Month-to-Month,Fiber Optic,85.9,4722.49,5,0,17,13,False,0
+CUST-00104,1,Month-to-Month,Fiber Optic,96.9,75.35,0,2,15,4,True,1
+CUST-00105,58,Two Year,DSL,41.13,1889.26,20,0,17,14,True,0
+CUST-00106,57,Month-to-Month,Fiber Optic,83.7,3830.15,20,4,3,19,False,0
+CUST-00107,57,One Year,DSL,47.1,2522.89,5,0,27,6,True,0
+CUST-00108,48,Month-to-Month,Fiber Optic,111.52,5327.61,0,1,78,14,False,1
+CUST-00109,34,One Year,DSL,51.9,1698.78,5,0,13,13,False,0
+CUST-00110,51,Month-to-Month,Fiber Optic,68.23,3475.58,0,3,31,16,False,0
+CUST-00111,20,One Year,Fiber Optic,68.87,1332.42,5,1,17,7,True,0
+CUST-00112,57,Month-to-Month,Fiber Optic,90.23,5134.13,0,3,42,11,False,1
+CUST-00113,41,One Year,DSL,43.56,1607.34,10,2,3,10,False,0
+CUST-00114,34,Month-to-Month,Fiber Optic,63.0,1931.71,10,4,8,10,True,1
+CUST-00115,37,Month-to-Month,None,26.94,782.27,25,2,63,8,False,1
+CUST-00116,41,One Year,Fiber Optic,98.95,3481.05,15,0,18,9,True,0
+CUST-00117,3,Month-to-Month,DSL,56.46,198.21,0,3,1,7,True,1
+CUST-00118,11,Month-to-Month,Fiber Optic,92.7,1003.98,0,1,1,6,True,0
+CUST-00119,18,Month-to-Month,DSL,47.02,779.37,5,1,22,8,False,0
+CUST-00120,9,Month-to-Month,Fiber Optic,97.64,897.78,0,2,20,7,False,1
+CUST-00121,32,Month-to-Month,Fiber Optic,97.68,3160.18,0,1,5,7,False,1
+CUST-00122,49,Two Year,Fiber Optic,46.31,2071.34,10,2,7,9,True,0
+CUST-00123,48,Month-to-Month,Fiber Optic,84.15,4039.53,0,3,11,9,False,0
+CUST-00124,34,Two Year,Fiber Optic,96.29,3292.06,0,1,15,14,False,1
+CUST-00125,62,Two Year,None,39.39,2338.71,5,1,3,8,True,0
+CUST-00126,41,Month-to-Month,Fiber Optic,88.58,2727.56,25,1,11,10,True,0
+CUST-00127,6,One Year,Fiber Optic,100.01,544.86,10,0,23,6,True,0
+CUST-00128,56,Two Year,None,31.76,1781.01,0,0,3,10,False,0
+CUST-00129,42,One Year,Fiber Optic,112.13,4454.28,5,0,5,13,True,0
+CUST-00130,46,Month-to-Month,Fiber Optic,106.03,3884.75,20,2,74,15,False,1
+CUST-00131,41,Month-to-Month,DSL,40.2,1630.66,0,3,16,11,False,0
+CUST-00132,40,Month-to-Month,None,38.75,1355.02,10,5,11,10,False,1
+CUST-00133,7,One Year,DSL,58.65,373.07,10,3,53,7,False,0
+CUST-00134,41,Two Year,Fiber Optic,82.78,3053.57,10,1,3,12,False,0
+CUST-00135,58,Two Year,None,28.7,1683.65,0,0,9,9,True,0
+CUST-00136,22,Month-to-Month,Fiber Optic,91.54,1642.62,20,1,65,11,False,1
+CUST-00137,44,One Year,None,36.4,1634.71,0,2,6,12,True,0
+CUST-00138,3,Month-to-Month,None,33.18,135.0,0,1,4,12,True,0
+CUST-00139,26,Two Year,None,18.0,449.07,0,2,11,7,False,0
+CUST-00140,32,Month-to-Month,Fiber Optic,87.58,2626.63,5,4,5,12,True,0
+CUST-00141,71,Two Year,Fiber Optic,124.49,8862.06,0,0,4,13,True,0
+CUST-00142,16,Two Year,DSL,56.87,807.99,15,1,90,5,False,0
+CUST-00143,20,Month-to-Month,DSL,64.62,1137.44,15,3,4,10,True,1
+CUST-00144,30,Month-to-Month,DSL,51.24,1549.32,0,4,9,11,True,1
+CUST-00145,72,Two Year,None,34.84,2082.29,15,2,42,11,False,0
+CUST-00146,62,Month-to-Month,DSL,63.18,2947.01,25,4,8,10,False,0
+CUST-00147,3,One Year,Fiber Optic,72.84,232.41,0,1,41,4,False,1
+CUST-00148,17,Two Year,Fiber Optic,83.23,1304.72,10,0,32,11,True,0
+CUST-00149,60,One Year,Fiber Optic,85.42,3879.64,25,2,17,11,False,0
+CUST-00150,5,Month-to-Month,Fiber Optic,80.83,366.27,15,1,32,4,False,1
+CUST-00151,62,Month-to-Month,Fiber Optic,100.98,5933.04,5,2,16,11,True,0
+CUST-00152,21,Month-to-Month,DSL,51.27,835.61,20,5,9,11,True,0
+CUST-00153,67,Two Year,DSL,57.42,3475.78,10,0,3,12,True,0
+CUST-00154,22,Month-to-Month,DSL,50.86,1099.11,0,3,108,10,False,1
+CUST-00155,32,Month-to-Month,Fiber Optic,107.24,3468.56,0,1,4,7,True,1
+CUST-00156,48,Month-to-Month,DSL,59.17,2655.54,5,2,25,10,False,0
+CUST-00157,10,Two Year,DSL,52.94,543.57,0,2,35,9,False,0
+CUST-00158,41,Month-to-Month,None,18.35,760.34,0,1,7,11,True,0
+CUST-00159,37,Two Year,DSL,45.88,1692.39,0,0,27,7,False,0
+CUST-00160,57,One Year,DSL,44.15,2115.94,15,1,12,7,True,0
+CUST-00161,72,Two Year,DSL,58.73,3754.16,10,0,5,14,True,0
+CUST-00162,48,Two Year,Fiber Optic,80.37,3844.47,0,1,10,7,False,0
+CUST-00163,30,Two Year,None,22.86,672.95,0,0,1,11,True,0
+CUST-00164,30,Two Year,Fiber Optic,97.17,2942.89,0,3,47,13,False,0
+CUST-00165,31,Month-to-Month,Fiber Optic,80.36,2471.59,0,1,109,9,False,1
+CUST-00166,59,Two Year,Fiber Optic,79.47,4231.18,10,1,15,11,True,0
+CUST-00167,24,One Year,DSL,61.6,1446.09,0,1,21,16,True,0
+CUST-00168,13,One Year,DSL,65.64,652.0,25,1,13,8,True,0
+CUST-00169,25,Two Year,DSL,84.22,2049.56,0,0,18,9,False,0
+CUST-00170,2,Two Year,Fiber Optic,89.45,231.28,0,1,19,6,False,0
+CUST-00171,8,One Year,Fiber Optic,76.16,514.36,15,0,1,9,True,0
+CUST-00172,7,Month-to-Month,None,24.54,101.92,0,0,32,8,False,1
+CUST-00173,56,Month-to-Month,Fiber Optic,78.64,4385.9,0,3,9,13,False,1
+CUST-00174,53,Month-to-Month,None,32.34,1692.13,0,1,54,15,False,0
+CUST-00175,51,Month-to-Month,Fiber Optic,110.46,5053.72,10,5,11,9,True,1
+CUST-00176,34,Month-to-Month,DSL,49.27,1666.06,0,2,4,10,True,0
+CUST-00177,52,Month-to-Month,DSL,54.11,2375.1,15,0,4,4,True,0
+CUST-00178,12,Month-to-Month,None,29.51,298.3,10,3,1,6,True,0
+CUST-00179,65,Two Year,Fiber Optic,94.2,5175.58,15,1,29,11,False,0
+CUST-00180,37,Month-to-Month,None,26.33,897.33,10,2,6,11,True,0
+CUST-00181,68,Two Year,DSL,84.01,4885.81,15,1,1,12,True,0
+CUST-00182,11,One Year,DSL,61.75,604.96,10,1,1,5,True,0
+CUST-00183,36,Month-to-Month,DSL,63.45,2169.55,5,1,12,11,True,0
+CUST-00184,51,Month-to-Month,Fiber Optic,77.4,3524.5,10,1,17,11,False,0
+CUST-00185,36,Month-to-Month,DSL,63.59,2062.09,10,1,10,8,False,0
+CUST-00186,33,Two Year,Fiber Optic,69.03,2283.74,0,2,2,7,True,0
+CUST-00187,12,Month-to-Month,Fiber Optic,98.66,1060.04,10,0,19,6,False,1
+CUST-00188,28,Month-to-Month,DSL,59.26,1669.18,0,0,6,6,True,1
+CUST-00189,18,Two Year,DSL,30.75,533.54,5,0,10,4,False,0
+CUST-00190,22,Two Year,Fiber Optic,85.66,1858.17,0,1,4,10,False,0
+CUST-00191,50,Month-to-Month,Fiber Optic,83.98,4228.83,0,2,64,8,False,1
+CUST-00192,46,Month-to-Month,Fiber Optic,74.11,3403.87,0,1,77,3,False,1
+CUST-00193,44,Month-to-Month,Fiber Optic,100.65,4470.49,0,1,16,15,False,1
+CUST-00194,27,Month-to-Month,DSL,46.05,1253.86,0,0,21,11,False,0
+CUST-00195,70,Month-to-Month,Fiber Optic,79.09,5585.57,0,0,9,8,True,0
+CUST-00196,7,One Year,None,40.18,296.58,5,0,13,11,True,0
+CUST-00197,25,Two Year,Fiber Optic,94.91,2378.43,0,1,1,11,False,0
+CUST-00198,9,One Year,Fiber Optic,88.13,576.8,25,2,65,9,False,1
+CUST-00199,25,One Year,None,29.33,605.72,15,1,33,11,False,0
+CUST-00200,70,Month-to-Month,Fiber Optic,67.17,4715.23,0,2,16,14,False,0
+CUST-00201,27,Two Year,Fiber Optic,75.5,2042.08,0,0,8,7,True,0
+CUST-00202,66,One Year,None,24.83,1624.05,0,0,4,12,True,0
+CUST-00203,36,Two Year,None,36.68,1341.31,0,2,14,16,False,0
+CUST-00204,51,Two Year,DSL,43.2,2094.01,5,3,20,17,True,0
+CUST-00205,33,Month-to-Month,Fiber Optic,87.52,2620.32,10,2,21,15,False,0
+CUST-00206,20,Month-to-Month,DSL,48.3,845.01,10,1,6,8,False,1
+CUST-00207,56,Month-to-Month,None,30.03,1706.67,0,0,36,10,False,0
+CUST-00208,70,Month-to-Month,None,27.33,1734.31,10,2,71,15,False,0
+CUST-00209,19,Two Year,Fiber Optic,119.53,2301.01,0,0,1,17,False,0
+CUST-00210,57,Month-to-Month,Fiber Optic,76.82,3746.36,15,0,1,11,False,0
+CUST-00211,19,Two Year,Fiber Optic,101.82,1448.81,25,3,27,8,True,0
+CUST-00212,52,One Year,Fiber Optic,80.32,4172.51,0,1,8,7,False,0
+CUST-00213,57,Month-to-Month,DSL,36.63,1819.3,15,3,21,9,False,0
+CUST-00214,33,Month-to-Month,Fiber Optic,107.43,3006.15,15,3,12,9,True,0
+CUST-00215,54,One Year,Fiber Optic,82.46,4248.91,5,2,15,10,False,0
+CUST-00216,20,One Year,Fiber Optic,76.96,1529.67,0,1,26,10,False,1
+CUST-00217,6,Month-to-Month,DSL,51.93,218.3,15,1,5,8,True,0
+CUST-00218,7,Month-to-Month,Fiber Optic,88.73,590.43,0,0,64,7,False,1
+CUST-00219,33,One Year,Fiber Optic,105.46,3490.33,0,1,3,12,False,1
+CUST-00220,65,Month-to-Month,Fiber Optic,77.04,4524.37,10,1,22,18,False,0
+CUST-00221,10,Two Year,None,33.45,344.73,0,3,17,5,True,0
+CUST-00222,33,Month-to-Month,Fiber Optic,92.38,3077.19,0,1,21,12,False,1
+CUST-00223,51,Month-to-Month,DSL,37.54,1445.69,25,1,14,16,False,0
+CUST-00224,15,Month-to-Month,Fiber Optic,90.11,1332.27,0,5,17,8,False,1
+CUST-00225,52,Month-to-Month,Fiber Optic,79.91,3962.41,5,1,2,11,True,1
+CUST-00226,23,Month-to-Month,Fiber Optic,87.97,1825.22,10,4,7,10,True,1
+CUST-00227,59,Month-to-Month,Fiber Optic,80.92,4759.89,0,1,20,13,False,0
+CUST-00228,42,Two Year,Fiber Optic,103.35,3918.44,10,0,33,7,True,0
+CUST-00229,40,Month-to-Month,DSL,49.87,1797.3,10,5,12,8,True,1
+CUST-00230,13,Month-to-Month,DSL,51.24,617.69,5,3,12,6,True,1
+CUST-00231,34,Month-to-Month,Fiber Optic,61.13,1970.05,5,2,4,8,False,0
+CUST-00232,62,Month-to-Month,Fiber Optic,60.37,3029.69,20,2,81,17,False,0
+CUST-00233,2,One Year,DSL,78.33,159.85,20,0,7,7,False,1
+CUST-00234,55,Month-to-Month,Fiber Optic,69.58,3831.6,0,6,19,11,False,0
+CUST-00235,36,One Year,Fiber Optic,92.8,3342.23,0,0,5,15,False,0
+CUST-00236,52,Month-to-Month,Fiber Optic,90.19,4419.56,5,2,19,11,False,0
+CUST-00237,48,Two Year,Fiber Optic,86.96,3382.25,20,1,10,12,True,0
+CUST-00238,32,Month-to-Month,Fiber Optic,95.01,2610.18,15,2,54,13,False,0
+CUST-00239,23,Two Year,None,26.13,619.79,0,2,12,10,True,0
+CUST-00240,46,Month-to-Month,None,23.0,789.53,20,4,1,15,False,0
+CUST-00241,11,Month-to-Month,None,25.86,285.48,0,2,1,4,True,0
+CUST-00242,43,Two Year,Fiber Optic,94.8,4073.22,0,2,117,13,False,0
+CUST-00243,7,One Year,Fiber Optic,114.24,736.78,10,1,7,4,False,0
+CUST-00244,47,Two Year,Fiber Optic,114.98,5392.78,0,2,3,12,True,0
+CUST-00245,46,Month-to-Month,Fiber Optic,66.19,2734.47,10,1,61,16,False,0
+CUST-00246,7,One Year,Fiber Optic,82.4,592.29,0,0,3,8,True,0
+CUST-00247,55,Two Year,Fiber Optic,62.94,2923.11,15,0,1,7,True,0
+CUST-00248,30,One Year,Fiber Optic,112.32,2681.33,20,3,43,13,False,1
+CUST-00249,57,Month-to-Month,Fiber Optic,104.21,5944.8,0,1,29,15,True,0
+CUST-00250,3,One Year,Fiber Optic,93.61,300.25,5,0,4,4,False,0
+CUST-00251,13,One Year,DSL,73.69,882.38,10,0,13,12,False,0
+CUST-00252,36,Two Year,Fiber Optic,110.09,3990.13,0,1,14,18,True,0
+CUST-00253,14,Month-to-Month,None,34.98,417.84,15,3,10,12,False,0
+CUST-00254,24,Month-to-Month,Fiber Optic,106.53,2466.26,5,3,37,8,False,1
+CUST-00255,48,Two Year,DSL,41.49,1947.99,0,1,16,8,False,0
+CUST-00256,11,Month-to-Month,Fiber Optic,82.41,821.09,15,4,4,9,True,0
+CUST-00257,49,One Year,DSL,67.58,3365.21,0,1,26,13,False,1
+CUST-00258,8,Month-to-Month,Fiber Optic,101.06,819.9,0,1,84,5,True,0
+CUST-00259,13,Month-to-Month,Fiber Optic,84.95,1125.16,0,1,25,15,False,1
+CUST-00260,43,One Year,DSL,26.29,959.95,15,1,35,11,False,0
+CUST-00261,58,Month-to-Month,Fiber Optic,106.13,4919.19,20,1,2,14,False,0
+CUST-00262,13,Month-to-Month,Fiber Optic,114.63,1474.92,0,2,4,12,True,0
+CUST-00263,22,One Year,None,23.14,507.85,0,3,31,9,True,0
+CUST-00264,67,One Year,Fiber Optic,83.79,5627.83,0,3,15,11,False,0
+CUST-00265,72,Two Year,DSL,44.76,2910.95,10,0,2,12,True,0
+CUST-00266,42,Month-to-Month,DSL,69.37,2963.21,0,0,13,14,False,0
+CUST-00267,33,Month-to-Month,Fiber Optic,79.64,2630.63,0,1,1,14,False,0
+CUST-00268,25,Two Year,Fiber Optic,118.14,2916.28,0,0,12,17,False,0
+CUST-00269,45,Month-to-Month,Fiber Optic,94.75,4091.67,5,4,24,15,True,0
+CUST-00270,43,Month-to-Month,DSL,60.12,2296.12,10,1,40,9,True,0
+CUST-00271,22,Month-to-Month,Fiber Optic,116.14,2413.34,5,2,30,20,False,1
+CUST-00272,2,One Year,Fiber Optic,80.82,168.43,0,2,48,8,True,0
+CUST-00273,11,Two Year,Fiber Optic,86.59,915.29,5,0,17,4,True,0
+CUST-00274,70,One Year,None,30.13,1967.51,5,0,4,10,True,0
+CUST-00275,31,One Year,DSL,54.13,1575.47,5,0,1,12,True,0
+CUST-00276,35,Month-to-Month,None,21.95,731.23,0,2,26,18,False,0
+CUST-00277,34,Month-to-Month,DSL,36.39,1252.8,0,0,28,6,True,0
+CUST-00278,57,Month-to-Month,DSL,43.08,2362.37,5,3,16,10,True,0
+CUST-00279,5,Month-to-Month,DSL,60.6,272.45,0,1,13,8,False,1
+CUST-00280,6,Month-to-Month,None,38.41,232.31,10,3,15,3,True,1
+CUST-00281,20,Month-to-Month,DSL,60.43,1231.87,0,3,6,7,True,0
+CUST-00282,36,Month-to-Month,Fiber Optic,69.83,2497.4,0,1,16,13,False,0
+CUST-00283,49,One Year,DSL,53.95,2329.63,10,2,56,10,False,0
+CUST-00284,36,One Year,DSL,51.87,1840.54,0,0,6,14,True,0
+CUST-00285,32,Month-to-Month,Fiber Optic,59.48,1888.48,0,1,5,9,True,1
+CUST-00286,68,Month-to-Month,Fiber Optic,98.96,5758.43,15,1,18,9,True,1
+CUST-00287,12,Two Year,Fiber Optic,61.22,731.68,0,0,33,9,True,0
+CUST-00288,42,One Year,None,26.5,865.23,20,0,10,14,False,0
+CUST-00289,40,Two Year,Fiber Optic,69.39,2779.3,0,0,22,12,False,0
+CUST-00290,35,Month-to-Month,None,27.24,778.01,15,2,38,11,False,0
+CUST-00291,59,Two Year,Fiber Optic,69.49,3497.78,15,2,13,8,False,0
+CUST-00292,20,Month-to-Month,DSL,38.28,741.16,0,3,9,9,True,0
+CUST-00293,69,Month-to-Month,Fiber Optic,90.13,5887.21,5,1,15,8,False,1
+CUST-00294,24,Month-to-Month,None,18.0,398.19,10,1,22,11,False,0
+CUST-00295,40,Month-to-Month,DSL,55.5,2152.76,5,2,39,12,True,0
+CUST-00296,38,Month-to-Month,Fiber Optic,96.41,3718.52,0,2,10,10,False,0
+CUST-00297,62,Month-to-Month,Fiber Optic,56.14,2758.55,20,0,24,11,True,0
+CUST-00298,32,One Year,Fiber Optic,71.42,2041.98,10,0,32,12,False,0
+CUST-00299,21,Month-to-Month,Fiber Optic,78.8,1253.99,25,6,23,13,False,1
+CUST-00300,2,Month-to-Month,DSL,59.2,129.86,15,3,40,5,True,1
+CUST-00301,27,Month-to-Month,None,20.91,425.78,15,0,48,9,False,0
+CUST-00302,60,Month-to-Month,DSL,61.85,3342.08,10,7,11,6,True,0
+CUST-00303,1,Month-to-Month,DSL,47.16,30.27,10,2,5,5,False,1
+CUST-00304,65,Month-to-Month,Fiber Optic,49.16,2508.22,20,1,5,10,True,0
+CUST-00305,40,Month-to-Month,None,24.16,836.33,10,1,18,10,True,0
+CUST-00306,11,One Year,None,33.01,348.92,0,1,11,8,True,0
+CUST-00307,22,Two Year,Fiber Optic,107.74,2253.24,5,1,54,11,False,1
+CUST-00308,40,Month-to-Month,None,31.2,1273.2,0,5,49,12,True,1
+CUST-00309,23,One Year,Fiber Optic,68.97,1277.91,20,1,20,5,False,0
+CUST-00310,8,Two Year,DSL,70.97,534.67,10,0,27,6,True,0
+CUST-00311,48,Two Year,None,30.78,1404.24,5,0,1,15,True,0
+CUST-00312,49,One Year,DSL,65.86,3209.52,0,1,6,7,True,0
+CUST-00313,9,Two Year,Fiber Optic,69.63,590.74,5,1,23,4,True,0
+CUST-00314,21,Two Year,DSL,51.88,1106.87,0,0,3,10,False,0
+CUST-00315,18,Two Year,Fiber Optic,81.1,1339.63,10,0,6,15,True,0
+CUST-00316,48,Month-to-Month,DSL,34.35,1480.22,10,3,24,12,False,1
+CUST-00317,53,Month-to-Month,Fiber Optic,112.45,5638.63,5,2,120,9,False,1
+CUST-00318,53,Month-to-Month,DSL,64.31,3416.82,0,0,62,14,False,0
+CUST-00319,68,Month-to-Month,None,27.23,1771.01,5,3,17,9,False,0
+CUST-00320,56,Month-to-Month,Fiber Optic,69.67,3737.26,5,7,19,5,False,1
+CUST-00321,24,Month-to-Month,Fiber Optic,120.76,2446.53,15,3,1,11,False,1
+CUST-00322,8,One Year,DSL,55.19,336.52,20,2,3,6,False,0
+CUST-00323,45,One Year,Fiber Optic,110.36,4488.48,10,1,111,12,False,1
+CUST-00324,66,Two Year,Fiber Optic,102.3,6741.61,0,4,6,13,False,0
+CUST-00325,71,Month-to-Month,Fiber Optic,79.67,5645.33,0,2,19,4,True,1
+CUST-00326,17,Month-to-Month,Fiber Optic,79.79,1116.5,20,3,3,10,False,1
+CUST-00327,18,Two Year,DSL,50.09,641.94,25,0,2,9,True,0
+CUST-00328,3,Two Year,DSL,46.79,191.78,0,0,6,4,False,0
+CUST-00329,11,Two Year,Fiber Optic,57.97,558.59,10,0,5,6,False,0
+CUST-00330,40,Two Year,Fiber Optic,96.8,3893.67,0,1,6,12,False,0
+CUST-00331,40,Two Year,Fiber Optic,86.06,3439.68,0,1,15,8,False,0
+CUST-00332,27,Month-to-Month,Fiber Optic,71.47,1454.05,25,4,67,14,False,1
+CUST-00333,23,Month-to-Month,DSL,50.52,923.0,20,2,10,14,False,0
+CUST-00334,60,Month-to-Month,Fiber Optic,66.41,3009.86,25,4,5,15,True,1
+CUST-00335,34,One Year,DSL,48.86,1652.56,0,1,6,4,False,0
+CUST-00336,59,Two Year,None,37.92,2111.09,5,2,14,15,True,0
+CUST-00337,70,Month-to-Month,DSL,47.72,2717.65,20,3,16,5,True,0
+CUST-00338,23,One Year,DSL,64.04,1326.36,10,0,59,16,False,0
+CUST-00339,15,Month-to-Month,Fiber Optic,71.75,1059.36,0,1,55,10,False,1
+CUST-00340,69,Month-to-Month,Fiber Optic,113.17,7381.04,5,2,66,9,False,1
+CUST-00341,46,Month-to-Month,Fiber Optic,95.89,4457.58,0,1,1,9,True,0
+CUST-00342,21,Month-to-Month,DSL,46.69,868.64,10,1,51,11,False,0
+CUST-00343,45,Two Year,None,30.48,1217.41,15,1,1,12,True,0
+CUST-00344,38,Month-to-Month,Fiber Optic,79.22,3020.33,0,3,3,13,False,1
+CUST-00345,66,Two Year,Fiber Optic,116.13,7668.15,0,0,28,8,False,0
+CUST-00346,19,One Year,Fiber Optic,78.75,1425.68,5,1,3,8,True,0
+CUST-00347,72,Month-to-Month,DSL,59.7,4138.88,5,1,4,15,True,0
+CUST-00348,68,Month-to-Month,DSL,41.37,2758.35,0,2,22,13,True,0
+CUST-00349,14,Two Year,DSL,50.7,715.16,0,1,58,17,True,0
+CUST-00350,12,Month-to-Month,None,23.2,243.93,10,2,1,5,True,0
+CUST-00351,39,Two Year,Fiber Optic,97.33,3790.54,0,1,1,7,True,0
+CUST-00352,4,Month-to-Month,DSL,59.12,216.56,10,3,2,4,True,1
+CUST-00353,22,One Year,DSL,63.55,1321.54,5,1,3,11,True,0
+CUST-00354,32,Two Year,Fiber Optic,108.8,3486.3,0,2,30,5,True,1
+CUST-00355,70,Month-to-Month,None,22.22,1477.04,5,3,38,9,False,0
+CUST-00356,72,Month-to-Month,Fiber Optic,74.2,4775.32,10,4,3,15,True,0
+CUST-00357,11,Two Year,DSL,45.64,486.47,5,0,13,1,False,0
+CUST-00358,65,Month-to-Month,DSL,70.94,4398.45,5,2,116,12,True,0
+CUST-00359,7,Month-to-Month,None,33.07,217.94,0,0,26,5,True,0
+CUST-00360,54,Month-to-Month,DSL,54.09,2967.56,0,0,4,11,True,0
+CUST-00361,61,Month-to-Month,Fiber Optic,114.0,6639.69,5,2,12,8,False,0
+CUST-00362,65,Two Year,None,29.16,1821.73,5,2,1,10,True,0
+CUST-00363,17,Two Year,DSL,38.1,668.5,0,3,40,8,False,0
+CUST-00364,65,Month-to-Month,DSL,45.26,2942.65,0,4,4,10,True,0
+CUST-00365,9,Two Year,DSL,70.69,601.12,10,0,46,6,False,0
+CUST-00366,38,Month-to-Month,Fiber Optic,58.02,2244.03,0,1,3,15,True,0
+CUST-00367,34,Month-to-Month,DSL,37.82,1048.9,20,0,1,10,True,0
+CUST-00368,23,One Year,None,34.92,708.59,10,1,23,6,False,0
+CUST-00369,2,Two Year,Fiber Optic,67.55,134.11,0,3,7,7,True,0
+CUST-00370,56,Month-to-Month,DSL,47.51,2408.85,10,1,22,11,True,0
+CUST-00371,25,Month-to-Month,None,21.42,556.44,0,1,11,16,False,0
+CUST-00372,48,Month-to-Month,DSL,70.0,2686.06,20,2,11,13,True,0
+CUST-00373,30,Two Year,None,21.4,499.43,20,0,14,14,True,0
+CUST-00374,27,Month-to-Month,Fiber Optic,96.6,2256.58,15,1,3,12,True,0
+CUST-00375,64,Month-to-Month,None,33.61,2016.68,5,1,66,10,True,0
+CUST-00376,7,One Year,Fiber Optic,70.48,371.15,20,0,74,5,False,1
+CUST-00377,54,Month-to-Month,DSL,64.65,3108.81,10,0,7,9,False,0
+CUST-00378,54,Month-to-Month,Fiber Optic,97.81,4465.89,15,5,7,16,False,1
+CUST-00379,28,Month-to-Month,DSL,76.35,2168.98,0,2,28,7,True,0
+CUST-00380,19,Month-to-Month,None,37.87,607.64,20,1,12,12,False,0
+CUST-00381,1,Month-to-Month,DSL,61.18,53.21,10,0,3,4,False,0
+CUST-00382,68,Two Year,DSL,63.85,4354.21,0,0,20,8,True,0
+CUST-00383,69,One Year,Fiber Optic,87.98,4552.7,25,1,37,13,False,0
+CUST-00384,18,One Year,DSL,66.37,1045.39,10,1,17,6,False,0
+CUST-00385,3,Two Year,DSL,51.83,179.84,20,1,115,4,False,1
+CUST-00386,9,Month-to-Month,Fiber Optic,76.96,727.01,0,3,4,4,True,1
+CUST-00387,5,Month-to-Month,DSL,35.92,179.48,5,3,17,10,True,0
+CUST-00388,60,Two Year,None,33.33,1778.42,10,0,56,8,False,0
+CUST-00389,65,Month-to-Month,DSL,53.05,3442.63,0,4,12,13,False,0
+CUST-00390,12,One Year,DSL,71.8,715.05,15,3,2,6,True,0
+CUST-00391,54,One Year,Fiber Optic,113.82,5534.09,10,1,29,12,True,0
+CUST-00392,13,Month-to-Month,DSL,72.99,956.62,0,2,58,6,False,0
+CUST-00393,27,Month-to-Month,Fiber Optic,61.75,1492.0,10,1,4,6,True,1
+CUST-00394,44,Month-to-Month,Fiber Optic,109.62,4786.92,0,3,19,10,True,1
+CUST-00395,52,Month-to-Month,Fiber Optic,109.59,4897.18,15,5,1,5,False,0
+CUST-00396,63,Month-to-Month,Fiber Optic,69.22,3712.67,15,2,6,8,True,0
+CUST-00397,4,Month-to-Month,Fiber Optic,47.66,192.52,5,2,7,5,True,1
+CUST-00398,15,Two Year,DSL,30.49,423.92,5,1,22,7,True,0
+CUST-00399,21,Two Year,Fiber Optic,105.96,2186.11,0,2,3,14,False,0
+CUST-00400,23,Two Year,Fiber Optic,113.46,2607.5,0,2,19,13,True,0
+CUST-00401,72,Month-to-Month,Fiber Optic,74.07,4525.0,15,1,2,12,False,0
+CUST-00402,56,Month-to-Month,DSL,68.59,3858.78,0,2,22,8,False,0
+CUST-00403,24,Month-to-Month,Fiber Optic,52.35,1279.05,0,1,6,10,False,0
+CUST-00404,70,Month-to-Month,Fiber Optic,82.11,5766.83,0,3,3,9,False,0
+CUST-00405,36,Two Year,DSL,34.06,1128.25,10,2,22,8,False,0
+CUST-00406,37,Month-to-Month,Fiber Optic,106.44,3392.63,15,3,4,10,True,0
+CUST-00407,32,Month-to-Month,None,36.28,1170.71,0,2,33,14,False,1
+CUST-00408,11,Two Year,Fiber Optic,103.27,1163.45,0,3,16,6,False,0
+CUST-00409,68,Month-to-Month,Fiber Optic,66.39,4526.87,0,2,13,17,False,0
+CUST-00410,2,Month-to-Month,Fiber Optic,101.8,156.1,0,3,3,7,True,1
+CUST-00411,13,Month-to-Month,DSL,72.58,939.68,0,4,9,20,True,0
+CUST-00412,17,One Year,Fiber Optic,61.26,863.51,15,1,3,15,False,0
+CUST-00413,21,Two Year,None,26.32,530.87,5,1,1,9,True,0
+CUST-00414,10,Month-to-Month,Fiber Optic,104.61,1026.32,0,3,1,6,False,1
+CUST-00415,2,Two Year,DSL,64.95,132.05,10,0,17,7,True,0
+CUST-00416,49,Two Year,Fiber Optic,67.44,2833.4,15,0,56,9,False,0
+CUST-00417,70,Two Year,Fiber Optic,84.67,5956.99,0,2,39,5,False,0
+CUST-00418,9,Month-to-Month,Fiber Optic,93.82,884.86,0,1,6,7,False,0
+CUST-00419,22,Month-to-Month,DSL,58.2,1046.44,15,1,1,5,True,0
+CUST-00420,37,Two Year,Fiber Optic,63.17,2307.31,0,3,5,8,False,0
+CUST-00421,67,Month-to-Month,None,30.97,1836.94,15,3,6,9,True,0
+CUST-00422,50,One Year,DSL,44.61,1921.16,15,1,16,10,True,0
+CUST-00423,56,One Year,None,20.74,934.76,20,1,68,15,False,0
+CUST-00424,42,Month-to-Month,Fiber Optic,83.28,3498.56,0,2,31,13,True,1
+CUST-00425,31,Two Year,DSL,44.81,1387.69,0,0,23,13,False,0
+CUST-00426,15,Two Year,DSL,46.97,550.52,15,2,2,13,True,0
+CUST-00427,63,One Year,DSL,52.45,3119.82,5,2,6,13,True,0
+CUST-00428,58,Month-to-Month,None,39.22,2271.96,0,2,37,7,False,1
+CUST-00429,2,Two Year,DSL,54.8,86.22,5,0,1,9,True,0
+CUST-00430,52,One Year,None,25.36,1304.09,0,2,17,6,True,0
+CUST-00431,7,One Year,DSL,64.11,467.86,10,1,44,7,False,0
+CUST-00432,54,Two Year,Fiber Optic,114.33,4932.76,20,2,44,9,False,0
+CUST-00433,60,One Year,DSL,62.8,3398.15,10,1,14,7,False,0
+CUST-00434,10,Month-to-Month,DSL,61.37,589.08,5,1,37,8,False,0
+CUST-00435,32,Month-to-Month,None,27.15,666.34,25,2,7,10,True,0
+CUST-00436,9,Month-to-Month,DSL,91.2,726.79,10,1,49,10,True,0
+CUST-00437,41,Month-to-Month,Fiber Optic,95.38,3941.75,0,1,40,10,False,0
+CUST-00438,67,Month-to-Month,Fiber Optic,91.11,5505.02,10,2,11,8,False,0
+CUST-00439,6,One Year,Fiber Optic,53.54,289.06,0,0,52,4,False,0
+CUST-00440,29,Month-to-Month,DSL,48.5,1403.81,0,3,44,8,False,1
+CUST-00441,71,Two Year,Fiber Optic,93.86,5993.35,10,1,8,9,True,0
+CUST-00442,22,Two Year,DSL,41.5,907.55,0,0,16,8,True,0
+CUST-00443,10,Month-to-Month,DSL,44.71,459.83,0,3,9,7,False,0
+CUST-00444,36,One Year,None,20.74,687.84,10,1,56,5,False,0
+CUST-00445,37,One Year,Fiber Optic,72.05,2678.77,0,3,15,7,True,0
+CUST-00446,48,One Year,DSL,64.03,2928.24,5,0,3,8,True,0
+CUST-00447,23,Month-to-Month,Fiber Optic,99.79,2297.31,0,1,15,10,True,0
+CUST-00448,69,Two Year,None,37.03,2245.78,10,1,8,7,True,0
+CUST-00449,38,Two Year,Fiber Optic,80.83,2476.68,20,1,56,8,False,1
+CUST-00450,21,One Year,Fiber Optic,110.81,2339.22,0,2,17,12,False,1
+CUST-00451,70,Two Year,Fiber Optic,88.12,5218.52,15,0,8,12,True,0
+CUST-00452,67,Two Year,DSL,70.3,4717.11,0,2,62,6,False,1
+CUST-00453,36,Month-to-Month,Fiber Optic,61.73,2238.48,0,3,5,8,False,1
+CUST-00454,2,One Year,DSL,56.6,142.48,0,3,20,5,True,1
+CUST-00455,43,Month-to-Month,DSL,77.1,3328.06,0,2,36,10,True,0
+CUST-00456,40,Two Year,DSL,57.75,2318.04,0,0,18,11,False,0
+CUST-00457,11,Month-to-Month,Fiber Optic,89.65,861.9,15,2,17,7,True,0
+CUST-00458,46,Month-to-Month,Fiber Optic,70.11,2733.64,15,2,3,7,False,0
+CUST-00459,61,Two Year,Fiber Optic,89.61,4109.96,25,2,44,13,False,0
+CUST-00460,8,Month-to-Month,Fiber Optic,69.66,430.3,20,1,7,7,True,1
+CUST-00461,53,Two Year,DSL,62.54,3342.38,0,2,41,8,True,0
+CUST-00462,11,Month-to-Month,Fiber Optic,131.65,1407.91,0,2,39,6,False,1
+CUST-00463,54,Two Year,Fiber Optic,95.74,5190.38,0,2,14,7,True,0
+CUST-00464,31,Two Year,Fiber Optic,77.84,2292.83,5,0,82,12,False,0
+CUST-00465,1,Month-to-Month,DSL,50.85,67.36,15,3,25,4,False,1
+CUST-00466,70,Two Year,Fiber Optic,61.05,4253.99,0,0,24,5,False,0
+CUST-00467,12,Month-to-Month,DSL,61.69,742.53,0,2,29,7,False,1
+CUST-00468,43,One Year,Fiber Optic,71.53,3077.31,0,0,13,12,False,0
+CUST-00469,14,One Year,None,21.21,248.4,20,3,7,8,False,0
+CUST-00470,68,Two Year,DSL,60.26,3866.61,5,0,10,15,True,0
+CUST-00471,54,Month-to-Month,Fiber Optic,111.72,5445.5,10,0,7,12,True,0
+CUST-00472,58,Month-to-Month,Fiber Optic,84.81,4626.88,5,3,1,6,True,1
+CUST-00473,32,One Year,Fiber Optic,81.53,2592.26,0,1,15,12,True,0
+CUST-00474,34,One Year,Fiber Optic,89.15,2992.03,0,2,2,9,True,0
+CUST-00475,46,Month-to-Month,Fiber Optic,77.96,3068.94,15,2,9,11,True,0
+CUST-00476,57,Month-to-Month,None,28.01,1446.92,10,1,24,11,True,0
+CUST-00477,61,Month-to-Month,DSL,57.88,3542.08,0,3,24,11,True,0
+CUST-00478,2,Two Year,Fiber Optic,90.96,218.75,0,1,5,5,True,0
+CUST-00479,48,Month-to-Month,DSL,67.47,3230.66,0,1,8,20,False,0
+CUST-00480,8,Month-to-Month,Fiber Optic,95.02,775.4,0,2,15,8,False,0
+CUST-00481,21,Two Year,None,34.98,736.23,0,2,40,14,False,0
+CUST-00482,60,Month-to-Month,Fiber Optic,70.86,4249.44,0,0,7,15,False,0
+CUST-00483,19,One Year,DSL,73.09,1282.5,10,0,10,12,False,0
+CUST-00484,58,Month-to-Month,DSL,62.52,3134.28,15,2,8,10,False,0
+CUST-00485,34,Two Year,Fiber Optic,94.33,2875.71,10,3,24,7,True,0
+CUST-00486,17,One Year,Fiber Optic,99.02,1535.85,10,1,2,12,False,0
+CUST-00487,25,Two Year,Fiber Optic,88.8,1672.98,25,1,2,8,True,0
+CUST-00488,39,Month-to-Month,None,25.55,755.62,25,3,27,8,False,0
+CUST-00489,56,One Year,DSL,74.0,4150.18,0,0,50,11,False,0
+CUST-00490,44,Two Year,DSL,64.96,2849.91,0,1,32,13,True,0
+CUST-00491,68,Month-to-Month,DSL,47.29,3126.1,0,5,5,14,False,0
+CUST-00492,63,Month-to-Month,None,18.0,945.57,20,2,4,13,True,0
+CUST-00493,55,Month-to-Month,Fiber Optic,65.01,3558.18,0,4,44,7,True,0
+CUST-00494,44,Two Year,DSL,44.87,1968.24,0,0,2,14,True,0
+CUST-00495,21,One Year,DSL,48.04,952.89,5,0,70,6,True,1
+CUST-00496,30,One Year,Fiber Optic,78.97,2112.59,10,0,4,7,True,1
+CUST-00497,9,One Year,None,24.54,215.82,5,1,55,6,False,0
+CUST-00498,27,One Year,Fiber Optic,107.73,2471.3,15,2,40,9,False,1
+CUST-00499,67,Month-to-Month,Fiber Optic,69.54,4408.31,5,2,32,19,True,0
+CUST-00500,31,Month-to-Month,DSL,72.6,1916.74,15,1,13,14,False,0
+CUST-00501,9,One Year,Fiber Optic,89.56,805.21,0,0,1,6,True,0
+CUST-00502,47,Month-to-Month,Fiber Optic,85.02,3419.74,15,2,36,11,True,0
+CUST-00503,70,Two Year,Fiber Optic,101.66,6726.88,5,2,1,13,False,0
+CUST-00504,63,Two Year,DSL,66.83,4190.16,0,1,3,8,False,0
+CUST-00505,20,Month-to-Month,None,18.0,288.13,25,1,4,12,True,0
+CUST-00506,33,One Year,Fiber Optic,76.24,1996.74,20,0,20,3,True,0
+CUST-00507,39,Month-to-Month,Fiber Optic,67.26,2207.08,15,3,14,13,False,0
+CUST-00508,18,Two Year,Fiber Optic,82.8,1177.56,20,0,18,11,False,1
+CUST-00509,20,Two Year,None,20.74,412.28,0,1,4,11,True,0
+CUST-00510,18,Two Year,Fiber Optic,95.48,1716.21,0,1,7,11,True,0
+CUST-00511,72,Month-to-Month,None,31.36,2252.67,0,3,4,9,True,0
+CUST-00512,54,Month-to-Month,None,28.68,1290.7,15,4,44,8,False,1
+CUST-00513,61,Month-to-Month,Fiber Optic,119.76,6228.88,15,2,120,5,False,1
+CUST-00514,59,Month-to-Month,DSL,52.59,2360.26,25,3,20,11,False,0
+CUST-00515,70,Month-to-Month,DSL,58.22,3416.33,15,3,25,6,True,0
+CUST-00516,8,Month-to-Month,DSL,50.68,326.06,10,2,5,4,False,0
+CUST-00517,64,Two Year,Fiber Optic,102.27,6570.35,0,1,26,14,False,0
+CUST-00518,5,Month-to-Month,DSL,68.24,380.44,0,2,1,9,False,0
+CUST-00519,35,Month-to-Month,DSL,55.11,1779.18,5,4,1,13,False,0
+CUST-00520,43,Two Year,DSL,43.84,1622.74,15,0,28,11,True,0
+CUST-00521,26,One Year,None,28.16,773.11,0,1,21,6,True,0
+CUST-00522,11,Two Year,Fiber Optic,102.69,882.11,20,3,37,3,False,0
+CUST-00523,14,One Year,DSL,60.26,798.77,10,2,35,7,False,0
+CUST-00524,60,Two Year,None,25.42,1520.75,0,2,20,8,False,0
+CUST-00525,23,One Year,Fiber Optic,61.31,1135.97,20,1,20,12,False,0
+CUST-00526,23,One Year,Fiber Optic,73.49,1587.78,5,0,1,10,True,0
+CUST-00527,67,One Year,Fiber Optic,101.17,6125.58,10,1,1,14,True,0
+CUST-00528,11,Month-to-Month,None,30.16,352.62,0,0,16,4,False,0
+CUST-00529,66,Month-to-Month,Fiber Optic,95.87,6370.54,0,6,33,7,True,1
+CUST-00530,67,Month-to-Month,DSL,88.65,5975.57,0,2,60,15,False,0
+CUST-00531,44,Month-to-Month,Fiber Optic,78.78,3292.78,5,7,5,15,True,1
+CUST-00532,12,Two Year,Fiber Optic,81.12,905.13,15,1,29,6,True,0
+CUST-00533,12,Month-to-Month,DSL,64.8,616.97,25,2,1,8,False,0
+CUST-00534,21,Month-to-Month,Fiber Optic,79.66,1351.8,20,3,37,14,True,0
+CUST-00535,42,Month-to-Month,None,18.0,731.07,0,0,40,9,False,0
+CUST-00536,12,Two Year,Fiber Optic,77.07,655.38,25,1,2,3,False,0
+CUST-00537,33,Month-to-Month,None,35.15,1123.82,0,0,19,14,True,0
+CUST-00538,9,One Year,Fiber Optic,83.66,729.6,0,1,31,3,False,0
+CUST-00539,39,Two Year,None,31.74,1148.51,10,1,7,11,False,0
+CUST-00540,2,Month-to-Month,DSL,79.03,138.63,20,3,15,5,False,1
+CUST-00541,52,One Year,Fiber Optic,81.69,3382.97,20,0,14,10,True,0
+CUST-00542,4,Month-to-Month,Fiber Optic,93.51,314.54,15,0,1,7,True,1
+CUST-00543,15,Month-to-Month,Fiber Optic,78.77,1175.11,0,0,6,9,False,1
+CUST-00544,13,One Year,DSL,48.49,650.37,0,1,32,19,False,0
+CUST-00545,60,Two Year,DSL,74.67,4458.23,0,0,84,14,False,0
+CUST-00546,4,Month-to-Month,Fiber Optic,62.86,247.61,5,2,13,8,False,1
+CUST-00547,31,One Year,Fiber Optic,68.69,2030.42,5,1,5,16,False,0
+CUST-00548,43,Month-to-Month,DSL,70.44,3007.7,0,1,1,9,True,0
+CUST-00549,38,One Year,DSL,64.3,2360.93,5,1,51,12,False,0
+CUST-00550,50,One Year,DSL,47.83,2264.54,5,0,5,7,True,0
+CUST-00551,58,One Year,Fiber Optic,79.21,4109.94,10,0,10,7,True,0
+CUST-00552,29,One Year,DSL,44.79,1320.23,0,2,18,10,False,0
+CUST-00553,60,Month-to-Month,None,18.0,1081.36,0,2,82,16,False,0
+CUST-00554,23,One Year,Fiber Optic,105.21,2188.06,10,0,5,24,True,0
+CUST-00555,71,One Year,Fiber Optic,80.85,5136.7,10,1,32,14,False,0
+CUST-00556,37,One Year,Fiber Optic,87.24,3248.19,0,2,11,8,False,0
+CUST-00557,53,Month-to-Month,DSL,59.21,3192.44,0,1,6,7,False,0
+CUST-00558,64,Month-to-Month,Fiber Optic,95.33,4849.33,20,3,27,5,False,1
+CUST-00559,58,Month-to-Month,None,22.24,1169.78,10,4,27,13,True,0
+CUST-00560,62,Month-to-Month,DSL,49.95,3077.27,0,1,1,12,False,1
+CUST-00561,39,Month-to-Month,DSL,50.55,1940.12,5,1,6,11,True,0
+CUST-00562,4,Month-to-Month,DSL,41.14,187.32,5,0,3,10,True,0
+CUST-00563,36,One Year,Fiber Optic,96.25,3472.05,0,0,7,6,True,0
+CUST-00564,14,Month-to-Month,DSL,45.02,599.58,0,1,20,15,True,0
+CUST-00565,65,Two Year,Fiber Optic,90.8,4696.95,20,1,4,19,False,0
+CUST-00566,18,One Year,DSL,65.93,1146.06,5,1,16,8,True,0
+CUST-00567,17,One Year,None,38.25,616.19,0,3,5,6,False,1
+CUST-00568,18,Month-to-Month,DSL,54.44,799.65,15,5,7,14,True,0
+CUST-00569,47,Month-to-Month,None,36.03,1608.96,5,3,14,11,True,0
+CUST-00570,42,One Year,Fiber Optic,83.15,3146.41,10,1,40,8,False,0
+CUST-00571,69,Two Year,None,28.35,1965.65,0,0,31,15,False,0
+CUST-00572,30,Month-to-Month,DSL,59.27,1767.11,0,3,43,14,False,0
+CUST-00573,21,One Year,DSL,71.11,1516.31,0,1,9,11,False,0
+CUST-00574,4,One Year,Fiber Optic,36.88,89.09,25,1,13,12,True,0
+CUST-00575,1,One Year,Fiber Optic,86.88,93.86,10,0,6,9,False,1
+CUST-00576,27,Month-to-Month,DSL,58.8,1354.81,15,3,21,18,False,1
+CUST-00577,67,Month-to-Month,Fiber Optic,94.36,6337.14,0,0,1,10,True,0
+CUST-00578,38,Month-to-Month,DSL,56.9,1867.42,15,0,10,7,False,0
+CUST-00579,65,Two Year,None,30.17,1851.61,5,3,18,8,False,0
+CUST-00580,8,Month-to-Month,None,26.58,174.85,10,2,44,4,False,1
+CUST-00581,7,Month-to-Month,Fiber Optic,71.52,458.43,0,1,1,7,False,1
+CUST-00582,61,Two Year,None,25.45,1346.73,10,0,20,8,False,0
+CUST-00583,8,Month-to-Month,Fiber Optic,79.09,628.32,0,2,1,8,True,0
+CUST-00584,4,Month-to-Month,Fiber Optic,87.48,347.23,0,0,16,5,False,1
+CUST-00585,30,Month-to-Month,None,32.11,791.65,15,2,40,12,True,0
+CUST-00586,67,Month-to-Month,Fiber Optic,103.24,6895.3,0,4,20,13,True,1
+CUST-00587,50,Month-to-Month,Fiber Optic,89.48,4512.09,0,1,9,13,True,0
+CUST-00588,8,Month-to-Month,Fiber Optic,74.98,501.77,20,0,47,6,False,0
+CUST-00589,61,One Year,DSL,40.71,2451.77,0,2,42,7,False,0
+CUST-00590,61,One Year,DSL,60.12,3472.9,5,2,11,13,False,0
+CUST-00591,58,Month-to-Month,Fiber Optic,71.66,3542.99,15,0,7,18,False,0
+CUST-00592,65,One Year,Fiber Optic,85.15,4965.61,10,2,84,7,False,0
+CUST-00593,18,Month-to-Month,DSL,56.48,996.42,0,1,3,12,False,0
+CUST-00594,71,Two Year,Fiber Optic,86.35,5815.85,5,2,3,10,True,0
+CUST-00595,24,Month-to-Month,DSL,66.59,1545.52,5,4,10,9,False,0
+CUST-00596,58,One Year,None,23.43,1388.48,0,0,18,11,True,0
+CUST-00597,42,Month-to-Month,DSL,63.09,2366.42,10,2,8,13,True,0
+CUST-00598,57,One Year,None,30.71,1324.37,25,0,46,11,True,0
+CUST-00599,46,Month-to-Month,DSL,48.1,2212.44,0,2,12,12,True,0
+CUST-00600,47,One Year,None,26.9,1239.09,0,0,106,6,False,0
+CUST-00601,45,Month-to-Month,Fiber Optic,105.33,4258.44,10,1,41,9,False,0
+CUST-00602,57,Two Year,Fiber Optic,97.53,5249.64,5,2,11,10,True,0
+CUST-00603,54,Month-to-Month,DSL,58.32,2705.96,15,1,72,13,False,1
+CUST-00604,10,One Year,Fiber Optic,72.9,767.81,0,1,14,5,True,0
+CUST-00605,60,Two Year,None,18.0,1069.74,0,3,2,15,True,0
+CUST-00606,39,Two Year,DSL,53.74,1870.05,10,1,15,14,True,0
+CUST-00607,24,Month-to-Month,None,29.98,566.0,25,3,15,8,True,0
+CUST-00608,38,Month-to-Month,Fiber Optic,85.12,3264.96,0,3,2,15,True,0
+CUST-00609,70,Month-to-Month,DSL,53.06,3129.21,15,1,7,14,True,0
+CUST-00610,62,Month-to-Month,DSL,50.47,3125.44,0,5,13,10,True,0
+CUST-00611,61,One Year,Fiber Optic,95.53,5825.86,0,1,13,12,True,0
+CUST-00612,34,Two Year,DSL,61.16,1956.2,5,0,52,10,False,0
+CUST-00613,57,Two Year,DSL,58.51,3344.72,0,0,50,9,True,0
+CUST-00614,28,One Year,None,27.25,669.2,10,3,13,15,True,0
+CUST-00615,50,One Year,DSL,60.16,2994.49,0,1,28,13,False,0
+CUST-00616,47,Two Year,Fiber Optic,108.5,4841.99,5,4,26,12,True,0
+CUST-00617,18,Two Year,Fiber Optic,76.26,1335.45,0,1,1,17,False,0
+CUST-00618,20,Month-to-Month,DSL,49.24,785.67,15,1,6,13,True,0
+CUST-00619,5,One Year,Fiber Optic,107.73,453.88,20,0,17,3,False,0
+CUST-00620,11,Two Year,Fiber Optic,83.31,897.9,0,1,120,3,False,1
+CUST-00621,32,Month-to-Month,Fiber Optic,114.58,3719.93,0,3,120,11,False,1
+CUST-00622,35,Month-to-Month,Fiber Optic,95.5,2556.17,25,1,2,6,False,1
+CUST-00623,12,Two Year,DSL,59.18,697.5,0,1,4,6,True,0
+CUST-00624,31,Two Year,Fiber Optic,82.01,2219.44,15,2,12,13,True,0
+CUST-00625,44,Two Year,DSL,70.89,2986.64,5,1,1,15,True,0
+CUST-00626,17,Two Year,Fiber Optic,102.77,1381.54,20,0,12,11,False,0
+CUST-00627,25,Month-to-Month,DSL,55.19,1315.2,0,3,50,12,True,0
+CUST-00628,27,Month-to-Month,Fiber Optic,85.77,2332.99,0,1,14,13,True,1
+CUST-00629,37,One Year,None,21.22,785.92,0,0,18,9,False,0
+CUST-00630,27,One Year,Fiber Optic,79.88,2167.54,0,0,13,11,True,0
+CUST-00631,54,Month-to-Month,DSL,56.36,3037.72,0,0,20,13,True,0
+CUST-00632,24,One Year,Fiber Optic,91.74,1622.72,25,0,29,13,False,0
+CUST-00633,32,Month-to-Month,Fiber Optic,87.01,2773.64,0,2,5,10,True,0
+CUST-00634,28,One Year,Fiber Optic,107.05,3015.07,0,0,20,8,False,1
+CUST-00635,14,Month-to-Month,None,34.59,475.4,0,2,29,14,False,1
+CUST-00636,50,Month-to-Month,None,31.63,1572.49,0,1,11,11,False,0
+CUST-00637,17,Month-to-Month,Fiber Optic,61.32,952.33,5,2,1,11,True,1
+CUST-00638,22,Month-to-Month,Fiber Optic,80.74,1778.56,0,3,17,16,True,1
+CUST-00639,58,Two Year,DSL,42.75,2079.78,15,1,10,19,False,0
+CUST-00640,69,Month-to-Month,DSL,58.75,3468.65,15,3,3,8,False,0
+CUST-00641,49,Month-to-Month,Fiber Optic,75.63,3687.52,0,3,3,12,False,1
+CUST-00642,66,One Year,DSL,51.02,2854.83,15,0,24,10,True,0
+CUST-00643,62,One Year,DSL,51.24,3230.98,0,0,17,8,True,0
+CUST-00644,35,Month-to-Month,DSL,61.44,2142.74,0,1,11,11,True,0
+CUST-00645,56,Month-to-Month,Fiber Optic,83.7,3738.75,20,3,25,12,True,0
+CUST-00646,24,Month-to-Month,Fiber Optic,102.02,1973.42,20,0,21,15,True,0
+CUST-00647,34,One Year,Fiber Optic,79.29,2651.23,0,1,27,16,False,0
+CUST-00648,39,Month-to-Month,DSL,65.74,2466.94,5,2,2,17,True,0
+CUST-00649,70,Month-to-Month,Fiber Optic,67.18,4727.45,0,5,120,10,False,1
+CUST-00650,62,Month-to-Month,DSL,80.29,4742.19,5,2,59,12,False,1
+CUST-00651,36,One Year,DSL,49.22,1510.3,10,0,17,15,True,0
+CUST-00652,47,Month-to-Month,DSL,48.43,2269.72,0,2,5,15,False,0
+CUST-00653,15,Two Year,Fiber Optic,65.73,756.94,20,0,11,10,False,0
+CUST-00654,58,Month-to-Month,Fiber Optic,114.24,5991.43,10,1,1,10,True,0
+CUST-00655,40,One Year,Fiber Optic,122.64,4931.91,0,1,85,15,False,1
+CUST-00656,39,Month-to-Month,DSL,55.02,1833.61,15,3,54,10,False,0
+CUST-00657,56,Month-to-Month,None,22.55,1106.44,10,3,3,5,False,0
+CUST-00658,46,Month-to-Month,Fiber Optic,72.63,3378.34,0,4,40,14,False,1
+CUST-00659,6,Two Year,None,25.98,141.53,5,0,28,7,False,0
+CUST-00660,21,Two Year,Fiber Optic,116.86,2131.09,15,2,4,11,True,0
+CUST-00661,13,Month-to-Month,Fiber Optic,80.53,791.8,25,1,27,17,False,1
+CUST-00662,53,Month-to-Month,Fiber Optic,83.42,4433.93,0,3,73,16,False,0
+CUST-00663,3,Two Year,DSL,48.03,118.17,10,0,26,6,False,0
+CUST-00664,15,One Year,Fiber Optic,106.34,1391.01,15,1,4,10,False,0
+CUST-00665,44,Month-to-Month,Fiber Optic,35.79,1196.28,25,0,59,14,False,0
+CUST-00666,51,Month-to-Month,DSL,53.6,2769.67,0,1,19,14,False,0
+CUST-00667,37,One Year,DSL,56.97,2006.93,5,1,10,13,True,0
+CUST-00668,62,One Year,Fiber Optic,77.42,4078.86,15,1,94,14,False,0
+CUST-00669,67,One Year,Fiber Optic,101.82,6836.82,0,0,38,9,True,0
+CUST-00670,10,Two Year,DSL,58.85,624.56,0,2,7,7,False,0
+CUST-00671,69,Month-to-Month,Fiber Optic,65.41,4313.04,5,5,2,8,False,0
+CUST-00672,45,Month-to-Month,Fiber Optic,121.5,5197.58,5,2,22,10,False,1
+CUST-00673,46,Month-to-Month,DSL,50.17,2030.61,10,4,4,9,True,0
+CUST-00674,7,Month-to-Month,Fiber Optic,108.62,780.6,0,1,120,6,False,1
+CUST-00675,45,Month-to-Month,DSL,35.0,1302.78,15,2,4,13,True,0
+CUST-00676,53,Month-to-Month,Fiber Optic,79.94,4237.7,0,1,8,9,True,1
+CUST-00677,42,Month-to-Month,Fiber Optic,81.45,2904.87,15,2,1,19,True,0
+CUST-00678,7,One Year,Fiber Optic,87.46,576.78,0,0,76,10,False,0
+CUST-00679,38,Month-to-Month,Fiber Optic,91.33,3479.85,0,4,4,9,True,1
+CUST-00680,68,Month-to-Month,Fiber Optic,73.28,3791.14,25,6,17,6,False,1
+CUST-00681,53,One Year,Fiber Optic,84.26,3788.1,15,1,11,10,True,0
+CUST-00682,10,One Year,None,45.05,469.65,0,3,15,6,False,0
+CUST-00683,70,Two Year,None,25.27,1827.79,0,1,33,16,False,0
+CUST-00684,70,Two Year,Fiber Optic,74.92,5003.75,5,1,4,10,False,0
+CUST-00685,13,One Year,DSL,41.69,390.36,25,1,51,9,False,0
+CUST-00686,58,Month-to-Month,DSL,76.16,4423.21,0,4,30,14,False,0
+CUST-00687,30,Month-to-Month,None,25.48,623.54,20,3,11,13,False,0
+CUST-00688,43,One Year,Fiber Optic,89.93,3902.84,0,0,7,6,False,0
+CUST-00689,33,Month-to-Month,Fiber Optic,119.59,3582.17,10,0,13,8,True,0
+CUST-00690,57,Month-to-Month,Fiber Optic,52.63,2930.66,0,3,54,16,True,0
+CUST-00691,72,Month-to-Month,Fiber Optic,95.51,6855.31,0,0,19,9,False,1
+CUST-00692,58,Month-to-Month,Fiber Optic,88.1,4086.09,20,4,6,10,False,1
+CUST-00693,68,Month-to-Month,None,21.72,1451.58,0,4,2,7,False,0
+CUST-00694,69,Month-to-Month,None,25.7,1326.14,20,3,25,11,False,0
+CUST-00695,7,Two Year,Fiber Optic,85.36,579.38,0,0,3,4,True,0
+CUST-00696,19,Two Year,Fiber Optic,90.76,1724.35,0,0,70,11,False,0
+CUST-00697,52,Month-to-Month,Fiber Optic,76.09,3152.21,20,1,77,8,False,1
+CUST-00698,43,Two Year,DSL,67.51,2587.71,10,0,2,14,False,0
+CUST-00699,4,Month-to-Month,DSL,59.73,239.96,0,3,19,5,False,1
+CUST-00700,7,Two Year,Fiber Optic,100.43,676.44,5,0,38,11,False,1
+CUST-00701,38,Two Year,None,26.77,1005.55,0,1,9,14,False,0
+CUST-00702,45,Month-to-Month,None,31.18,1226.93,15,1,18,13,False,1
+CUST-00703,13,One Year,DSL,39.48,514.68,0,1,12,16,True,0
+CUST-00704,13,Two Year,DSL,38.5,453.69,5,1,98,8,False,0
+CUST-00705,10,Two Year,DSL,60.31,574.99,0,0,15,9,False,1
+CUST-00706,41,Two Year,Fiber Optic,139.74,5151.08,10,0,5,12,False,0
+CUST-00707,1,One Year,Fiber Optic,107.52,113.85,20,2,1,10,True,0
+CUST-00708,42,Month-to-Month,DSL,59.66,2109.27,15,2,42,10,False,0
+CUST-00709,35,Two Year,Fiber Optic,98.08,3447.7,0,1,1,6,True,0
+CUST-00710,34,One Year,None,20.14,687.12,0,2,28,9,False,0
+CUST-00711,49,One Year,Fiber Optic,73.2,3636.63,0,0,29,6,True,0
+CUST-00712,38,Month-to-Month,Fiber Optic,67.83,2200.67,15,1,5,15,True,1
+CUST-00713,53,One Year,Fiber Optic,86.99,4593.01,0,0,36,5,False,0
+CUST-00714,56,Month-to-Month,None,24.72,1264.3,10,2,25,12,True,0
+CUST-00715,67,One Year,Fiber Optic,62.21,4187.32,0,1,15,11,True,0
+CUST-00716,58,Month-to-Month,Fiber Optic,76.47,3316.52,25,2,4,11,False,1
+CUST-00717,38,One Year,Fiber Optic,97.16,3478.38,5,0,21,10,False,0
+CUST-00718,36,Two Year,DSL,48.43,1669.71,5,1,40,4,True,1
+CUST-00719,17,Month-to-Month,None,25.74,351.65,20,3,76,7,False,0
+CUST-00720,44,Month-to-Month,Fiber Optic,65.42,2120.95,25,2,20,8,False,0
+CUST-00721,11,Month-to-Month,None,35.65,378.91,5,3,62,6,False,1
+CUST-00722,68,Two Year,Fiber Optic,63.39,3648.02,15,2,6,6,True,0
+CUST-00723,61,One Year,DSL,56.34,3055.18,10,1,14,11,True,0
+CUST-00724,9,Month-to-Month,Fiber Optic,87.06,774.74,0,1,9,2,False,1
+CUST-00725,57,Month-to-Month,DSL,48.58,2801.13,0,2,12,9,False,0
+CUST-00726,9,Month-to-Month,DSL,56.91,491.17,10,1,5,4,True,0
+CUST-00727,52,Month-to-Month,DSL,55.35,2614.05,10,1,24,8,False,0
+CUST-00728,7,Two Year,Fiber Optic,84.87,600.82,0,2,6,7,True,0
+CUST-00729,36,One Year,None,18.0,662.89,0,1,17,10,False,0
+CUST-00730,48,Month-to-Month,None,18.0,780.07,10,8,31,11,False,1
+CUST-00731,53,Two Year,Fiber Optic,82.92,4367.13,0,0,1,10,False,0
+CUST-00732,31,Month-to-Month,DSL,44.35,1214.73,10,2,41,15,False,0
+CUST-00733,67,Two Year,DSL,64.35,3865.13,10,1,3,16,True,0
+CUST-00734,56,Month-to-Month,Fiber Optic,72.57,4098.95,0,2,63,9,False,1
+CUST-00735,15,One Year,None,18.0,296.92,0,3,24,10,True,0
+CUST-00736,49,Two Year,Fiber Optic,85.25,4150.25,0,0,3,9,False,0
+CUST-00737,53,Month-to-Month,DSL,73.98,3922.27,0,1,7,7,False,0
+CUST-00738,25,One Year,Fiber Optic,66.4,1483.93,10,1,21,9,True,0
+CUST-00739,54,Two Year,Fiber Optic,96.44,4683.11,10,1,2,13,True,0
+CUST-00740,65,Month-to-Month,DSL,60.71,3340.83,15,1,1,18,True,1
+CUST-00741,59,Month-to-Month,DSL,52.46,3130.28,0,1,7,7,True,0
+CUST-00742,55,One Year,None,25.79,1276.13,10,0,1,9,True,0
+CUST-00743,46,Month-to-Month,None,42.34,1953.04,0,3,6,15,False,0
+CUST-00744,20,Month-to-Month,Fiber Optic,71.44,1220.09,15,2,9,13,False,1
+CUST-00745,58,Month-to-Month,Fiber Optic,100.23,5787.65,0,0,36,13,False,1
+CUST-00746,27,One Year,Fiber Optic,87.95,2258.63,5,1,14,11,False,0
+CUST-00747,39,Month-to-Month,Fiber Optic,77.02,2880.15,5,2,6,13,False,1
+CUST-00748,23,Month-to-Month,DSL,37.56,900.7,0,5,12,15,True,0
+CUST-00749,23,Two Year,None,30.82,502.95,25,1,12,18,False,0
+CUST-00750,12,One Year,DSL,52.21,588.55,0,0,48,4,False,0
+CUST-00751,70,Two Year,Fiber Optic,70.08,4907.15,0,1,58,9,False,0
+CUST-00752,11,Month-to-Month,Fiber Optic,93.59,954.27,10,1,7,5,False,0
+CUST-00753,7,Two Year,DSL,73.32,496.57,5,0,2,3,False,0
+CUST-00754,68,One Year,Fiber Optic,104.78,7142.05,0,1,7,9,False,0
+CUST-00755,40,Month-to-Month,Fiber Optic,73.28,2897.19,0,2,34,15,False,1
+CUST-00756,32,Two Year,Fiber Optic,97.19,3095.78,0,0,24,10,True,0
+CUST-00757,54,Month-to-Month,Fiber Optic,86.18,3900.76,15,1,59,11,False,0
+CUST-00758,28,Month-to-Month,Fiber Optic,72.91,1935.84,5,1,28,12,True,0
+CUST-00759,10,Month-to-Month,DSL,50.17,447.59,0,3,7,5,True,0
+CUST-00760,53,One Year,Fiber Optic,86.94,4641.14,0,0,17,9,False,0
+CUST-00761,13,Month-to-Month,DSL,60.98,673.06,20,2,26,11,True,0
+CUST-00762,40,Month-to-Month,DSL,58.11,1863.04,20,1,9,16,False,0
+CUST-00763,69,Month-to-Month,None,39.01,2653.88,0,2,36,15,True,0
+CUST-00764,68,Month-to-Month,Fiber Optic,85.54,5244.44,10,1,14,7,False,0
+CUST-00765,26,Month-to-Month,Fiber Optic,81.4,2162.88,0,3,2,11,True,0
+CUST-00766,57,One Year,Fiber Optic,67.12,3837.73,0,0,35,10,False,0
+CUST-00767,45,Month-to-Month,Fiber Optic,89.2,3441.52,15,0,8,13,True,0
+CUST-00768,35,Month-to-Month,Fiber Optic,75.16,2092.35,20,2,14,12,True,0
+CUST-00769,11,One Year,DSL,61.88,658.9,0,1,4,4,True,1
+CUST-00770,28,Month-to-Month,Fiber Optic,84.15,2001.0,15,2,3,10,False,0
+CUST-00771,47,One Year,Fiber Optic,99.74,4170.83,10,1,37,8,False,0
+CUST-00772,72,Month-to-Month,Fiber Optic,90.97,5623.97,15,3,19,5,False,1
+CUST-00773,1,Month-to-Month,DSL,46.16,42.73,15,3,10,4,True,0
+CUST-00774,52,Month-to-Month,None,37.32,1865.28,5,3,10,10,False,1
+CUST-00775,61,Month-to-Month,DSL,44.09,2140.05,20,1,4,9,True,0
+CUST-00776,69,Month-to-Month,DSL,63.13,4317.39,0,1,46,7,False,0
+CUST-00777,31,Two Year,DSL,52.32,1576.47,5,1,55,11,False,0
+CUST-00778,9,Month-to-Month,DSL,55.73,473.47,0,3,1,3,True,0
+CUST-00779,20,One Year,Fiber Optic,65.35,1119.67,15,1,24,16,False,1
+CUST-00780,62,One Year,DSL,74.12,4606.52,0,2,1,11,False,0
+CUST-00781,64,Month-to-Month,DSL,54.67,3500.73,0,2,3,11,True,0
+CUST-00782,46,Month-to-Month,Fiber Optic,114.84,4470.63,15,1,15,8,True,0
+CUST-00783,9,Month-to-Month,DSL,73.03,653.53,0,0,11,4,True,0
+CUST-00784,9,Month-to-Month,DSL,51.95,443.8,0,1,1,4,True,1
+CUST-00785,35,Month-to-Month,DSL,62.02,2190.93,0,2,5,7,True,1
+CUST-00786,43,Two Year,Fiber Optic,90.51,3517.03,10,1,6,12,False,0
+CUST-00787,3,Two Year,DSL,63.69,190.53,0,1,15,7,True,0
+CUST-00788,50,Month-to-Month,None,32.92,1631.79,0,3,82,7,False,0
+CUST-00789,40,One Year,Fiber Optic,90.48,3490.92,5,3,27,11,False,0
+CUST-00790,1,One Year,Fiber Optic,80.46,31.82,20,0,37,11,False,0
+CUST-00791,7,Month-to-Month,Fiber Optic,101.91,567.75,15,0,1,7,False,0
+CUST-00792,33,Two Year,Fiber Optic,57.02,1879.61,0,0,14,9,True,0
+CUST-00793,53,One Year,None,30.01,1265.97,20,0,7,12,True,0
+CUST-00794,60,Two Year,DSL,60.31,3103.25,15,0,3,9,True,0
+CUST-00795,32,Two Year,Fiber Optic,81.45,2361.91,10,1,1,11,False,0
+CUST-00796,22,Month-to-Month,Fiber Optic,92.87,1941.72,5,2,3,10,False,1
+CUST-00797,70,Month-to-Month,None,34.08,2398.11,0,4,1,14,True,0
+CUST-00798,34,One Year,Fiber Optic,90.63,2785.33,10,1,5,17,True,0
+CUST-00799,23,Month-to-Month,DSL,48.16,1104.88,5,6,1,19,False,0
+CUST-00800,32,Month-to-Month,Fiber Optic,77.43,2484.09,0,0,36,10,True,0
+CUST-00801,1,Two Year,Fiber Optic,80.47,63.44,0,3,27,5,False,1
+CUST-00802,22,Month-to-Month,DSL,52.85,1167.66,0,4,15,11,True,0
+CUST-00803,38,Month-to-Month,Fiber Optic,75.71,2523.82,10,3,2,14,True,0
+CUST-00804,67,Two Year,DSL,40.67,2724.07,0,1,7,4,True,0
+CUST-00805,54,Month-to-Month,Fiber Optic,83.55,4087.85,10,4,5,11,True,0
+CUST-00806,57,Month-to-Month,DSL,49.15,2396.37,15,0,3,14,True,0
+CUST-00807,40,Two Year,DSL,72.39,2903.06,0,0,14,13,False,0
+CUST-00808,8,Month-to-Month,DSL,49.85,415.03,0,2,27,4,True,0
+CUST-00809,29,Month-to-Month,Fiber Optic,81.88,2402.1,0,0,52,11,False,0
+CUST-00810,72,Month-to-Month,DSL,60.8,4413.23,0,1,66,15,True,1
+CUST-00811,4,Two Year,None,20.52,80.95,15,0,1,7,True,0
+CUST-00812,64,Month-to-Month,Fiber Optic,81.01,4658.27,10,1,6,13,True,0
+CUST-00813,50,Month-to-Month,Fiber Optic,82.88,3464.56,15,3,3,12,True,0
+CUST-00814,21,Month-to-Month,DSL,59.41,960.16,25,1,13,20,True,0
+CUST-00815,57,Month-to-Month,Fiber Optic,94.2,5382.28,0,2,6,9,True,0
+CUST-00816,61,Two Year,DSL,60.46,3323.07,10,0,55,6,False,0
+CUST-00817,4,Month-to-Month,DSL,37.68,125.98,5,1,55,11,False,1
+CUST-00818,8,Two Year,Fiber Optic,78.9,623.77,5,0,24,5,False,0
+CUST-00819,48,Month-to-Month,DSL,59.92,2869.73,0,2,2,11,True,0
+CUST-00820,72,Month-to-Month,DSL,68.71,4946.26,0,1,1,11,False,0
+CUST-00821,2,Two Year,Fiber Optic,54.9,97.42,10,1,3,8,False,0
+CUST-00822,48,Month-to-Month,None,18.11,793.6,10,3,26,13,True,0
+CUST-00823,10,Month-to-Month,Fiber Optic,100.15,972.78,0,2,13,4,True,0
+CUST-00824,47,Two Year,Fiber Optic,109.38,5154.92,0,1,13,8,False,0
+CUST-00825,45,Month-to-Month,None,27.54,1159.31,5,5,23,5,False,1
+CUST-00826,7,One Year,Fiber Optic,108.46,666.15,10,1,12,7,False,0
+CUST-00827,50,Two Year,None,18.0,877.13,5,1,9,3,True,0
+CUST-00828,65,Month-to-Month,Fiber Optic,84.97,5498.17,0,3,8,9,False,1
+CUST-00829,63,Month-to-Month,DSL,77.77,4921.6,0,5,6,10,True,0
+CUST-00830,3,Month-to-Month,Fiber Optic,90.89,234.3,15,2,8,8,False,1
+CUST-00831,18,Month-to-Month,DSL,68.49,1068.33,10,1,2,10,False,1
+CUST-00832,18,Month-to-Month,DSL,76.5,1411.11,0,3,1,14,False,0
+CUST-00833,33,One Year,None,32.34,1021.62,5,0,19,6,False,0
+CUST-00834,11,Month-to-Month,None,18.0,207.85,0,1,15,9,True,0
+CUST-00835,62,One Year,DSL,54.14,3046.19,10,1,3,8,False,0
+CUST-00836,56,Month-to-Month,DSL,58.49,3312.92,0,2,22,15,False,0
+CUST-00837,59,Month-to-Month,DSL,55.62,2958.45,10,3,90,12,False,1
+CUST-00838,15,Month-to-Month,None,20.07,256.27,20,1,5,14,True,0
+CUST-00839,2,One Year,DSL,71.82,152.92,0,2,4,7,True,0
+CUST-00840,66,Month-to-Month,None,29.99,1970.77,0,2,1,11,True,0
+CUST-00841,21,Month-to-Month,Fiber Optic,102.36,2109.97,0,2,19,12,False,0
+CUST-00842,48,Two Year,DSL,71.03,3414.81,0,0,11,11,False,0
+CUST-00843,66,One Year,DSL,60.71,3239.96,20,2,1,10,False,0
+CUST-00844,3,Month-to-Month,Fiber Optic,76.9,187.61,25,1,86,7,False,0
+CUST-00845,1,Two Year,Fiber Optic,94.17,67.48,0,1,44,6,False,0
+CUST-00846,1,Month-to-Month,None,27.02,49.05,20,5,7,10,True,0
+CUST-00847,12,Month-to-Month,Fiber Optic,83.07,989.1,0,0,25,4,False,1
+CUST-00848,4,Month-to-Month,Fiber Optic,130.86,444.97,5,4,33,3,True,1
+CUST-00849,60,Month-to-Month,Fiber Optic,63.38,3447.97,10,1,1,16,True,0
+CUST-00850,44,Month-to-Month,Fiber Optic,103.34,4523.33,0,5,3,5,True,0
+CUST-00851,71,One Year,DSL,47.83,3270.65,5,0,18,12,True,0
+CUST-00852,58,Month-to-Month,None,20.54,1100.88,10,2,5,10,True,0
+CUST-00853,70,Two Year,None,21.51,1500.01,0,1,22,10,False,0
+CUST-00854,18,Two Year,DSL,58.84,805.82,25,1,9,7,True,0
+CUST-00855,21,One Year,DSL,71.24,1556.64,0,1,4,8,True,0
+CUST-00856,62,One Year,Fiber Optic,87.72,5463.64,0,2,2,10,True,0
+CUST-00857,18,One Year,None,38.28,557.19,20,2,22,8,False,0
+CUST-00858,5,Two Year,Fiber Optic,102.14,582.93,0,2,1,4,False,1
+CUST-00859,49,Month-to-Month,Fiber Optic,79.45,3895.99,0,3,28,5,True,1
+CUST-00860,58,Month-to-Month,None,30.74,1797.47,0,2,1,13,True,0
+CUST-00861,70,Month-to-Month,None,26.76,1849.79,0,0,9,7,False,0
+CUST-00862,67,One Year,Fiber Optic,59.09,3917.16,0,1,20,13,False,0
+CUST-00863,9,Month-to-Month,DSL,53.95,478.35,0,2,8,8,False,0
+CUST-00864,56,One Year,Fiber Optic,62.9,3347.24,5,1,6,13,False,0
+CUST-00865,61,Month-to-Month,Fiber Optic,112.29,6515.44,5,3,3,14,False,0
+CUST-00866,51,Two Year,Fiber Optic,63.52,2718.1,15,0,1,9,False,0
+CUST-00867,60,Month-to-Month,Fiber Optic,71.4,3443.72,20,3,1,10,True,0
+CUST-00868,61,Month-to-Month,DSL,57.12,3463.56,0,4,37,13,False,0
+CUST-00869,33,Month-to-Month,Fiber Optic,78.62,2090.79,20,1,5,12,True,1
+CUST-00870,3,Month-to-Month,DSL,53.83,160.64,15,1,27,4,False,0
+CUST-00871,33,Month-to-Month,Fiber Optic,120.64,3175.01,20,1,36,9,True,1
+CUST-00872,15,Month-to-Month,None,35.89,460.42,10,3,27,16,True,1
+CUST-00873,9,Month-to-Month,DSL,53.07,516.22,0,2,4,4,False,1
+CUST-00874,9,Month-to-Month,None,23.96,237.46,0,0,84,5,False,1
+CUST-00875,51,Month-to-Month,Fiber Optic,99.36,4057.69,20,3,13,7,True,1
+CUST-00876,37,Month-to-Month,DSL,58.13,2079.98,5,2,91,11,False,1
+CUST-00877,39,Month-to-Month,None,35.4,1106.56,20,0,25,11,True,0
+CUST-00878,54,Month-to-Month,Fiber Optic,82.79,4008.08,10,3,17,13,True,0
+CUST-00879,40,Month-to-Month,Fiber Optic,84.37,3349.76,0,5,118,14,False,1
+CUST-00880,46,Month-to-Month,Fiber Optic,99.98,4596.39,0,2,26,15,True,0
+CUST-00881,7,Month-to-Month,Fiber Optic,69.31,383.17,25,2,3,5,True,0
+CUST-00882,62,One Year,Fiber Optic,120.29,7492.72,0,0,81,13,False,0
+CUST-00883,33,Two Year,Fiber Optic,75.85,2253.33,10,1,26,7,True,0
+CUST-00884,12,Two Year,Fiber Optic,87.86,821.07,25,0,1,8,True,0
+CUST-00885,59,Month-to-Month,DSL,52.93,3117.51,0,2,2,10,True,0
+CUST-00886,53,One Year,Fiber Optic,67.23,3543.65,0,0,49,6,False,1
+CUST-00887,4,Month-to-Month,Fiber Optic,74.01,248.58,5,1,2,4,True,0
+CUST-00888,14,Two Year,DSL,49.77,579.61,15,0,12,16,True,0
+CUST-00889,2,One Year,Fiber Optic,81.37,122.89,5,0,1,4,False,1
+CUST-00890,20,Two Year,Fiber Optic,72.34,1497.04,0,0,1,10,True,0
+CUST-00891,8,Two Year,Fiber Optic,99.13,804.02,0,1,18,10,True,0
+CUST-00892,52,Month-to-Month,Fiber Optic,75.47,3922.05,0,2,18,16,False,0
+CUST-00893,38,One Year,Fiber Optic,73.7,2843.65,0,0,15,17,False,0
+CUST-00894,71,Two Year,Fiber Optic,81.71,5768.85,0,3,2,13,True,0
+CUST-00895,54,Month-to-Month,Fiber Optic,103.89,4765.12,15,2,17,13,False,0
+CUST-00896,45,Two Year,None,18.0,859.99,0,1,5,7,False,0
+CUST-00897,37,Month-to-Month,None,21.7,678.86,15,1,36,12,True,0
+CUST-00898,4,Two Year,Fiber Optic,65.07,269.39,20,0,3,4,False,0
+CUST-00899,6,Two Year,Fiber Optic,69.72,396.13,10,1,22,6,False,0
+CUST-00900,45,Month-to-Month,Fiber Optic,67.55,2768.42,10,1,29,12,False,0
+CUST-00901,1,One Year,None,31.5,64.87,0,0,20,2,False,0
+CUST-00902,4,Month-to-Month,DSL,57.86,219.91,5,1,1,6,False,1
+CUST-00903,16,Two Year,Fiber Optic,74.21,1175.15,0,1,36,10,False,1
+CUST-00904,64,Two Year,Fiber Optic,78.97,5051.19,0,0,1,10,False,1
+CUST-00905,34,One Year,Fiber Optic,74.8,2391.37,5,0,70,2,False,0
+CUST-00906,52,Two Year,None,27.16,1410.67,0,1,14,10,False,0
+CUST-00907,30,Month-to-Month,None,28.94,868.09,0,0,27,8,False,1
+CUST-00908,13,Month-to-Month,Fiber Optic,83.4,1018.01,10,2,14,13,False,1
+CUST-00909,27,Month-to-Month,DSL,62.97,1630.01,5,0,3,15,True,0
+CUST-00910,7,Month-to-Month,Fiber Optic,108.01,815.14,0,2,19,2,True,1
+CUST-00911,56,Month-to-Month,DSL,64.79,3574.25,0,2,13,13,False,0
+CUST-00912,14,Month-to-Month,None,40.67,538.95,0,3,8,13,True,0
+CUST-00913,28,Month-to-Month,Fiber Optic,81.24,2152.1,5,0,69,13,False,0
+CUST-00914,71,Month-to-Month,Fiber Optic,97.56,6617.73,5,4,4,16,False,0
+CUST-00915,43,Two Year,DSL,92.35,3968.31,0,0,112,17,False,0
+CUST-00916,34,Month-to-Month,Fiber Optic,114.08,3454.15,10,1,8,12,True,0
+CUST-00917,40,Two Year,DSL,50.84,1519.07,25,0,7,4,False,0
+CUST-00918,57,Month-to-Month,Fiber Optic,92.2,4962.69,5,0,20,7,True,0
+CUST-00919,19,Month-to-Month,None,18.0,290.06,5,2,66,13,False,1
+CUST-00920,46,Month-to-Month,Fiber Optic,115.84,4845.75,10,2,2,13,True,0
+CUST-00921,63,Month-to-Month,Fiber Optic,65.06,3475.17,15,4,4,14,False,0
+CUST-00922,42,Month-to-Month,Fiber Optic,117.41,3949.3,20,2,94,9,False,1
+CUST-00923,33,Month-to-Month,Fiber Optic,85.02,2803.34,0,2,10,13,False,0
+CUST-00924,11,Month-to-Month,Fiber Optic,65.5,714.21,0,2,36,9,False,0
+CUST-00925,18,Month-to-Month,DSL,58.24,1027.3,0,0,20,10,True,0
+CUST-00926,69,One Year,Fiber Optic,61.59,3604.49,15,1,1,10,True,0
+CUST-00927,39,Month-to-Month,Fiber Optic,98.46,3848.37,0,3,20,15,True,1
+CUST-00928,22,Two Year,Fiber Optic,71.39,1291.93,20,1,4,7,False,0
+CUST-00929,31,Month-to-Month,Fiber Optic,90.7,2835.39,0,4,20,9,False,0
+CUST-00930,42,Two Year,None,30.42,1119.4,10,0,7,10,True,0
+CUST-00931,39,Two Year,None,36.53,1449.38,0,1,15,6,True,0
+CUST-00932,51,Two Year,Fiber Optic,83.71,4067.64,5,2,12,9,True,0
+CUST-00933,19,Two Year,DSL,56.27,1053.51,0,2,118,17,False,1
+CUST-00934,47,Month-to-Month,DSL,67.05,2840.77,10,4,10,14,True,0
+CUST-00935,32,One Year,None,26.89,831.76,5,0,28,10,True,0
+CUST-00936,68,Month-to-Month,Fiber Optic,100.45,6831.78,0,3,5,12,True,0
+CUST-00937,12,Two Year,Fiber Optic,83.76,916.61,10,0,10,3,True,0
+CUST-00938,11,One Year,Fiber Optic,78.21,666.67,20,1,3,6,True,1
+CUST-00939,34,Month-to-Month,None,22.79,708.45,15,1,1,12,True,0
+CUST-00940,37,Two Year,DSL,59.21,1923.46,10,1,11,14,False,0
+CUST-00941,50,Month-to-Month,Fiber Optic,81.29,3875.72,5,4,22,9,False,0
+CUST-00942,30,One Year,Fiber Optic,96.48,2324.69,20,0,32,7,True,0
+CUST-00943,66,One Year,DSL,61.67,3882.78,5,0,15,8,False,0
+CUST-00944,35,Month-to-Month,None,31.82,873.25,20,1,2,14,False,0
+CUST-00945,10,One Year,Fiber Optic,93.92,827.55,15,2,2,6,False,0
+CUST-00946,9,Two Year,DSL,54.38,486.72,0,2,7,4,False,0
+CUST-00947,71,Month-to-Month,Fiber Optic,99.66,7046.2,0,5,6,9,True,0
+CUST-00948,10,Month-to-Month,Fiber Optic,87.77,762.56,10,2,16,6,False,1
+CUST-00949,69,Month-to-Month,DSL,67.48,4193.63,10,2,1,23,False,0
+CUST-00950,21,One Year,DSL,52.99,961.6,10,2,20,16,False,0
+CUST-00951,7,Month-to-Month,None,39.14,250.5,25,5,38,4,True,0
+CUST-00952,22,Two Year,Fiber Optic,99.09,2097.2,5,2,17,9,True,0
+CUST-00953,45,Two Year,Fiber Optic,84.02,3826.57,0,1,6,5,True,0
+CUST-00954,31,Month-to-Month,Fiber Optic,117.62,3506.94,5,2,13,9,False,0
+CUST-00955,57,Month-to-Month,Fiber Optic,105.14,5984.18,0,4,10,23,False,0
+CUST-00956,44,One Year,Fiber Optic,71.03,2947.32,5,0,9,16,True,0
+CUST-00957,29,One Year,Fiber Optic,55.67,1224.6,20,1,4,11,False,0
+CUST-00958,46,Month-to-Month,Fiber Optic,75.92,3482.16,0,2,4,11,True,0
+CUST-00959,70,Month-to-Month,Fiber Optic,68.46,4117.51,15,1,38,16,True,0
+CUST-00960,30,Month-to-Month,Fiber Optic,117.21,2968.16,15,0,23,12,False,1
+CUST-00961,12,Two Year,DSL,60.19,717.03,0,2,1,6,False,1
+CUST-00962,30,Month-to-Month,Fiber Optic,102.93,2610.85,15,2,1,8,False,0
+CUST-00963,61,Two Year,DSL,40.57,2112.93,15,1,6,10,False,0
+CUST-00964,16,Month-to-Month,None,25.3,416.71,5,1,8,7,False,0
+CUST-00965,69,Two Year,DSL,50.42,3440.5,0,2,2,11,False,0
+CUST-00966,43,Month-to-Month,Fiber Optic,105.7,4511.41,0,3,1,12,True,0
+CUST-00967,44,Month-to-Month,Fiber Optic,92.99,3719.57,10,2,7,11,False,0
+CUST-00968,23,Two Year,DSL,61.54,1433.75,0,1,2,13,False,0
+CUST-00969,67,Two Year,DSL,55.46,3709.34,0,1,4,10,True,0
+CUST-00970,3,Month-to-Month,Fiber Optic,83.31,242.62,20,1,10,4,True,1
+CUST-00971,22,Month-to-Month,Fiber Optic,80.71,1563.93,10,2,16,8,True,0
+CUST-00972,31,Month-to-Month,DSL,56.49,1599.35,10,4,4,6,True,0
+CUST-00973,35,Month-to-Month,Fiber Optic,98.15,2746.49,20,2,23,12,False,1
+CUST-00974,35,Month-to-Month,DSL,36.52,1293.36,0,6,11,13,True,1
+CUST-00975,11,Two Year,Fiber Optic,89.6,925.92,0,0,6,3,False,0
+CUST-00976,17,Month-to-Month,Fiber Optic,81.55,1241.2,10,2,23,9,True,0
+CUST-00977,7,One Year,DSL,60.82,444.16,0,2,13,2,True,0
+CUST-00978,42,Month-to-Month,Fiber Optic,82.09,3446.2,0,1,3,12,True,0
+CUST-00979,26,Month-to-Month,DSL,66.92,1510.31,15,1,18,13,True,0
+CUST-00980,41,One Year,Fiber Optic,98.23,4057.98,0,1,41,11,False,0
+CUST-00981,43,Month-to-Month,Fiber Optic,84.3,3419.69,5,4,1,10,True,0
+CUST-00982,51,One Year,None,24.79,1221.68,5,3,1,9,True,0
+CUST-00983,40,Month-to-Month,Fiber Optic,86.74,3097.82,10,1,12,17,True,1
+CUST-00984,47,Two Year,Fiber Optic,79.93,3758.06,0,1,44,13,True,0
+CUST-00985,43,One Year,None,33.92,1474.96,0,1,39,17,False,0
+CUST-00986,47,Two Year,DSL,51.67,1921.91,20,0,52,18,False,0
+CUST-00987,45,Month-to-Month,DSL,68.82,2497.19,20,2,32,6,True,0
+CUST-00988,23,Month-to-Month,Fiber Optic,63.33,1371.13,5,2,2,13,False,1
+CUST-00989,18,Month-to-Month,Fiber Optic,71.56,1273.56,0,3,13,9,False,0
+CUST-00990,57,One Year,DSL,66.1,3596.98,5,0,11,12,False,0
+CUST-00991,25,Month-to-Month,Fiber Optic,85.2,2109.1,0,0,23,10,False,0
+CUST-00992,40,Month-to-Month,Fiber Optic,113.75,4527.83,0,3,6,16,True,1
+CUST-00993,15,Month-to-Month,DSL,55.55,859.28,0,2,1,13,False,0
+CUST-00994,32,Month-to-Month,Fiber Optic,98.3,3148.31,0,1,6,13,False,1
+CUST-00995,39,Month-to-Month,Fiber Optic,125.64,4863.61,0,1,3,11,False,1
+CUST-00996,46,Month-to-Month,Fiber Optic,94.46,4366.55,0,1,44,15,False,0
+CUST-00997,38,Month-to-Month,Fiber Optic,75.76,2436.88,15,2,12,12,False,0
+CUST-00998,26,One Year,DSL,64.87,1567.21,5,0,6,7,True,0
+CUST-00999,70,Month-to-Month,None,31.59,2148.62,0,2,19,11,False,0
+CUST-01000,37,Month-to-Month,Fiber Optic,77.87,2903.78,0,0,29,7,False,0
+CUST-01001,59,One Year,Fiber Optic,79.07,3943.86,15,2,43,10,False,0
+CUST-01002,54,Two Year,DSL,57.32,3064.18,0,1,13,12,False,0
+CUST-01003,41,Month-to-Month,Fiber Optic,104.42,4297.21,0,2,58,21,False,1
+CUST-01004,64,One Year,DSL,63.94,3703.09,10,1,9,10,False,0
+CUST-01005,10,Two Year,None,29.07,241.95,10,0,13,7,False,0
+CUST-01006,67,One Year,DSL,59.81,3429.0,15,2,5,11,True,0
+CUST-01007,62,Two Year,Fiber Optic,97.59,6101.95,0,0,1,14,True,0
+CUST-01008,37,Two Year,None,30.4,1158.47,0,1,40,13,False,0
+CUST-01009,53,Month-to-Month,Fiber Optic,131.23,6984.97,0,2,20,16,False,1
+CUST-01010,38,Month-to-Month,None,29.39,1068.83,5,4,1,11,True,0
+CUST-01011,20,One Year,DSL,22.31,435.11,0,0,84,8,False,1
+CUST-01012,58,Two Year,DSL,58.76,3406.68,0,0,14,13,False,0
+CUST-01013,18,Month-to-Month,None,24.03,443.56,0,3,11,15,False,0
+CUST-01014,23,Month-to-Month,DSL,55.81,995.47,20,1,3,9,True,0
+CUST-01015,38,One Year,Fiber Optic,81.36,3072.45,0,2,30,13,False,1
+CUST-01016,61,Month-to-Month,Fiber Optic,46.05,2773.36,0,3,15,10,True,1
+CUST-01017,28,One Year,DSL,64.63,1453.59,20,2,7,14,True,0
+CUST-01018,36,Month-to-Month,DSL,44.22,1434.8,10,2,25,12,False,0
+CUST-01019,3,One Year,Fiber Optic,108.34,292.45,5,2,12,2,False,0
+CUST-01020,9,Two Year,DSL,57.33,484.89,10,0,2,8,True,0
+CUST-01021,5,One Year,DSL,46.78,207.78,0,1,21,8,False,1
+CUST-01022,6,One Year,Fiber Optic,83.87,410.49,15,0,39,6,False,1
+CUST-01023,63,One Year,Fiber Optic,54.54,3455.53,0,0,9,9,True,0
+CUST-01024,61,Two Year,Fiber Optic,68.63,3372.36,20,1,4,10,True,0
+CUST-01025,60,Two Year,Fiber Optic,98.17,5870.31,0,0,12,10,False,0
+CUST-01026,5,Month-to-Month,Fiber Optic,84.04,383.98,10,1,22,2,False,1
+CUST-01027,6,One Year,Fiber Optic,102.76,566.26,5,1,71,8,True,1
+CUST-01028,21,Month-to-Month,Fiber Optic,56.53,1182.2,0,2,1,8,False,0
+CUST-01029,41,Two Year,Fiber Optic,84.12,3452.52,0,0,10,10,False,0
+CUST-01030,25,One Year,DSL,63.47,1362.75,15,2,9,10,False,0
+CUST-01031,36,Month-to-Month,Fiber Optic,103.29,3726.38,0,1,19,5,False,0
+CUST-01032,13,Month-to-Month,None,40.47,401.41,25,1,6,4,True,1
+CUST-01033,53,Month-to-Month,None,30.26,1576.82,0,1,9,20,True,0
+CUST-01034,23,One Year,DSL,60.26,1257.09,10,1,12,8,True,0
+CUST-01035,5,Month-to-Month,None,26.87,134.69,10,2,35,5,False,1
+CUST-01036,54,Month-to-Month,None,25.06,1302.8,5,5,51,8,False,1
+CUST-01037,66,Two Year,Fiber Optic,71.29,4216.64,10,0,96,12,False,0
+CUST-01038,2,One Year,DSL,50.1,113.07,10,1,6,3,True,0
+CUST-01039,32,Month-to-Month,Fiber Optic,100.04,2848.22,10,2,1,16,False,0
+CUST-01040,60,Month-to-Month,DSL,42.97,2438.52,5,2,8,14,True,0
+CUST-01041,51,Two Year,DSL,52.42,2399.19,10,2,13,11,True,0
+CUST-01042,62,One Year,Fiber Optic,89.62,5524.88,0,0,1,6,True,0
+CUST-01043,30,One Year,Fiber Optic,105.15,3147.23,0,1,2,4,False,0
+CUST-01044,27,Month-to-Month,None,24.06,655.16,0,3,26,12,True,0
+CUST-01045,52,Month-to-Month,Fiber Optic,88.9,4114.88,10,0,5,15,False,0
+CUST-01046,12,Month-to-Month,Fiber Optic,96.15,913.17,20,2,18,7,False,0
+CUST-01047,18,One Year,Fiber Optic,77.4,1349.49,0,2,3,12,False,0
+CUST-01048,44,Month-to-Month,Fiber Optic,76.7,3257.1,5,2,11,15,True,0
+CUST-01049,49,Month-to-Month,None,28.83,1417.98,0,1,14,7,False,1
+CUST-01050,9,One Year,DSL,52.39,451.08,5,0,78,9,False,0
+CUST-01051,37,Two Year,Fiber Optic,81.48,2719.09,10,0,12,4,True,0
+CUST-01052,27,One Year,Fiber Optic,86.68,2121.44,10,0,38,17,False,0
+CUST-01053,37,Month-to-Month,Fiber Optic,113.51,3804.34,10,5,60,9,False,1
+CUST-01054,70,Month-to-Month,Fiber Optic,80.91,4775.06,15,1,4,7,False,0
+CUST-01055,6,Month-to-Month,DSL,69.5,449.75,0,0,15,3,False,0
+CUST-01056,72,Month-to-Month,DSL,48.69,3361.54,5,3,40,6,True,0
+CUST-01057,33,One Year,Fiber Optic,87.32,2879.9,0,1,16,7,True,0
+CUST-01058,56,Month-to-Month,DSL,57.54,2574.82,20,3,24,12,False,0
+CUST-01059,31,One Year,Fiber Optic,101.38,2593.79,15,2,11,8,True,0
+CUST-01060,23,Two Year,DSL,60.02,1349.36,0,0,26,10,True,0
+CUST-01061,56,Two Year,DSL,58.38,3282.25,0,2,3,7,True,0
+CUST-01062,50,Month-to-Month,DSL,64.66,3101.37,5,0,13,7,True,0
+CUST-01063,11,Month-to-Month,DSL,43.76,379.24,25,0,21,5,True,1
+CUST-01064,51,Month-to-Month,None,35.02,1784.13,0,3,12,13,False,0
+CUST-01065,55,Month-to-Month,Fiber Optic,113.12,5958.67,5,2,26,11,True,1
+CUST-01066,28,Month-to-Month,Fiber Optic,85.28,2412.97,0,1,47,12,True,0
+CUST-01067,67,Month-to-Month,Fiber Optic,66.77,4016.39,10,1,20,6,False,0
+CUST-01068,47,One Year,DSL,43.88,1910.68,10,1,5,5,False,0
+CUST-01069,25,Month-to-Month,DSL,63.41,1557.85,0,0,12,7,True,1
+CUST-01070,1,Two Year,DSL,52.2,18.0,15,1,5,8,True,0
+CUST-01071,49,Month-to-Month,DSL,61.41,2998.56,0,5,13,20,True,0
+CUST-01072,16,Month-to-Month,Fiber Optic,119.13,1601.2,15,1,19,16,True,0
+CUST-01073,55,Month-to-Month,DSL,37.44,2050.08,0,1,71,16,True,0
+CUST-01074,38,Month-to-Month,DSL,53.87,1964.66,5,3,3,12,False,1
+CUST-01075,34,Month-to-Month,Fiber Optic,65.84,2237.71,0,4,53,10,False,1
+CUST-01076,12,Two Year,Fiber Optic,92.93,1003.44,10,1,12,6,True,0
+CUST-01077,52,Month-to-Month,Fiber Optic,79.16,4117.79,0,1,59,12,False,0
+CUST-01078,12,Month-to-Month,Fiber Optic,91.38,983.92,5,4,14,2,True,1
+CUST-01079,31,One Year,DSL,62.85,1910.47,0,0,16,15,True,0
+CUST-01080,61,Month-to-Month,None,33.0,2003.37,0,3,6,11,True,0
+CUST-01081,67,One Year,DSL,54.7,3094.09,15,1,20,11,True,0
+CUST-01082,72,Month-to-Month,Fiber Optic,102.96,7036.67,5,2,43,11,False,0
+CUST-01083,69,Two Year,DSL,78.92,5208.31,5,0,6,10,True,0
+CUST-01084,41,Month-to-Month,DSL,59.7,2201.07,10,5,35,13,False,0
+CUST-01085,15,Month-to-Month,Fiber Optic,107.24,1575.55,0,2,15,11,True,0
+CUST-01086,61,One Year,None,18.0,913.47,15,2,31,10,False,0
+CUST-01087,58,Two Year,Fiber Optic,99.71,5825.94,0,0,19,8,False,0
+CUST-01088,72,Month-to-Month,Fiber Optic,114.96,6660.01,20,4,2,12,False,1
+CUST-01089,47,One Year,Fiber Optic,90.7,3638.36,15,1,3,7,True,0
+CUST-01090,11,Month-to-Month,Fiber Optic,88.05,929.49,0,1,109,6,False,1
+CUST-01091,37,Month-to-Month,None,32.0,1191.67,0,2,19,10,False,1
+CUST-01092,33,Month-to-Month,Fiber Optic,87.95,2621.71,10,2,41,11,True,1
+CUST-01093,61,One Year,Fiber Optic,75.48,4144.49,10,1,20,10,False,0
+CUST-01094,29,Month-to-Month,Fiber Optic,79.76,2298.79,0,1,13,9,True,1
+CUST-01095,24,One Year,Fiber Optic,70.21,1675.97,0,0,6,14,True,0
+CUST-01096,6,Month-to-Month,Fiber Optic,96.45,562.71,0,2,23,8,False,1
+CUST-01097,61,Two Year,Fiber Optic,88.18,4543.51,15,2,33,17,True,0
+CUST-01098,55,Two Year,DSL,59.44,2976.43,10,2,33,11,False,0
+CUST-01099,3,Month-to-Month,Fiber Optic,78.93,258.85,0,1,17,5,True,0
+CUST-01100,32,Month-to-Month,DSL,67.28,2038.19,5,0,21,9,True,0
+CUST-01101,35,Month-to-Month,Fiber Optic,100.49,2998.38,15,1,2,6,True,0
+CUST-01102,34,Two Year,DSL,70.54,1928.43,20,3,1,5,True,0
+CUST-01103,67,Month-to-Month,DSL,57.31,3898.34,0,5,27,7,False,1
+CUST-01104,11,One Year,Fiber Optic,103.27,1157.78,0,0,62,10,False,1
+CUST-01105,23,Month-to-Month,Fiber Optic,66.0,1538.87,0,2,9,17,False,0
+CUST-01106,14,Two Year,None,29.71,375.3,10,2,60,15,True,0
+CUST-01107,18,Month-to-Month,Fiber Optic,113.87,2038.8,0,2,10,10,False,0
+CUST-01108,66,Month-to-Month,DSL,49.15,3278.47,0,3,1,11,True,0
+CUST-01109,68,Two Year,Fiber Optic,99.81,5785.32,15,2,3,9,True,0
+CUST-01110,4,Month-to-Month,Fiber Optic,99.34,356.75,5,2,77,8,False,1
+CUST-01111,46,Two Year,DSL,35.72,1654.47,0,2,7,12,False,0
+CUST-01112,17,Month-to-Month,None,27.17,482.82,0,1,1,17,False,0
+CUST-01113,14,Month-to-Month,Fiber Optic,80.57,1075.58,0,3,6,10,False,1
+CUST-01114,22,Two Year,DSL,49.22,1059.78,0,2,7,5,False,0
+CUST-01115,14,One Year,DSL,44.46,631.51,0,0,14,21,True,0
+CUST-01116,36,One Year,Fiber Optic,107.84,3834.13,0,1,7,6,True,1
+CUST-01117,72,Month-to-Month,Fiber Optic,87.37,6246.49,0,3,38,16,True,0
+CUST-01118,43,Month-to-Month,Fiber Optic,90.11,3093.02,20,3,64,11,False,1
+CUST-01119,53,Month-to-Month,Fiber Optic,83.61,3557.35,20,3,17,12,False,0
+CUST-01120,36,One Year,DSL,51.69,1874.28,0,1,50,8,False,0
+CUST-01121,2,Month-to-Month,Fiber Optic,79.25,182.21,10,1,28,6,True,0
+CUST-01122,7,Month-to-Month,Fiber Optic,92.34,648.44,0,2,19,12,False,1
+CUST-01123,20,Month-to-Month,DSL,58.11,978.55,15,1,1,17,False,0
+CUST-01124,18,Month-to-Month,DSL,60.82,897.86,15,1,17,11,False,0
+CUST-01125,61,Month-to-Month,DSL,48.57,2656.88,10,1,1,8,False,0
+CUST-01126,61,Month-to-Month,DSL,56.91,3142.05,10,1,45,9,True,0
+CUST-01127,62,Two Year,Fiber Optic,69.94,4355.1,0,1,8,5,True,0
+CUST-01128,46,One Year,DSL,38.05,1756.92,0,0,28,12,False,0
+CUST-01129,41,Month-to-Month,Fiber Optic,87.93,3438.55,5,3,26,6,True,0
+CUST-01130,47,One Year,Fiber Optic,134.38,6347.77,0,0,19,13,True,0
+CUST-01131,30,Two Year,Fiber Optic,108.26,2924.9,10,1,1,10,True,0
+CUST-01132,49,Month-to-Month,DSL,61.13,2879.78,5,0,11,20,True,0
+CUST-01133,58,Month-to-Month,DSL,51.46,2966.51,0,1,14,14,False,0
+CUST-01134,55,Month-to-Month,Fiber Optic,99.64,5204.36,5,0,52,15,True,1
+CUST-01135,45,Month-to-Month,None,24.86,938.87,15,3,20,14,True,0
+CUST-01136,5,One Year,None,20.86,118.9,5,0,1,9,False,0
+CUST-01137,53,Two Year,Fiber Optic,85.32,4270.5,5,3,21,5,False,0
+CUST-01138,27,Month-to-Month,DSL,40.31,917.07,15,1,6,7,True,0
+CUST-01139,54,One Year,Fiber Optic,88.38,4726.03,0,0,12,11,True,0
+CUST-01140,39,Month-to-Month,None,31.35,1115.24,10,0,1,4,True,0
+CUST-01141,64,One Year,Fiber Optic,75.92,4890.05,0,0,6,13,True,0
+CUST-01142,25,One Year,Fiber Optic,60.69,1540.02,0,0,7,12,True,0
+CUST-01143,68,Month-to-Month,Fiber Optic,93.17,4771.99,25,5,27,15,True,0
+CUST-01144,61,Month-to-Month,Fiber Optic,55.3,3394.29,0,3,9,13,False,0
+CUST-01145,24,One Year,DSL,63.9,1551.09,0,4,11,13,False,0
+CUST-01146,35,Two Year,DSL,42.69,1509.51,0,1,37,6,False,0
+CUST-01147,39,Month-to-Month,Fiber Optic,97.27,2862.12,25,1,38,14,True,0
+CUST-01148,56,Month-to-Month,DSL,63.07,2985.74,15,4,7,14,True,0
+CUST-01149,50,Month-to-Month,None,33.87,1688.5,0,1,34,15,False,0
+CUST-01150,62,One Year,DSL,67.66,3986.93,5,0,9,8,False,0
+CUST-01151,27,One Year,DSL,84.9,2283.91,0,2,12,8,False,0
+CUST-01152,37,Two Year,Fiber Optic,94.37,3103.36,10,1,26,10,True,0
+CUST-01153,32,One Year,Fiber Optic,80.99,2431.22,5,1,10,11,True,0
+CUST-01154,66,Two Year,None,28.41,1880.81,0,0,8,11,False,0
+CUST-01155,22,Two Year,DSL,59.02,1256.16,5,2,14,8,False,0
+CUST-01156,43,Month-to-Month,DSL,39.91,1373.14,20,7,17,8,True,1
+CUST-01157,9,One Year,None,19.15,241.47,0,3,1,8,False,0
+CUST-01158,62,Month-to-Month,Fiber Optic,110.51,6828.63,0,3,14,10,False,1
+CUST-01159,28,Month-to-Month,DSL,79.59,1793.94,20,1,85,8,False,0
+CUST-01160,25,Two Year,Fiber Optic,87.48,2219.28,0,0,20,17,True,0
+CUST-01161,42,One Year,Fiber Optic,96.68,3884.17,5,1,50,14,False,0
+CUST-01162,36,Two Year,Fiber Optic,92.18,3168.93,5,2,1,10,False,0
+CUST-01163,62,Month-to-Month,Fiber Optic,93.7,5836.16,0,2,11,9,True,0
+CUST-01164,39,One Year,None,29.46,1150.32,0,1,63,11,False,0
+CUST-01165,38,Month-to-Month,Fiber Optic,76.77,2958.83,0,4,35,8,False,1
+CUST-01166,8,Month-to-Month,DSL,46.81,406.56,0,2,3,3,False,1
+CUST-01167,2,Month-to-Month,DSL,36.09,47.27,5,1,32,12,True,1
+CUST-01168,29,One Year,DSL,50.45,1251.63,15,0,27,7,False,0
+CUST-01169,72,Month-to-Month,None,28.02,1978.76,0,3,3,7,False,0
+CUST-01170,67,Two Year,Fiber Optic,84.52,5134.6,10,1,43,15,True,0
+CUST-01171,46,Month-to-Month,Fiber Optic,98.37,4530.63,0,2,94,10,True,1
+CUST-01172,46,Month-to-Month,Fiber Optic,101.43,4699.5,0,2,2,9,True,0
+CUST-01173,29,One Year,Fiber Optic,59.61,1639.52,5,1,12,10,True,0
+CUST-01174,13,Month-to-Month,None,18.0,187.59,0,4,15,10,False,0
+CUST-01175,1,Two Year,Fiber Optic,95.36,151.76,10,2,16,6,False,0
+CUST-01176,25,One Year,Fiber Optic,88.83,2224.03,0,2,32,6,True,0
+CUST-01177,23,Month-to-Month,Fiber Optic,109.51,2241.85,10,5,21,18,False,1
+CUST-01178,14,One Year,DSL,70.81,821.72,20,3,1,9,True,0
+CUST-01179,19,One Year,DSL,59.54,1182.16,0,0,32,11,False,0
+CUST-01180,2,One Year,Fiber Optic,100.97,156.49,20,3,15,5,False,0
+CUST-01181,44,Two Year,DSL,56.52,2484.4,0,0,30,18,False,0
+CUST-01182,67,One Year,DSL,33.39,2243.08,0,1,13,13,False,0
+CUST-01183,50,One Year,DSL,56.33,2788.73,0,2,88,18,False,0
+CUST-01184,33,Month-to-Month,Fiber Optic,107.69,3003.44,15,3,9,15,True,0
+CUST-01185,31,One Year,DSL,46.8,1350.27,10,1,3,10,True,0
+CUST-01186,23,Two Year,Fiber Optic,125.38,2159.5,25,0,26,10,True,0
+CUST-01187,11,One Year,Fiber Optic,74.59,717.5,10,1,11,4,True,1
+CUST-01188,44,One Year,DSL,69.91,3064.74,0,1,11,12,True,0
+CUST-01189,41,Month-to-Month,DSL,71.1,2358.9,20,3,22,18,True,0
+CUST-01190,1,One Year,Fiber Optic,88.67,21.54,20,0,12,9,False,1
+CUST-01191,30,Two Year,None,39.75,1019.99,15,2,40,10,False,0
+CUST-01192,21,Month-to-Month,Fiber Optic,64.17,1341.75,5,0,8,16,False,0
+CUST-01193,13,Month-to-Month,DSL,67.71,798.97,15,3,22,13,False,0
+CUST-01194,51,One Year,None,27.42,1412.75,0,0,1,9,True,0
+CUST-01195,38,Month-to-Month,DSL,59.11,1829.86,20,0,2,16,True,0
+CUST-01196,46,One Year,DSL,64.44,2255.85,25,1,41,8,False,0
+CUST-01197,52,Month-to-Month,DSL,50.84,2376.17,10,2,43,11,False,0
+CUST-01198,71,Month-to-Month,DSL,74.37,5303.39,0,2,25,11,True,0
+CUST-01199,58,One Year,DSL,57.98,3407.55,0,2,1,9,False,0
+CUST-01200,45,One Year,DSL,47.73,1686.69,20,2,2,9,False,0
+CUST-01201,64,One Year,Fiber Optic,57.9,3164.18,15,2,13,9,True,0
+CUST-01202,35,One Year,DSL,72.78,2301.61,10,0,17,9,True,0
+CUST-01203,71,One Year,Fiber Optic,61.84,3515.09,20,1,1,9,True,0
+CUST-01204,55,Two Year,None,20.84,1089.26,5,0,27,13,False,0
+CUST-01205,47,One Year,Fiber Optic,87.95,3312.71,20,2,119,10,False,0
+CUST-01206,66,One Year,Fiber Optic,95.12,6285.81,0,2,94,11,False,1
+CUST-01207,38,One Year,None,29.46,1147.45,0,1,17,12,False,0
+CUST-01208,52,Month-to-Month,Fiber Optic,112.31,5560.03,5,0,17,9,False,1
+CUST-01209,21,Month-to-Month,Fiber Optic,99.57,2086.52,0,0,9,13,True,0
+CUST-01210,70,One Year,DSL,62.22,4334.4,0,0,13,6,False,0
+CUST-01211,45,Two Year,Fiber Optic,68.33,2601.81,15,1,1,7,False,0
+CUST-01212,57,One Year,Fiber Optic,115.19,6572.36,0,3,6,7,False,0
+CUST-01213,34,Month-to-Month,DSL,51.41,1555.49,10,3,2,10,True,0
+CUST-01214,63,One Year,Fiber Optic,115.8,7319.05,0,0,82,5,False,0
+CUST-01215,6,Month-to-Month,Fiber Optic,120.36,624.59,15,0,18,6,False,1
+CUST-01216,9,One Year,Fiber Optic,96.2,894.39,0,1,15,2,True,0
+CUST-01217,37,Two Year,Fiber Optic,104.51,3464.21,10,0,18,11,True,0
+CUST-01218,53,One Year,Fiber Optic,38.67,1926.26,5,0,2,9,True,0
+CUST-01219,59,One Year,Fiber Optic,84.88,5036.32,0,1,40,10,False,0
+CUST-01220,32,Month-to-Month,DSL,56.02,1795.89,0,1,4,9,False,1
+CUST-01221,47,Month-to-Month,DSL,47.71,2237.31,0,2,8,13,True,0
+CUST-01222,40,Two Year,Fiber Optic,68.48,2756.67,0,0,7,8,False,0
+CUST-01223,70,One Year,Fiber Optic,83.3,5847.54,0,2,6,7,True,0
+CUST-01224,48,Month-to-Month,None,24.28,1134.05,0,2,31,19,False,0
+CUST-01225,31,Month-to-Month,DSL,70.17,1992.36,10,1,21,11,True,0
+CUST-01226,70,Month-to-Month,Fiber Optic,57.87,4040.64,0,2,9,10,False,1
+CUST-01227,8,Month-to-Month,Fiber Optic,106.09,891.22,0,1,2,5,False,0
+CUST-01228,71,Month-to-Month,Fiber Optic,106.92,7557.98,0,2,26,11,True,1
+CUST-01229,12,Month-to-Month,DSL,35.97,417.99,5,4,1,7,True,0
+CUST-01230,21,Two Year,None,20.51,404.53,5,0,1,10,False,0
+CUST-01231,60,Month-to-Month,None,25.23,1313.04,10,3,26,7,False,0
+CUST-01232,53,Month-to-Month,Fiber Optic,91.87,4642.11,5,2,19,6,False,1
+CUST-01233,70,Month-to-Month,Fiber Optic,69.64,4582.96,5,3,50,10,False,0
+CUST-01234,54,Month-to-Month,Fiber Optic,97.96,5282.55,0,5,1,10,False,1
+CUST-01235,46,Two Year,Fiber Optic,61.74,2867.65,0,2,5,19,True,0
+CUST-01236,25,Month-to-Month,Fiber Optic,58.72,1307.95,10,3,25,7,False,1
+CUST-01237,1,Two Year,DSL,55.35,32.76,0,0,4,3,True,0
+CUST-01238,9,Two Year,Fiber Optic,84.62,667.35,15,1,1,7,True,0
+CUST-01239,22,Month-to-Month,None,23.3,480.73,5,0,24,10,True,0
+CUST-01240,3,One Year,Fiber Optic,77.61,199.42,10,1,67,6,True,0
+CUST-01241,37,Two Year,Fiber Optic,118.17,4185.55,5,1,27,9,False,0
+CUST-01242,56,Month-to-Month,None,34.79,1529.41,20,1,27,11,False,0
+CUST-01243,70,Month-to-Month,DSL,49.27,3437.41,0,4,25,9,False,0
+CUST-01244,36,Two Year,Fiber Optic,91.16,3303.42,0,0,7,18,True,0
+CUST-01245,64,Two Year,DSL,53.67,2717.11,20,0,52,14,False,0
+CUST-01246,71,One Year,Fiber Optic,97.22,6256.74,10,1,106,7,False,1
+CUST-01247,62,One Year,Fiber Optic,95.07,5888.92,0,3,10,13,True,0
+CUST-01248,34,Month-to-Month,Fiber Optic,99.78,3414.38,0,4,12,9,False,1
+CUST-01249,24,Two Year,Fiber Optic,58.81,1433.25,0,3,11,8,False,0
+CUST-01250,71,Month-to-Month,DSL,57.85,3487.44,15,0,2,8,True,0
+CUST-01251,18,Month-to-Month,Fiber Optic,86.78,1550.06,0,0,8,11,False,0
+CUST-01252,30,One Year,DSL,37.4,1120.93,0,1,7,11,False,0
+CUST-01253,6,Two Year,DSL,49.41,314.28,0,2,19,10,True,0
+CUST-01254,58,Two Year,Fiber Optic,88.32,3817.26,25,1,7,10,True,0
+CUST-01255,47,Month-to-Month,Fiber Optic,97.31,4314.81,5,1,1,14,False,1
+CUST-01256,7,Month-to-Month,Fiber Optic,68.07,489.77,5,2,6,7,False,0
+CUST-01257,16,Two Year,DSL,59.6,744.51,20,0,16,4,False,0
+CUST-01258,40,Two Year,DSL,84.3,3380.85,0,1,9,14,False,0
+CUST-01259,39,One Year,DSL,52.83,1746.26,15,0,1,9,False,0
+CUST-01260,58,One Year,Fiber Optic,57.95,3021.04,10,2,47,11,False,0
+CUST-01261,20,Month-to-Month,Fiber Optic,93.57,1813.59,5,5,2,10,False,1
+CUST-01262,67,Month-to-Month,DSL,78.33,4458.76,15,2,70,12,False,0
+CUST-01263,33,Month-to-Month,Fiber Optic,81.86,2017.11,25,1,11,10,True,1
+CUST-01264,60,Month-to-Month,DSL,60.22,3606.46,0,1,5,10,False,0
+CUST-01265,18,Month-to-Month,Fiber Optic,91.64,1636.93,0,2,120,12,False,1
+CUST-01266,3,Two Year,Fiber Optic,61.67,140.51,15,1,31,7,False,0
+CUST-01267,4,Month-to-Month,DSL,72.67,278.19,0,1,69,5,False,1
+CUST-01268,27,Month-to-Month,DSL,62.55,1645.99,5,2,74,14,False,1
+CUST-01269,69,One Year,DSL,72.64,5029.95,0,1,3,11,True,0
+CUST-01270,4,Month-to-Month,Fiber Optic,89.88,296.96,15,2,6,3,True,1
+CUST-01271,27,Month-to-Month,None,32.82,822.07,10,0,9,14,True,0
+CUST-01272,8,One Year,None,24.25,115.52,20,2,23,4,True,0
+CUST-01273,68,Month-to-Month,None,30.86,2027.95,5,1,12,14,False,0
+CUST-01274,49,One Year,DSL,55.77,2081.93,25,1,16,12,True,0
+CUST-01275,55,Two Year,DSL,46.5,2485.53,5,0,4,13,True,0
+CUST-01276,52,Month-to-Month,DSL,72.38,3412.67,10,1,1,12,True,0
+CUST-01277,48,Two Year,Fiber Optic,80.96,3508.4,10,2,1,6,False,0
+CUST-01278,56,Two Year,Fiber Optic,66.86,3589.23,5,0,12,8,False,0
+CUST-01279,1,Two Year,DSL,58.15,39.6,5,1,7,5,True,0
+CUST-01280,63,One Year,Fiber Optic,89.42,5623.57,0,0,15,20,True,0
+CUST-01281,54,One Year,Fiber Optic,86.12,4648.87,0,1,16,10,True,0
+CUST-01282,54,One Year,None,23.83,1192.36,10,1,1,11,True,0
+CUST-01283,29,One Year,Fiber Optic,66.47,1906.23,0,1,7,12,True,0
+CUST-01284,58,Month-to-Month,DSL,81.14,4211.46,10,1,6,10,True,0
+CUST-01285,28,Two Year,DSL,61.02,1714.47,0,2,1,22,True,0
+CUST-01286,4,One Year,Fiber Optic,81.8,345.14,0,1,3,3,False,1
+CUST-01287,66,Two Year,None,35.59,2096.47,10,0,100,16,False,0
+CUST-01288,17,Month-to-Month,Fiber Optic,101.52,1742.6,0,0,2,8,False,0
+CUST-01289,8,Month-to-Month,None,45.35,306.31,25,2,27,4,True,0
+CUST-01290,45,Month-to-Month,DSL,64.57,2209.25,25,3,31,11,True,0
+CUST-01291,17,Month-to-Month,Fiber Optic,81.11,1318.76,5,1,120,11,False,1
+CUST-01292,62,Month-to-Month,Fiber Optic,65.58,4063.7,0,3,1,10,True,0
+CUST-01293,32,Month-to-Month,Fiber Optic,77.57,2525.63,0,1,9,10,False,0
+CUST-01294,1,Month-to-Month,Fiber Optic,81.89,69.99,15,7,8,9,False,1
+CUST-01295,69,One Year,Fiber Optic,89.18,6176.93,0,1,41,6,False,0
+CUST-01296,38,Month-to-Month,None,21.63,706.51,20,0,17,9,True,0
+CUST-01297,19,Two Year,Fiber Optic,84.25,1221.44,25,0,24,12,False,0
+CUST-01298,49,Month-to-Month,None,28.14,1353.93,0,2,10,10,True,0
+CUST-01299,39,Month-to-Month,Fiber Optic,60.47,2091.52,10,0,3,10,True,0
+CUST-01300,3,Month-to-Month,None,44.05,118.1,5,2,35,2,True,1
+CUST-01301,55,One Year,Fiber Optic,76.87,4034.19,5,0,35,14,False,0
+CUST-01302,29,Month-to-Month,Fiber Optic,99.95,2909.67,0,1,1,14,False,0
+CUST-01303,51,One Year,DSL,59.9,2804.59,10,0,2,7,True,0
+CUST-01304,65,Two Year,Fiber Optic,84.99,5535.23,0,1,7,8,True,0
+CUST-01305,44,Month-to-Month,DSL,52.69,1846.5,20,1,112,14,False,0
+CUST-01306,49,One Year,Fiber Optic,87.73,4055.5,5,1,115,10,False,0
+CUST-01307,19,Month-to-Month,DSL,43.77,777.98,10,3,3,10,True,0
+CUST-01308,18,Month-to-Month,DSL,54.73,787.96,20,1,49,5,True,1
+CUST-01309,30,Month-to-Month,DSL,42.73,1116.06,10,2,8,13,False,0
+CUST-01310,62,Month-to-Month,Fiber Optic,97.02,5715.03,5,1,17,9,False,0
+CUST-01311,38,One Year,Fiber Optic,95.96,3621.59,0,1,54,14,False,1
+CUST-01312,26,One Year,Fiber Optic,82.46,2026.12,5,0,10,11,True,0
+CUST-01313,57,One Year,Fiber Optic,61.53,3507.36,0,1,4,14,True,0
+CUST-01314,62,Month-to-Month,Fiber Optic,95.3,4704.25,20,0,65,13,True,0
+CUST-01315,65,One Year,None,30.26,1954.71,0,1,9,9,True,0
+CUST-01316,22,Month-to-Month,DSL,53.87,1166.54,0,2,57,11,False,1
+CUST-01317,52,Month-to-Month,DSL,60.21,2643.35,15,2,9,7,True,0
+CUST-01318,43,Month-to-Month,Fiber Optic,57.78,2459.34,0,4,19,13,False,1
+CUST-01319,33,One Year,Fiber Optic,89.3,2345.45,20,1,12,8,False,0
+CUST-01320,29,Two Year,DSL,65.76,1884.67,0,2,18,12,False,1
+CUST-01321,9,Month-to-Month,Fiber Optic,98.19,898.37,0,4,1,5,False,1
+CUST-01322,20,One Year,Fiber Optic,89.88,1622.86,10,1,4,7,False,1
+CUST-01323,40,One Year,Fiber Optic,56.37,2171.93,5,1,7,10,True,0
+CUST-01324,64,Two Year,DSL,54.21,2822.72,20,2,11,12,True,0
+CUST-01325,63,One Year,None,23.77,1514.44,0,1,5,17,True,0
+CUST-01326,14,One Year,Fiber Optic,68.75,973.74,0,0,59,12,False,1
+CUST-01327,49,One Year,DSL,41.14,2034.37,0,0,120,14,False,1
+CUST-01328,7,Two Year,Fiber Optic,91.7,653.56,0,0,31,6,True,0
+CUST-01329,49,Month-to-Month,Fiber Optic,98.88,4604.12,5,2,2,12,True,0
+CUST-01330,25,Two Year,DSL,50.45,1260.52,0,3,5,12,True,1
+CUST-01331,33,Month-to-Month,Fiber Optic,101.21,3147.39,5,2,16,11,True,1
+CUST-01332,52,Two Year,DSL,68.88,2886.38,20,1,3,15,False,0
+CUST-01333,31,Month-to-Month,Fiber Optic,71.32,2210.14,0,3,7,9,True,1
+CUST-01334,59,Month-to-Month,Fiber Optic,54.97,2955.14,10,3,8,7,False,0
+CUST-01335,39,Month-to-Month,None,33.11,1314.17,0,2,77,9,False,0
+CUST-01336,72,Month-to-Month,Fiber Optic,112.13,6846.71,15,3,1,10,True,0
+CUST-01337,46,Month-to-Month,DSL,55.54,2586.01,0,3,28,18,True,0
+CUST-01338,22,Month-to-Month,Fiber Optic,91.75,1853.56,5,0,19,13,False,0
+CUST-01339,56,Month-to-Month,None,33.74,1937.7,0,0,14,5,False,0
+CUST-01340,30,Month-to-Month,Fiber Optic,84.45,2500.04,0,2,25,6,True,0
+CUST-01341,39,One Year,Fiber Optic,95.57,3739.61,0,0,1,13,True,0
+CUST-01342,10,Two Year,DSL,65.2,662.69,0,1,1,8,False,0
+CUST-01343,9,One Year,Fiber Optic,78.84,595.74,20,0,10,5,False,0
+CUST-01344,42,Month-to-Month,Fiber Optic,110.96,4652.1,0,2,9,14,False,1
+CUST-01345,14,Month-to-Month,None,21.43,171.38,25,2,1,8,False,0
+CUST-01346,72,Two Year,DSL,49.53,3379.67,5,1,18,14,False,0
+CUST-01347,62,Month-to-Month,DSL,35.94,2222.8,0,1,7,11,True,0
+CUST-01348,51,Month-to-Month,DSL,66.58,3344.35,0,0,1,6,False,1
+CUST-01349,53,Two Year,None,24.78,1314.47,0,0,4,19,True,0
+CUST-01350,43,Two Year,None,26.37,936.93,15,1,5,8,False,0
+CUST-01351,5,Month-to-Month,DSL,36.76,200.03,0,2,32,2,False,1
+CUST-01352,29,One Year,Fiber Optic,119.38,2936.57,15,1,1,6,False,1
+CUST-01353,36,Month-to-Month,Fiber Optic,85.98,3144.31,0,0,23,14,False,1
+CUST-01354,66,One Year,DSL,52.79,3477.74,0,2,14,11,False,0
+CUST-01355,16,Month-to-Month,None,20.89,345.0,0,6,33,13,False,0
+CUST-01356,36,Month-to-Month,Fiber Optic,79.21,2561.08,10,2,1,14,False,0
+CUST-01357,25,One Year,Fiber Optic,66.81,1546.16,5,0,22,13,False,0
+CUST-01358,10,Month-to-Month,Fiber Optic,92.0,730.88,20,1,4,9,True,1
+CUST-01359,8,One Year,DSL,38.53,327.08,0,0,32,6,True,0
+CUST-01360,27,Month-to-Month,None,27.36,753.77,0,2,7,14,False,0
+CUST-01361,6,Two Year,Fiber Optic,86.45,433.56,15,0,34,8,False,1
+CUST-01362,5,Two Year,DSL,56.83,233.52,5,1,40,6,False,0
+CUST-01363,26,Month-to-Month,DSL,57.73,1291.94,15,3,10,16,False,0
+CUST-01364,15,Two Year,None,18.28,284.69,0,0,7,8,True,0
+CUST-01365,40,Month-to-Month,Fiber Optic,68.25,2478.09,10,1,53,12,True,0
+CUST-01366,2,Month-to-Month,None,34.67,62.49,0,1,19,5,False,0
+CUST-01367,22,Month-to-Month,DSL,72.21,1149.36,25,4,12,6,True,0
+CUST-01368,33,Two Year,DSL,49.55,1648.49,0,2,33,8,False,0
+CUST-01369,70,Two Year,Fiber Optic,91.97,5471.99,15,1,19,12,False,0
+CUST-01370,46,Two Year,DSL,57.26,2668.75,0,1,7,6,False,0
+CUST-01371,64,Two Year,DSL,44.43,2417.71,15,1,14,14,True,0
+CUST-01372,25,Two Year,Fiber Optic,72.37,1536.73,15,1,69,14,False,0
+CUST-01373,33,Month-to-Month,Fiber Optic,61.66,1739.99,15,3,16,12,True,0
+CUST-01374,31,Two Year,DSL,75.38,2205.02,5,1,24,9,True,0
+CUST-01375,64,One Year,DSL,57.54,3666.43,0,2,8,14,True,0
+CUST-01376,70,Month-to-Month,Fiber Optic,117.41,6983.45,15,1,35,10,True,0
+CUST-01377,70,One Year,Fiber Optic,118.15,7833.96,5,0,3,14,False,0
+CUST-01378,55,Month-to-Month,Fiber Optic,119.85,5926.85,10,3,33,13,False,1
+CUST-01379,37,Month-to-Month,None,30.49,1176.62,0,1,1,13,True,0
+CUST-01380,39,Month-to-Month,None,36.3,1441.77,0,2,12,11,False,0
+CUST-01381,71,Month-to-Month,Fiber Optic,101.94,7245.44,0,5,34,13,False,1
+CUST-01382,21,Month-to-Month,Fiber Optic,100.13,1931.25,10,1,68,21,False,0
+CUST-01383,25,Two Year,Fiber Optic,82.33,2037.63,0,3,14,15,False,0
+CUST-01384,65,One Year,Fiber Optic,108.47,7112.81,0,0,10,10,False,0
+CUST-01385,28,One Year,None,31.5,738.19,15,1,3,12,True,0
+CUST-01386,17,Month-to-Month,DSL,55.26,942.54,5,0,6,6,True,0
+CUST-01387,41,Month-to-Month,Fiber Optic,63.39,2129.18,20,2,8,11,False,0
+CUST-01388,24,Month-to-Month,Fiber Optic,98.32,2315.85,0,3,11,14,False,1
+CUST-01389,65,Two Year,Fiber Optic,83.83,5485.63,0,1,42,6,False,0
+CUST-01390,66,Month-to-Month,None,26.86,1677.02,5,4,16,14,True,0
+CUST-01391,23,One Year,DSL,64.94,1479.42,0,0,2,6,True,0
+CUST-01392,39,One Year,DSL,49.86,1763.2,10,1,6,9,False,0
+CUST-01393,71,One Year,Fiber Optic,87.27,6170.97,0,1,8,12,True,0
+CUST-01394,54,Two Year,None,34.68,1791.63,5,0,65,9,False,0
+CUST-01395,16,Month-to-Month,Fiber Optic,84.82,1333.6,0,3,19,15,False,1
+CUST-01396,43,Two Year,None,18.0,701.03,10,0,9,14,True,0
+CUST-01397,45,One Year,None,18.0,721.88,15,0,32,14,True,0
+CUST-01398,48,Two Year,DSL,63.82,3073.02,0,0,3,7,True,0
+CUST-01399,2,One Year,None,23.41,35.48,5,1,27,5,True,0
+CUST-01400,22,Two Year,Fiber Optic,71.64,1510.81,5,0,119,4,False,1
+CUST-01401,62,Two Year,DSL,42.03,2310.11,10,1,102,9,False,0
+CUST-01402,18,Month-to-Month,Fiber Optic,86.46,1535.31,0,3,30,9,True,1
+CUST-01403,22,Two Year,Fiber Optic,53.88,1174.6,0,2,8,14,False,0
+CUST-01404,24,One Year,Fiber Optic,81.86,1689.62,15,0,80,12,True,0
+CUST-01405,13,Month-to-Month,Fiber Optic,106.71,1328.01,5,3,18,18,True,1
+CUST-01406,12,Two Year,Fiber Optic,80.78,885.8,10,0,8,2,False,0
+CUST-01407,25,Month-to-Month,Fiber Optic,85.35,2133.07,0,2,17,10,False,0
+CUST-01408,63,One Year,DSL,48.26,2412.6,20,0,7,17,False,0
+CUST-01409,1,Month-to-Month,Fiber Optic,100.73,137.93,0,3,38,4,True,1
+CUST-01410,21,Month-to-Month,Fiber Optic,104.35,2173.91,0,2,7,17,False,0
+CUST-01411,5,Two Year,None,33.66,170.36,5,0,8,5,True,0
+CUST-01412,41,Month-to-Month,None,26.92,1045.73,5,1,37,12,False,0
+CUST-01413,19,Month-to-Month,Fiber Optic,98.18,1692.95,10,2,40,9,False,0
+CUST-01414,58,Month-to-Month,Fiber Optic,127.38,7372.9,0,0,60,16,False,1
+CUST-01415,43,Month-to-Month,DSL,57.5,2498.82,0,3,3,11,True,0
+CUST-01416,57,Two Year,DSL,47.25,2458.38,10,2,7,14,True,0
+CUST-01417,46,Two Year,Fiber Optic,88.12,4078.3,0,1,17,12,False,0
+CUST-01418,32,Month-to-Month,DSL,48.5,1400.74,10,2,27,8,True,0
+CUST-01419,62,One Year,Fiber Optic,98.46,5483.19,10,1,53,15,False,0
+CUST-01420,35,Month-to-Month,Fiber Optic,105.2,3752.55,0,1,17,10,False,1
+CUST-01421,69,One Year,DSL,64.61,3987.49,10,2,12,9,False,0
+CUST-01422,72,Month-to-Month,DSL,56.88,3503.09,15,2,18,12,True,0
+CUST-01423,43,Month-to-Month,None,18.0,666.22,15,2,110,6,False,1
+CUST-01424,49,Month-to-Month,Fiber Optic,83.9,4109.54,0,1,24,13,True,0
+CUST-01425,19,One Year,Fiber Optic,82.56,1494.84,5,3,11,4,False,1
+CUST-01426,59,Month-to-Month,Fiber Optic,104.59,4923.89,20,2,16,18,False,0
+CUST-01427,49,Month-to-Month,Fiber Optic,108.16,5045.52,5,2,9,9,True,1
+CUST-01428,65,Two Year,Fiber Optic,105.34,6855.02,0,0,19,9,False,1
+CUST-01429,20,One Year,DSL,58.25,1231.94,0,0,9,15,False,0
+CUST-01430,57,Month-to-Month,DSL,67.3,3479.26,10,2,8,12,False,0
+CUST-01431,34,Two Year,DSL,61.55,1791.69,15,0,57,11,False,0
+CUST-01432,14,Two Year,Fiber Optic,75.87,864.13,20,4,46,13,False,0
+CUST-01433,13,Month-to-Month,Fiber Optic,85.92,939.56,20,0,55,8,True,1
+CUST-01434,41,One Year,DSL,56.25,2281.99,0,1,38,14,False,0
+CUST-01435,24,Month-to-Month,Fiber Optic,87.67,1889.1,10,3,18,11,True,1
+CUST-01436,8,One Year,None,18.0,96.32,0,2,49,7,False,0
+CUST-01437,31,Month-to-Month,Fiber Optic,67.51,2106.78,0,5,120,11,False,1
+CUST-01438,48,One Year,DSL,45.01,2181.68,0,2,9,10,False,0
+CUST-01439,23,Month-to-Month,None,28.39,497.49,20,1,4,8,True,0
+CUST-01440,69,Month-to-Month,DSL,61.76,4297.32,0,3,1,11,True,0
+CUST-01441,57,Two Year,DSL,43.57,2341.34,5,0,25,15,True,0
+CUST-01442,37,Month-to-Month,DSL,55.31,2037.91,0,2,20,7,True,0
+CUST-01443,68,Two Year,Fiber Optic,100.72,6851.95,0,0,33,6,True,0
+CUST-01444,32,Two Year,DSL,42.89,1343.71,5,0,5,7,True,0
+CUST-01445,11,Two Year,None,23.15,233.2,0,0,15,8,True,0
+CUST-01446,3,Month-to-Month,None,27.2,88.88,0,0,55,6,False,1
+CUST-01447,68,Two Year,Fiber Optic,94.8,6143.45,5,4,1,8,True,0
+CUST-01448,70,Month-to-Month,Fiber Optic,58.6,3500.91,15,4,9,11,False,0
+CUST-01449,54,Month-to-Month,DSL,63.94,3122.62,10,1,22,12,True,0
+CUST-01450,8,Two Year,DSL,61.12,434.65,15,1,17,5,False,0
+CUST-01451,22,One Year,Fiber Optic,77.97,1701.47,0,1,23,11,True,0
+CUST-01452,3,One Year,Fiber Optic,113.92,383.95,0,1,47,5,False,1
+CUST-01453,4,Month-to-Month,Fiber Optic,86.99,345.18,0,0,21,2,False,0
+CUST-01454,18,Two Year,Fiber Optic,89.36,1200.26,25,0,25,18,False,0
+CUST-01455,42,One Year,Fiber Optic,106.0,4485.69,0,1,9,10,True,0
+CUST-01456,5,Month-to-Month,Fiber Optic,85.07,409.59,0,1,120,3,False,1
+CUST-01457,71,Two Year,Fiber Optic,90.82,5166.58,20,0,4,17,True,0
+CUST-01458,33,Month-to-Month,None,34.73,898.8,20,2,24,15,False,1
+CUST-01459,19,Month-to-Month,Fiber Optic,64.44,1287.34,0,2,25,5,True,1
+CUST-01460,38,One Year,Fiber Optic,83.44,2752.83,15,0,10,11,False,0
+CUST-01461,57,Two Year,Fiber Optic,101.27,5769.63,0,0,9,14,True,0
+CUST-01462,23,Month-to-Month,Fiber Optic,89.05,1958.74,5,2,1,17,False,0
+CUST-01463,4,Month-to-Month,None,30.85,117.36,5,3,13,6,True,1
+CUST-01464,4,Month-to-Month,None,31.33,85.28,25,1,17,1,True,0
+CUST-01465,62,Two Year,Fiber Optic,60.96,3782.51,0,3,16,10,True,0
+CUST-01466,9,Month-to-Month,Fiber Optic,100.31,766.36,15,1,2,6,True,0
+CUST-01467,46,Month-to-Month,Fiber Optic,101.85,4647.08,0,3,7,9,False,0
+CUST-01468,28,Two Year,Fiber Optic,84.91,2146.31,10,2,13,11,False,0
+CUST-01469,56,Month-to-Month,Fiber Optic,94.41,4757.21,10,0,39,6,False,1
+CUST-01470,5,One Year,Fiber Optic,99.92,457.45,10,0,20,7,True,0
+CUST-01471,65,Month-to-Month,Fiber Optic,74.98,3897.02,20,2,14,16,True,0
+CUST-01472,51,Two Year,DSL,67.74,3100.26,10,0,45,17,False,0
+CUST-01473,33,Month-to-Month,Fiber Optic,91.04,2725.76,10,2,21,11,True,0
+CUST-01474,15,Month-to-Month,Fiber Optic,102.47,1550.38,0,3,9,10,True,1
+CUST-01475,71,Month-to-Month,DSL,55.83,3007.85,25,2,23,13,False,0
+CUST-01476,22,One Year,Fiber Optic,84.83,1785.32,5,2,12,10,True,0
+CUST-01477,36,Two Year,Fiber Optic,84.09,3022.3,0,1,5,9,True,0
+CUST-01478,29,Month-to-Month,Fiber Optic,94.69,2624.13,5,2,1,10,True,1
+CUST-01479,17,Month-to-Month,Fiber Optic,87.86,1444.1,0,4,3,9,False,1
+CUST-01480,30,Two Year,Fiber Optic,79.27,2311.79,5,0,13,12,True,0
+CUST-01481,11,Month-to-Month,DSL,54.73,608.89,0,2,101,5,False,1
+CUST-01482,1,Month-to-Month,None,27.54,82.15,0,1,21,4,True,1
+CUST-01483,21,One Year,Fiber Optic,83.33,1378.21,20,4,64,10,True,0
+CUST-01484,9,Month-to-Month,Fiber Optic,62.54,422.35,20,1,38,4,True,1
+CUST-01485,30,Month-to-Month,DSL,63.49,1818.61,5,0,34,9,False,0
+CUST-01486,63,Month-to-Month,DSL,70.7,3349.64,25,0,22,12,True,0
+CUST-01487,12,Month-to-Month,Fiber Optic,93.13,1126.02,0,2,1,6,False,1
+CUST-01488,1,One Year,Fiber Optic,97.59,102.24,0,0,12,5,True,0
+CUST-01489,8,One Year,Fiber Optic,96.82,603.95,20,2,10,7,True,0
+CUST-01490,37,One Year,DSL,59.12,1931.56,10,4,8,10,True,0
+CUST-01491,20,Month-to-Month,Fiber Optic,76.03,1299.59,15,3,46,11,False,1
+CUST-01492,36,Two Year,Fiber Optic,62.09,2203.18,0,0,5,2,True,0
+CUST-01493,3,Month-to-Month,Fiber Optic,71.19,179.14,0,7,19,6,False,0
+CUST-01494,24,One Year,Fiber Optic,76.74,1832.24,0,0,21,8,False,0
+CUST-01495,30,Month-to-Month,Fiber Optic,72.41,1639.99,25,4,4,17,False,0
+CUST-01496,32,Two Year,DSL,57.61,1893.21,0,3,9,14,False,0
+CUST-01497,40,Month-to-Month,DSL,62.95,2416.58,5,3,19,13,False,0
+CUST-01498,57,Month-to-Month,Fiber Optic,112.63,6455.74,0,0,10,15,False,0
+CUST-01499,34,Month-to-Month,Fiber Optic,96.07,2956.08,10,0,8,19,True,0
+CUST-01500,61,Month-to-Month,None,28.2,1729.37,0,4,5,16,False,1
+CUST-01501,39,Month-to-Month,Fiber Optic,82.3,2790.89,15,1,4,11,False,0
+CUST-01502,19,One Year,Fiber Optic,61.88,1083.86,5,5,21,14,True,1
+CUST-01503,17,Two Year,Fiber Optic,104.85,1772.12,0,0,25,12,False,0
+CUST-01504,24,Month-to-Month,DSL,44.51,1059.86,0,0,5,14,False,0
+CUST-01505,44,Two Year,DSL,53.96,2396.58,0,1,10,12,True,0
+CUST-01506,18,Two Year,None,27.08,414.23,10,0,27,12,False,0
+CUST-01507,66,Two Year,DSL,49.16,2776.96,15,0,6,11,True,0
+CUST-01508,35,One Year,Fiber Optic,84.94,2987.39,0,1,1,10,True,0
+CUST-01509,63,One Year,Fiber Optic,69.11,4156.57,5,3,1,17,True,0
+CUST-01510,50,One Year,Fiber Optic,87.83,4411.38,0,2,2,18,False,0
+CUST-01511,25,One Year,DSL,67.85,1395.46,20,1,38,11,True,0
+CUST-01512,17,Two Year,DSL,71.47,910.01,25,2,2,14,False,0
+CUST-01513,54,Month-to-Month,Fiber Optic,74.72,3644.65,10,4,19,8,True,1
+CUST-01514,24,Month-to-Month,None,32.74,767.35,0,4,13,12,True,0
+CUST-01515,18,Month-to-Month,Fiber Optic,75.05,1326.78,0,0,82,15,False,1
+CUST-01516,67,Two Year,Fiber Optic,94.28,4781.69,25,0,23,16,True,0
+CUST-01517,35,Month-to-Month,Fiber Optic,93.5,3252.2,0,1,22,13,False,0
+CUST-01518,4,One Year,None,28.68,119.28,10,0,17,4,True,0
+CUST-01519,36,Two Year,None,21.65,636.8,20,3,2,16,False,0
+CUST-01520,34,Two Year,DSL,58.81,1728.98,15,0,20,13,False,0
+CUST-01521,63,Month-to-Month,None,33.48,1856.86,10,4,1,18,True,1
+CUST-01522,52,Two Year,None,36.07,1804.14,5,1,18,9,True,0
+CUST-01523,14,Two Year,None,35.36,394.58,20,0,1,7,True,0
+CUST-01524,11,Month-to-Month,None,26.11,272.21,0,2,18,5,False,1
+CUST-01525,44,One Year,Fiber Optic,90.45,3177.57,20,1,8,8,False,0
+CUST-01526,4,Month-to-Month,DSL,54.75,244.92,0,6,3,5,True,1
+CUST-01527,23,One Year,DSL,60.9,1278.91,10,0,2,13,True,0
+CUST-01528,10,Month-to-Month,DSL,63.0,500.8,20,1,74,7,False,1
+CUST-01529,2,Month-to-Month,Fiber Optic,93.74,149.63,5,3,33,8,True,1
+CUST-01530,67,Month-to-Month,DSL,43.58,2893.15,0,2,32,18,False,1
+CUST-01531,7,Month-to-Month,None,38.54,288.61,0,0,54,3,False,1
+CUST-01532,1,Month-to-Month,Fiber Optic,47.83,18.0,15,0,1,11,True,1
+CUST-01533,68,One Year,None,27.86,1702.08,10,1,19,10,False,0
+CUST-01534,14,Month-to-Month,Fiber Optic,112.44,1641.19,0,6,3,7,True,1
+CUST-01535,59,Month-to-Month,Fiber Optic,94.29,4740.13,15,2,9,16,True,1
+CUST-01536,3,One Year,Fiber Optic,90.16,234.94,20,1,26,9,False,0
+CUST-01537,12,One Year,DSL,55.64,507.62,20,1,2,5,False,0
+CUST-01538,8,One Year,DSL,71.78,486.13,10,1,3,5,False,0
+CUST-01539,51,Two Year,Fiber Optic,116.68,4482.91,25,1,13,7,False,0
+CUST-01540,45,Month-to-Month,DSL,74.56,2844.86,15,6,6,12,True,0
+CUST-01541,35,Two Year,Fiber Optic,78.97,2793.29,0,5,9,7,False,1
+CUST-01542,18,Month-to-Month,Fiber Optic,59.87,811.82,25,3,3,12,False,0
+CUST-01543,7,One Year,None,32.25,303.37,5,2,3,5,True,0
+CUST-01544,41,Two Year,DSL,83.49,2726.66,20,0,2,14,True,0
+CUST-01545,17,Two Year,DSL,67.22,981.06,15,0,1,10,False,0
+CUST-01546,43,One Year,DSL,74.08,2847.04,10,1,6,17,False,0
+CUST-01547,50,One Year,None,34.43,1749.8,0,0,54,14,True,0
+CUST-01548,62,Month-to-Month,Fiber Optic,85.89,5338.69,0,1,73,15,False,1
+CUST-01549,36,One Year,Fiber Optic,91.32,3265.99,0,0,3,8,True,0
+CUST-01550,1,Two Year,Fiber Optic,79.95,66.52,10,0,16,4,True,0
+CUST-01551,21,Two Year,DSL,56.04,1037.11,15,3,15,8,True,0
+CUST-01552,62,Month-to-Month,DSL,32.3,2036.39,0,1,11,9,False,0
+CUST-01553,39,Month-to-Month,DSL,55.86,2145.68,0,1,46,17,True,1
+CUST-01554,45,One Year,Fiber Optic,82.28,3323.19,10,0,120,10,False,1
+CUST-01555,33,Month-to-Month,Fiber Optic,136.73,4560.12,0,2,2,9,True,1
+CUST-01556,12,Month-to-Month,DSL,93.08,1115.28,0,3,27,4,False,1
+CUST-01557,65,Month-to-Month,None,31.88,2079.29,0,1,18,13,False,0
+CUST-01558,56,One Year,Fiber Optic,71.58,3635.81,10,0,21,5,True,0
+CUST-01559,72,Month-to-Month,Fiber Optic,84.62,5757.2,5,1,1,16,False,0
+CUST-01560,62,Month-to-Month,Fiber Optic,60.49,3166.83,15,0,11,11,True,0
+CUST-01561,21,Month-to-Month,Fiber Optic,92.71,1941.32,0,2,4,12,True,0
+CUST-01562,19,Two Year,Fiber Optic,57.52,1125.5,0,2,33,5,False,0
+CUST-01563,18,One Year,Fiber Optic,90.59,1414.02,15,1,10,11,False,0
+CUST-01564,67,Month-to-Month,DSL,41.84,2122.95,25,1,23,14,True,0
+CUST-01565,41,Month-to-Month,Fiber Optic,81.9,3356.92,0,3,2,12,False,0
+CUST-01566,33,One Year,Fiber Optic,97.67,2770.38,15,2,5,16,True,0
+CUST-01567,70,Month-to-Month,Fiber Optic,124.86,7427.85,15,1,13,11,False,0
+CUST-01568,44,One Year,None,36.77,1311.25,20,1,36,11,False,0
+CUST-01569,66,Month-to-Month,Fiber Optic,85.59,5674.24,0,1,19,9,False,0
+CUST-01570,71,Two Year,Fiber Optic,76.42,5470.74,0,0,29,9,True,0
+CUST-01571,6,Month-to-Month,Fiber Optic,74.08,445.57,0,2,41,3,False,1
+CUST-01572,27,One Year,DSL,57.08,1303.42,15,0,60,12,False,0
+CUST-01573,53,Month-to-Month,None,30.67,1416.56,15,0,37,11,True,0
+CUST-01574,59,Two Year,Fiber Optic,80.19,4531.45,5,0,1,15,True,0
+CUST-01575,11,Two Year,Fiber Optic,123.99,1352.81,0,0,14,11,False,0
+CUST-01576,23,One Year,Fiber Optic,94.66,2152.05,0,1,21,12,True,0
+CUST-01577,40,Month-to-Month,DSL,65.06,2505.26,5,3,2,8,False,0
+CUST-01578,58,Month-to-Month,None,18.0,796.66,20,2,6,17,True,0
+CUST-01579,9,Two Year,Fiber Optic,75.17,636.71,0,0,24,4,False,0
+CUST-01580,44,One Year,Fiber Optic,100.8,3987.47,10,0,3,15,True,0
+CUST-01581,22,Month-to-Month,DSL,78.59,1645.09,5,7,24,10,False,1
+CUST-01582,16,Month-to-Month,DSL,59.08,729.73,20,0,12,9,False,0
+CUST-01583,38,Month-to-Month,Fiber Optic,78.54,2542.39,15,5,1,11,True,0
+CUST-01584,30,Two Year,Fiber Optic,98.93,2974.56,0,1,17,15,False,0
+CUST-01585,46,One Year,Fiber Optic,107.73,4448.01,10,0,46,9,False,0
+CUST-01586,23,One Year,DSL,49.24,1013.48,15,0,1,12,True,0
+CUST-01587,60,One Year,DSL,65.2,3140.34,20,2,2,9,True,0
+CUST-01588,6,Month-to-Month,DSL,80.41,486.55,5,1,15,6,False,0
+CUST-01589,63,Month-to-Month,None,35.71,2213.32,0,3,17,12,False,0
+CUST-01590,3,Month-to-Month,Fiber Optic,69.69,162.0,5,0,5,5,True,0
+CUST-01591,53,Two Year,Fiber Optic,58.49,2801.47,10,2,45,12,False,0
+CUST-01592,25,Month-to-Month,Fiber Optic,94.99,2421.12,0,1,7,10,True,0
+CUST-01593,28,Month-to-Month,None,38.87,791.02,25,0,50,13,True,0
+CUST-01594,2,Month-to-Month,DSL,55.32,114.22,0,0,78,6,False,1
+CUST-01595,51,Month-to-Month,Fiber Optic,89.91,3637.45,20,2,9,10,True,0
+CUST-01596,12,One Year,Fiber Optic,91.97,1085.67,0,1,6,7,True,0
+CUST-01597,48,Month-to-Month,DSL,54.84,2637.15,0,2,25,11,False,0
+CUST-01598,53,Month-to-Month,DSL,45.11,2258.97,5,2,12,14,True,0
+CUST-01599,61,One Year,DSL,66.97,3644.01,10,0,5,8,True,0
+CUST-01600,51,Month-to-Month,Fiber Optic,80.93,3475.12,15,3,19,9,False,1
+CUST-01601,22,Month-to-Month,None,24.6,466.99,5,1,102,6,False,1
+CUST-01602,54,Month-to-Month,DSL,54.1,2933.31,0,2,1,13,False,0
+CUST-01603,60,Two Year,DSL,62.26,3003.42,20,1,42,10,False,0
+CUST-01604,23,Month-to-Month,DSL,58.88,1301.34,5,2,3,8,False,1
+CUST-01605,9,One Year,None,33.15,275.62,0,0,23,6,True,0
+CUST-01606,65,Two Year,None,30.54,1613.23,20,1,61,13,False,0
+CUST-01607,11,One Year,DSL,57.39,648.96,0,0,20,8,True,0
+CUST-01608,43,Month-to-Month,Fiber Optic,104.32,4485.94,0,2,8,9,True,0
+CUST-01609,18,One Year,Fiber Optic,100.16,1708.82,5,0,30,14,False,0
+CUST-01610,10,Month-to-Month,DSL,64.95,568.32,10,1,7,5,False,0
+CUST-01611,56,Month-to-Month,DSL,64.87,3455.89,5,2,16,9,False,0
+CUST-01612,11,One Year,Fiber Optic,104.55,960.47,20,0,20,11,True,0
+CUST-01613,49,Month-to-Month,Fiber Optic,108.35,5337.6,0,2,36,14,True,1
+CUST-01614,50,Month-to-Month,None,24.96,929.59,25,5,42,6,False,0
+CUST-01615,5,Month-to-Month,None,29.64,161.67,0,1,12,7,False,1
+CUST-01616,13,Month-to-Month,None,30.41,367.79,0,2,9,14,False,0
+CUST-01617,58,Month-to-Month,Fiber Optic,73.53,4282.99,0,2,27,13,True,0
+CUST-01618,37,One Year,DSL,59.96,2197.75,0,2,1,8,True,0
+CUST-01619,9,Two Year,None,37.27,352.69,0,1,44,4,False,1
+CUST-01620,72,Month-to-Month,Fiber Optic,60.14,3754.79,15,0,120,10,False,0
+CUST-01621,20,One Year,Fiber Optic,101.24,1706.83,15,3,2,14,True,0
+CUST-01622,1,Month-to-Month,None,24.24,94.89,10,1,5,4,True,0
+CUST-01623,67,Month-to-Month,Fiber Optic,80.46,5403.09,0,3,14,14,True,1
+CUST-01624,2,Month-to-Month,DSL,45.86,59.22,15,6,5,6,True,1
+CUST-01625,40,Month-to-Month,DSL,56.0,2220.11,0,6,3,10,False,0
+CUST-01626,72,Month-to-Month,DSL,55.01,3623.77,10,0,1,11,True,0
+CUST-01627,42,Month-to-Month,Fiber Optic,86.92,3297.9,10,2,8,6,False,1
+CUST-01628,43,Month-to-Month,DSL,89.22,3822.31,0,1,8,7,False,1
+CUST-01629,28,One Year,Fiber Optic,80.85,2145.52,5,1,7,19,False,0
+CUST-01630,10,Month-to-Month,None,27.68,232.21,20,0,1,4,False,0
+CUST-01631,42,Month-to-Month,Fiber Optic,105.3,4422.38,0,1,15,11,True,1
+CUST-01632,65,Month-to-Month,DSL,51.07,2996.24,10,5,7,13,True,0
+CUST-01633,7,One Year,DSL,70.31,438.08,20,1,4,5,True,0
+CUST-01634,64,Month-to-Month,Fiber Optic,80.5,5123.8,0,3,2,12,False,1
+CUST-01635,30,One Year,Fiber Optic,94.7,2857.12,0,1,14,10,True,0
+CUST-01636,39,Month-to-Month,DSL,55.03,2037.04,5,3,4,12,True,0
+CUST-01637,12,Month-to-Month,Fiber Optic,80.0,803.52,15,3,6,3,True,0
+CUST-01638,45,Two Year,Fiber Optic,86.36,3913.0,0,0,28,11,True,0
+CUST-01639,14,Month-to-Month,Fiber Optic,105.12,1361.56,5,2,11,9,False,1
+CUST-01640,20,Month-to-Month,None,31.09,562.64,0,2,2,10,False,0
+CUST-01641,52,Month-to-Month,DSL,73.56,2874.45,25,1,18,12,False,0
+CUST-01642,4,Two Year,Fiber Optic,80.2,253.19,20,3,16,11,False,0
+CUST-01643,33,One Year,None,37.27,1073.1,10,3,4,12,True,0
+CUST-01644,43,One Year,Fiber Optic,68.79,2175.71,25,0,1,10,True,0
+CUST-01645,10,Two Year,Fiber Optic,86.74,828.93,10,1,10,6,True,0
+CUST-01646,22,Month-to-Month,Fiber Optic,87.85,1557.74,20,2,73,8,False,1
+CUST-01647,25,Two Year,Fiber Optic,81.83,2046.24,0,3,6,11,False,0
+CUST-01648,48,Month-to-Month,Fiber Optic,131.13,6349.12,0,1,1,10,True,0
+CUST-01649,71,One Year,DSL,45.97,2636.65,20,1,38,8,False,0
+CUST-01650,61,Month-to-Month,Fiber Optic,95.2,5851.43,0,1,4,15,True,0
+CUST-01651,14,Month-to-Month,DSL,51.04,685.06,0,5,9,7,True,1
+CUST-01652,2,Two Year,Fiber Optic,96.44,143.16,10,1,62,6,False,0
+CUST-01653,4,Month-to-Month,Fiber Optic,101.93,382.37,10,1,21,4,False,1
+CUST-01654,43,Two Year,Fiber Optic,78.59,3389.73,0,4,22,10,False,0
+CUST-01655,12,Month-to-Month,DSL,35.37,455.68,0,0,10,8,False,0
+CUST-01656,17,One Year,DSL,53.55,869.58,0,1,4,10,True,0
+CUST-01657,62,Two Year,Fiber Optic,69.69,4338.37,0,0,14,11,False,0
+CUST-01658,63,Month-to-Month,Fiber Optic,104.59,6613.9,0,1,16,15,False,0
+CUST-01659,61,Two Year,Fiber Optic,79.14,4609.57,5,0,10,16,False,0
+CUST-01660,19,One Year,DSL,60.92,973.69,15,0,17,13,True,0
+CUST-01661,45,One Year,Fiber Optic,116.25,5244.22,0,2,41,17,False,1
+CUST-01662,44,Month-to-Month,DSL,77.49,3390.17,0,3,1,9,True,1
+CUST-01663,14,One Year,Fiber Optic,84.06,1051.83,10,0,6,10,True,0
+CUST-01664,40,One Year,Fiber Optic,114.25,4543.93,0,1,19,10,False,0
+CUST-01665,38,Month-to-Month,DSL,89.09,3366.45,0,3,19,12,False,0
+CUST-01666,29,Month-to-Month,Fiber Optic,85.39,2470.29,0,2,55,13,False,0
+CUST-01667,55,Month-to-Month,Fiber Optic,68.35,3371.05,10,2,12,10,False,1
+CUST-01668,49,Two Year,None,26.49,1279.04,0,1,22,8,True,0
+CUST-01669,39,Month-to-Month,Fiber Optic,85.34,3295.77,0,2,5,6,False,1
+CUST-01670,53,One Year,Fiber Optic,93.8,4771.86,5,0,81,15,True,1
+CUST-01671,55,Two Year,Fiber Optic,92.89,4330.09,15,2,16,14,False,0
+CUST-01672,41,Month-to-Month,DSL,47.68,1767.64,10,1,38,10,True,0
+CUST-01673,20,Month-to-Month,DSL,47.22,711.55,20,0,68,16,False,0
+CUST-01674,55,One Year,Fiber Optic,58.6,2934.64,10,0,4,8,False,0
+CUST-01675,52,Month-to-Month,None,24.21,1263.1,0,0,58,15,False,0
+CUST-01676,71,One Year,DSL,52.17,3692.97,0,1,19,7,True,0
+CUST-01677,11,One Year,None,18.0,187.12,0,3,5,4,True,0
+CUST-01678,31,One Year,DSL,44.46,1400.0,0,1,26,19,True,0
+CUST-01679,67,Month-to-Month,None,26.32,1689.61,0,2,22,16,True,0
+CUST-01680,38,One Year,DSL,66.27,2497.66,0,2,120,2,False,1
+CUST-01681,68,One Year,Fiber Optic,82.76,5061.93,10,1,1,16,True,0
+CUST-01682,1,Month-to-Month,Fiber Optic,94.96,82.2,10,2,47,4,False,1
+CUST-01683,3,One Year,DSL,81.5,307.13,0,1,2,6,True,0
+CUST-01684,58,Two Year,Fiber Optic,67.84,3729.54,5,1,1,16,True,0
+CUST-01685,26,One Year,DSL,57.79,1527.3,0,1,61,15,False,1
+CUST-01686,38,Month-to-Month,Fiber Optic,92.21,3374.07,5,4,25,8,True,0
+CUST-01687,31,Month-to-Month,None,18.0,546.87,5,0,12,9,True,0
+CUST-01688,30,Month-to-Month,Fiber Optic,89.27,2661.25,0,3,7,9,True,0
+CUST-01689,68,Month-to-Month,None,26.0,1735.89,0,3,55,10,True,0
+CUST-01690,7,Month-to-Month,Fiber Optic,104.2,565.69,25,0,37,5,False,1
+CUST-01691,56,Two Year,Fiber Optic,92.27,4949.89,5,4,8,14,True,0
+CUST-01692,65,Month-to-Month,DSL,39.26,2437.95,5,5,30,10,True,1
+CUST-01693,48,Two Year,DSL,81.4,3938.04,0,2,39,8,False,0
+CUST-01694,29,Month-to-Month,DSL,49.24,1492.76,0,2,66,13,False,0
+CUST-01695,12,Month-to-Month,None,19.93,260.09,0,5,20,8,False,0
+CUST-01696,50,Month-to-Month,Fiber Optic,99.97,3721.36,25,4,1,9,True,0
+CUST-01697,34,Month-to-Month,None,36.84,1253.84,0,0,55,14,False,0
+CUST-01698,11,Two Year,Fiber Optic,84.76,966.62,0,2,53,7,True,0
+CUST-01699,26,Two Year,DSL,74.82,1452.77,25,0,1,12,True,0
+CUST-01700,70,Two Year,Fiber Optic,87.18,5835.11,5,1,1,11,False,0
+CUST-01701,20,Month-to-Month,Fiber Optic,106.69,2132.13,0,0,32,13,False,0
+CUST-01702,13,Two Year,DSL,47.13,559.78,10,2,5,15,False,0
+CUST-01703,50,Month-to-Month,DSL,56.55,2677.36,5,2,9,10,False,0
+CUST-01704,15,Two Year,Fiber Optic,86.73,1044.75,20,0,41,7,True,0
+CUST-01705,67,Month-to-Month,None,38.09,2557.34,0,0,7,8,False,0
+CUST-01706,62,Month-to-Month,DSL,36.17,1865.95,15,5,8,9,False,1
+CUST-01707,71,Month-to-Month,Fiber Optic,76.41,5414.07,0,2,12,7,True,0
+CUST-01708,66,Month-to-Month,DSL,66.44,3696.45,15,2,14,10,True,0
+CUST-01709,18,Month-to-Month,Fiber Optic,117.58,1788.8,15,4,27,8,True,0
+CUST-01710,16,Two Year,Fiber Optic,104.16,1396.7,15,1,1,17,False,0
+CUST-01711,25,Two Year,DSL,46.83,1020.43,15,0,2,9,True,0
+CUST-01712,34,Two Year,Fiber Optic,94.09,2904.74,10,3,1,7,True,0
+CUST-01713,64,Month-to-Month,Fiber Optic,85.37,5477.69,0,3,1,13,False,1
+CUST-01714,53,One Year,DSL,44.32,2317.27,0,0,1,4,False,0
+CUST-01715,47,Month-to-Month,Fiber Optic,100.83,4736.56,0,1,6,10,True,0
+CUST-01716,64,One Year,DSL,58.56,3526.77,5,0,6,13,False,0
+CUST-01717,47,Month-to-Month,DSL,60.94,2860.5,0,1,46,13,False,0
+CUST-01718,28,Month-to-Month,Fiber Optic,97.07,2462.35,10,3,18,10,False,1
+CUST-01719,30,One Year,DSL,53.78,1476.86,10,3,3,11,True,0
+CUST-01720,38,Month-to-Month,Fiber Optic,65.14,1868.31,25,2,20,13,True,0
+CUST-01721,7,Month-to-Month,DSL,51.75,393.71,0,2,54,4,False,1
+CUST-01722,54,One Year,Fiber Optic,83.7,3848.32,15,0,6,7,True,0
+CUST-01723,47,Month-to-Month,None,27.94,1176.02,10,1,25,16,False,0
+CUST-01724,53,Two Year,Fiber Optic,95.07,3800.87,25,3,23,7,True,0
+CUST-01725,39,Month-to-Month,DSL,61.34,2056.08,15,0,40,15,False,1
+CUST-01726,57,Two Year,Fiber Optic,98.13,5580.31,0,2,120,11,False,1
+CUST-01727,69,One Year,Fiber Optic,80.03,5531.54,0,0,34,9,False,0
+CUST-01728,42,One Year,Fiber Optic,81.07,2546.35,25,1,35,6,False,1
+CUST-01729,32,One Year,DSL,82.14,2315.42,10,2,13,6,False,1
+CUST-01730,8,Two Year,None,19.87,146.12,15,4,30,1,True,0
+CUST-01731,57,One Year,Fiber Optic,83.51,4013.7,15,1,23,13,True,0
+CUST-01732,66,Month-to-Month,Fiber Optic,109.96,6539.83,10,2,21,10,False,0
+CUST-01733,51,Month-to-Month,Fiber Optic,116.54,5310.8,10,3,11,15,False,1
+CUST-01734,63,One Year,Fiber Optic,76.18,3821.48,20,0,25,8,False,0
+CUST-01735,63,Month-to-Month,None,32.22,1613.05,20,1,24,8,False,1
+CUST-01736,58,Month-to-Month,None,26.13,1545.58,0,5,1,12,True,0
+CUST-01737,37,Month-to-Month,None,23.47,855.05,0,0,35,11,False,0
+CUST-01738,8,One Year,Fiber Optic,74.14,566.25,0,1,14,6,False,1
+CUST-01739,1,Month-to-Month,Fiber Optic,78.58,87.69,0,2,42,3,False,1
+CUST-01740,15,One Year,DSL,53.62,678.23,15,1,77,10,False,0
+CUST-01741,32,Two Year,Fiber Optic,108.76,2978.04,15,2,62,10,False,0
+CUST-01742,54,Two Year,DSL,41.02,2189.78,0,1,2,10,False,0
+CUST-01743,33,Month-to-Month,Fiber Optic,108.54,3587.09,0,0,3,12,True,0
+CUST-01744,2,One Year,Fiber Optic,95.91,243.97,5,1,22,10,False,0
+CUST-01745,16,One Year,None,18.0,238.82,15,0,4,10,True,0
+CUST-01746,71,Month-to-Month,Fiber Optic,81.75,5228.49,10,3,1,10,True,0
+CUST-01747,72,One Year,None,26.66,1877.99,0,1,6,8,True,0
+CUST-01748,28,Month-to-Month,Fiber Optic,101.13,2810.32,0,3,19,13,False,1
+CUST-01749,58,Two Year,Fiber Optic,103.95,5739.14,5,0,11,7,True,0
+CUST-01750,52,Month-to-Month,Fiber Optic,83.82,4132.46,5,0,61,9,False,0
+CUST-01751,68,Two Year,Fiber Optic,90.8,5263.6,15,1,17,10,False,0
+CUST-01752,64,One Year,DSL,62.07,3188.61,20,0,8,11,False,0
+CUST-01753,46,Month-to-Month,Fiber Optic,81.86,3732.61,0,1,23,13,True,0
+CUST-01754,29,One Year,DSL,40.5,1199.88,0,0,1,17,True,0
+CUST-01755,46,Month-to-Month,None,18.0,796.93,0,3,5,9,False,0
+CUST-01756,23,Two Year,Fiber Optic,84.14,1916.1,0,0,57,10,False,0
+CUST-01757,26,One Year,Fiber Optic,98.6,2569.34,0,3,2,10,False,0
+CUST-01758,44,Month-to-Month,Fiber Optic,108.14,4797.34,0,0,32,13,False,0
+CUST-01759,42,Month-to-Month,DSL,49.9,2070.7,0,3,25,8,False,1
+CUST-01760,42,One Year,DSL,58.11,2078.22,15,3,80,8,False,0
+CUST-01761,28,Month-to-Month,Fiber Optic,82.27,2307.46,0,2,4,10,False,0
+CUST-01762,30,Two Year,DSL,42.26,1094.06,15,0,47,15,False,0
+CUST-01763,1,One Year,Fiber Optic,79.55,109.15,0,0,14,6,False,0
+CUST-01764,44,One Year,Fiber Optic,81.12,3559.18,0,1,4,6,True,0
+CUST-01765,42,Month-to-Month,Fiber Optic,65.41,2772.52,0,6,25,8,True,1
+CUST-01766,68,One Year,None,23.24,1613.58,0,2,10,9,True,0
+CUST-01767,37,Two Year,Fiber Optic,85.42,3205.14,0,3,2,13,False,0
+CUST-01768,34,Month-to-Month,Fiber Optic,77.54,2253.45,15,3,20,11,False,0
+CUST-01769,5,Month-to-Month,Fiber Optic,83.85,339.34,20,2,16,9,True,0
+CUST-01770,15,Month-to-Month,DSL,58.96,872.54,0,1,117,14,False,0
+CUST-01771,25,Month-to-Month,Fiber Optic,71.92,1761.53,0,1,2,8,True,0
+CUST-01772,28,One Year,Fiber Optic,74.53,2079.89,0,0,14,12,True,1
+CUST-01773,27,Month-to-Month,Fiber Optic,108.04,2482.33,15,1,27,8,False,1
+CUST-01774,29,One Year,DSL,50.16,1451.9,0,2,4,12,True,0
+CUST-01775,56,Month-to-Month,Fiber Optic,98.72,5543.26,0,2,25,17,True,0
+CUST-01776,10,Month-to-Month,None,18.0,107.65,20,5,10,4,False,0
+CUST-01777,24,Month-to-Month,Fiber Optic,87.43,1779.02,15,2,2,13,True,1
+CUST-01778,12,Two Year,Fiber Optic,82.43,940.11,10,1,50,3,False,0
+CUST-01779,23,One Year,None,25.46,610.47,0,1,93,12,False,0
+CUST-01780,50,Month-to-Month,DSL,41.44,2087.4,0,0,5,8,False,0
+CUST-01781,4,Two Year,Fiber Optic,105.35,431.17,0,1,1,7,False,0
+CUST-01782,25,Month-to-Month,None,37.5,834.61,10,2,24,11,True,0
+CUST-01783,2,Month-to-Month,DSL,35.96,18.0,15,1,6,6,False,0
+CUST-01784,69,Month-to-Month,Fiber Optic,82.27,5688.06,0,3,5,9,True,0
+CUST-01785,53,Two Year,None,19.58,768.98,20,1,12,15,True,0
+CUST-01786,18,One Year,DSL,64.62,1096.86,5,0,40,9,False,1
+CUST-01787,15,One Year,Fiber Optic,101.3,1291.48,15,0,7,9,True,0
+CUST-01788,8,Month-to-Month,DSL,65.9,516.02,0,2,3,7,False,0
+CUST-01789,35,Month-to-Month,Fiber Optic,83.91,2991.13,0,3,4,11,True,0
+CUST-01790,55,One Year,Fiber Optic,101.4,5622.61,0,1,44,8,False,0
+CUST-01791,43,Month-to-Month,None,41.43,1629.16,10,3,1,12,True,0
+CUST-01792,64,Two Year,DSL,57.36,3647.91,0,1,12,7,True,0
+CUST-01793,25,One Year,DSL,51.55,1336.79,0,0,17,7,False,0
+CUST-01794,21,Month-to-Month,DSL,58.04,1051.49,15,1,10,9,True,0
+CUST-01795,35,One Year,DSL,51.19,1588.94,10,1,26,10,False,0
+CUST-01796,15,Two Year,Fiber Optic,65.99,891.68,10,2,25,11,True,0
+CUST-01797,71,Month-to-Month,None,45.91,2957.61,10,2,26,9,False,0
+CUST-01798,14,One Year,DSL,63.89,790.04,10,0,44,10,False,0
+CUST-01799,35,Two Year,DSL,60.1,1896.66,10,0,1,12,False,0
+CUST-01800,38,Month-to-Month,Fiber Optic,65.55,2498.81,0,2,32,18,False,1
+CUST-01801,5,Two Year,Fiber Optic,85.11,398.03,0,3,6,4,True,0
+CUST-01802,34,Month-to-Month,Fiber Optic,76.8,2604.45,0,3,33,9,False,1
+CUST-01803,33,One Year,Fiber Optic,72.39,2363.23,0,0,9,13,False,0
+CUST-01804,19,Two Year,Fiber Optic,80.21,1469.51,5,1,37,11,False,0
+CUST-01805,10,One Year,DSL,61.94,565.73,5,0,77,6,False,0
+CUST-01806,4,Month-to-Month,None,46.19,192.06,0,2,16,3,False,1
+CUST-01807,1,One Year,Fiber Optic,75.33,29.28,15,1,39,5,False,0
+CUST-01808,35,Month-to-Month,Fiber Optic,58.74,1821.97,10,1,2,10,True,0
+CUST-01809,7,Month-to-Month,DSL,59.48,365.99,5,2,26,9,False,0
+CUST-01810,70,Month-to-Month,Fiber Optic,79.42,4440.28,20,4,11,19,False,0
+CUST-01811,18,One Year,None,22.67,412.57,0,1,12,19,False,0
+CUST-01812,47,Month-to-Month,Fiber Optic,84.42,3976.86,0,1,1,11,True,0
+CUST-01813,49,Month-to-Month,Fiber Optic,51.65,2486.54,0,0,44,6,False,0
+CUST-01814,36,Two Year,Fiber Optic,86.53,2955.11,5,1,24,11,False,0
+CUST-01815,64,Month-to-Month,None,18.0,1133.24,0,1,71,14,False,0
+CUST-01816,8,Month-to-Month,Fiber Optic,113.97,788.35,15,2,17,8,True,1
+CUST-01817,17,Month-to-Month,DSL,48.88,824.27,0,2,5,5,True,0
+CUST-01818,19,Month-to-Month,Fiber Optic,75.18,1354.98,5,3,2,18,True,0
+CUST-01819,10,One Year,Fiber Optic,74.33,687.51,5,0,15,3,True,0
+CUST-01820,22,Month-to-Month,None,36.19,839.3,0,3,41,11,False,0
+CUST-01821,23,Month-to-Month,Fiber Optic,68.48,1385.45,10,3,17,9,True,1
+CUST-01822,56,Two Year,Fiber Optic,114.92,5781.97,10,1,39,14,False,0
+CUST-01823,22,Two Year,DSL,80.84,1514.4,15,1,11,3,True,0
+CUST-01824,64,One Year,None,32.03,1838.64,10,0,13,16,True,0
+CUST-01825,56,Two Year,Fiber Optic,113.48,6018.04,5,1,1,10,False,0
+CUST-01826,65,Two Year,Fiber Optic,87.74,5657.81,0,3,16,14,False,0
+CUST-01827,8,Month-to-Month,None,33.74,225.64,10,1,15,4,True,0
+CUST-01828,71,One Year,DSL,80.71,5706.43,0,0,1,15,True,0
+CUST-01829,45,One Year,None,26.84,1249.78,0,2,41,15,False,0
+CUST-01830,71,Month-to-Month,DSL,61.29,4408.21,0,0,61,8,False,1
+CUST-01831,26,Month-to-Month,DSL,44.22,1033.48,10,1,7,10,True,0
+CUST-01832,69,Month-to-Month,Fiber Optic,98.13,6735.85,0,0,32,11,False,1
+CUST-01833,43,One Year,Fiber Optic,92.39,2998.03,25,1,2,14,True,0
+CUST-01834,6,Two Year,DSL,73.34,415.51,0,0,40,8,False,0
+CUST-01835,30,One Year,DSL,77.58,2313.67,0,2,13,13,True,0
+CUST-01836,10,Month-to-Month,None,28.81,272.38,0,1,14,8,False,1
+CUST-01837,68,Month-to-Month,DSL,54.36,3683.97,0,4,10,18,False,0
+CUST-01838,22,Month-to-Month,Fiber Optic,79.06,1730.45,0,0,2,11,True,0
+CUST-01839,17,One Year,DSL,46.26,674.94,10,0,1,10,False,0
+CUST-01840,40,Two Year,DSL,58.62,2327.25,0,1,12,13,True,0
+CUST-01841,31,Two Year,Fiber Optic,80.78,2529.68,0,0,5,10,True,0
+CUST-01842,7,Two Year,DSL,47.65,332.71,0,4,22,4,True,0
+CUST-01843,59,Two Year,DSL,50.37,2974.96,0,2,12,9,True,0
+CUST-01844,61,Two Year,Fiber Optic,89.25,4299.59,20,3,1,12,False,0
+CUST-01845,54,Month-to-Month,DSL,75.0,4073.69,0,2,9,9,True,0
+CUST-01846,45,Month-to-Month,DSL,80.97,3079.96,15,3,43,16,False,1
+CUST-01847,29,Month-to-Month,None,35.03,993.18,5,2,4,6,True,0
+CUST-01848,40,Month-to-Month,Fiber Optic,84.84,3397.46,0,1,17,9,False,1
+CUST-01849,38,Month-to-Month,DSL,50.8,1626.79,15,0,1,8,True,0
+CUST-01850,12,Month-to-Month,Fiber Optic,76.79,879.54,0,4,58,7,False,1
+CUST-01851,6,Two Year,DSL,51.4,316.51,15,0,7,5,True,0
+CUST-01852,19,Month-to-Month,Fiber Optic,79.88,1461.92,5,3,3,12,True,1
+CUST-01853,33,Two Year,None,26.91,909.61,0,2,41,11,False,0
+CUST-01854,12,One Year,None,26.5,299.87,20,0,4,4,False,0
+CUST-01855,8,One Year,DSL,55.72,451.36,0,1,8,5,False,1
+CUST-01856,62,One Year,DSL,55.77,2627.12,25,1,1,13,True,0
+CUST-01857,27,Month-to-Month,Fiber Optic,62.87,1346.03,20,3,54,12,True,0
+CUST-01858,43,One Year,DSL,52.7,2284.54,0,1,7,14,False,0
+CUST-01859,38,Month-to-Month,Fiber Optic,83.68,3164.09,0,3,10,12,False,0
+CUST-01860,53,Two Year,DSL,36.75,1642.99,15,1,50,11,False,0
+CUST-01861,54,Month-to-Month,Fiber Optic,81.49,4402.89,0,3,18,6,True,1
+CUST-01862,22,Month-to-Month,DSL,59.63,1148.99,10,1,33,17,True,0
+CUST-01863,62,One Year,Fiber Optic,108.95,6763.14,0,1,29,10,False,1
+CUST-01864,27,One Year,DSL,66.7,1793.1,0,1,22,15,False,0
+CUST-01865,61,Month-to-Month,DSL,49.5,2818.84,5,0,6,9,True,0
+CUST-01866,30,One Year,Fiber Optic,92.83,2494.97,10,1,29,13,False,0
+CUST-01867,8,Month-to-Month,Fiber Optic,79.43,563.27,10,0,1,10,False,0
+CUST-01868,55,One Year,None,33.6,1684.52,10,2,1,12,True,0
+CUST-01869,3,Month-to-Month,DSL,66.39,206.3,0,1,2,7,True,0
+CUST-01870,56,Month-to-Month,Fiber Optic,107.09,6033.23,0,2,31,15,False,0
+CUST-01871,4,Month-to-Month,Fiber Optic,85.88,356.52,0,4,10,8,True,1
+CUST-01872,15,Month-to-Month,Fiber Optic,61.64,910.75,0,1,117,8,False,1
+CUST-01873,44,Month-to-Month,DSL,53.37,2346.82,0,1,22,16,False,0
+CUST-01874,68,Month-to-Month,DSL,72.01,4643.14,5,1,12,10,True,0
+CUST-01875,30,Month-to-Month,Fiber Optic,50.59,1529.9,0,1,27,13,False,1
+CUST-01876,9,Month-to-Month,DSL,48.05,433.95,0,2,25,3,True,0
+CUST-01877,17,One Year,DSL,50.12,751.12,10,1,55,13,True,0
+CUST-01878,65,Month-to-Month,DSL,21.66,1408.12,0,4,17,11,False,1
+CUST-01879,53,One Year,Fiber Optic,70.25,2803.97,25,1,1,8,False,0
+CUST-01880,8,Two Year,Fiber Optic,104.45,810.44,0,3,24,7,True,0
+CUST-01881,28,Month-to-Month,Fiber Optic,70.18,1972.97,0,1,29,14,False,1
+CUST-01882,20,Two Year,Fiber Optic,71.71,1107.89,20,1,57,11,False,0
+CUST-01883,13,Month-to-Month,Fiber Optic,75.74,963.03,5,6,42,12,False,1
+CUST-01884,61,Month-to-Month,Fiber Optic,89.83,4670.87,15,1,15,15,False,0
+CUST-01885,45,One Year,Fiber Optic,97.93,4447.58,0,2,18,8,True,0
+CUST-01886,13,One Year,DSL,65.41,822.42,0,0,3,10,True,0
+CUST-01887,47,Two Year,Fiber Optic,104.72,4457.99,10,1,76,10,False,1
+CUST-01888,30,Month-to-Month,DSL,50.43,1536.29,0,2,48,7,True,1
+CUST-01889,5,Two Year,Fiber Optic,104.33,491.01,5,0,7,1,False,1
+CUST-01890,33,Month-to-Month,DSL,43.65,1431.03,0,1,40,22,True,0
+CUST-01891,14,Month-to-Month,Fiber Optic,58.87,797.05,0,4,35,7,True,0
+CUST-01892,18,Month-to-Month,DSL,56.09,975.97,0,0,1,13,True,0
+CUST-01893,64,Two Year,DSL,64.87,3510.15,15,1,15,6,True,0
+CUST-01894,52,Month-to-Month,Fiber Optic,77.89,4018.89,0,0,24,9,True,0
+CUST-01895,10,Two Year,DSL,68.5,553.64,25,1,62,8,False,0
+CUST-01896,62,One Year,Fiber Optic,80.62,4960.89,0,1,85,4,False,0
+CUST-01897,42,One Year,DSL,58.69,2345.45,5,1,55,13,True,0
+CUST-01898,63,One Year,Fiber Optic,115.44,7283.61,0,1,7,9,True,0
+CUST-01899,54,Two Year,Fiber Optic,60.39,2943.89,10,0,23,12,False,0
+CUST-01900,25,Month-to-Month,Fiber Optic,67.4,1443.38,15,1,1,11,True,0
+CUST-01901,39,Month-to-Month,None,18.0,690.56,5,3,2,15,False,0
+CUST-01902,39,One Year,Fiber Optic,100.25,3898.6,0,0,7,10,False,0
+CUST-01903,52,Month-to-Month,DSL,71.94,3368.98,10,2,20,13,False,0
+CUST-01904,18,Month-to-Month,Fiber Optic,76.41,1368.04,0,1,50,10,False,1
+CUST-01905,24,Month-to-Month,Fiber Optic,99.47,2300.48,5,2,2,11,False,1
+CUST-01906,18,Month-to-Month,Fiber Optic,103.3,1725.96,10,5,33,8,False,1
+CUST-01907,22,Month-to-Month,None,29.74,624.43,0,4,117,11,False,1
+CUST-01908,12,Month-to-Month,DSL,52.97,521.3,10,4,74,10,True,1
+CUST-01909,3,Two Year,Fiber Optic,92.32,263.49,10,2,25,4,True,0
+CUST-01910,68,Month-to-Month,DSL,64.44,4408.68,0,1,5,11,True,0
+CUST-01911,6,Two Year,Fiber Optic,84.14,553.76,0,0,19,2,True,0
+CUST-01912,64,Two Year,Fiber Optic,79.8,5125.65,0,0,11,16,False,0
+CUST-01913,1,Month-to-Month,DSL,71.58,95.74,15,0,12,5,True,0
+CUST-01914,56,One Year,Fiber Optic,92.0,4935.9,5,0,18,10,True,0
+CUST-01915,24,One Year,Fiber Optic,104.57,2546.3,0,0,8,12,True,0
+CUST-01916,38,One Year,DSL,66.31,2541.81,0,1,23,14,False,0
+CUST-01917,21,Month-to-Month,Fiber Optic,95.34,1970.08,0,2,71,7,False,1
+CUST-01918,36,Month-to-Month,None,38.02,1368.51,0,3,44,11,False,0
+CUST-01919,33,Month-to-Month,DSL,61.67,2042.61,0,2,41,10,True,0
+CUST-01920,39,One Year,None,31.06,1208.84,0,0,2,13,True,0
+CUST-01921,29,Two Year,DSL,60.65,1757.9,0,1,72,15,False,0
+CUST-01922,39,One Year,None,19.54,725.03,10,0,7,11,False,0
+CUST-01923,60,One Year,Fiber Optic,99.16,5335.72,10,0,1,9,False,0
+CUST-01924,32,Two Year,DSL,64.56,2085.9,0,1,49,13,False,0
+CUST-01925,27,One Year,DSL,62.97,1623.09,5,3,5,14,True,1
+CUST-01926,10,Month-to-Month,None,26.28,241.36,0,4,6,10,False,1
+CUST-01927,26,Two Year,Fiber Optic,92.71,2383.54,0,0,15,5,False,0
+CUST-01928,10,Month-to-Month,DSL,43.87,286.49,25,6,10,4,False,1
+CUST-01929,14,Month-to-Month,DSL,57.56,777.69,5,7,82,11,False,1
+CUST-01930,69,Month-to-Month,Fiber Optic,92.94,6411.28,0,5,1,12,True,1
+CUST-01931,7,Two Year,None,18.0,105.36,0,2,1,7,True,0
+CUST-01932,35,Month-to-Month,Fiber Optic,82.77,2560.35,10,4,14,9,False,0
+CUST-01933,61,Month-to-Month,Fiber Optic,66.83,4087.45,0,3,9,9,False,1
+CUST-01934,69,Month-to-Month,DSL,53.75,2777.22,25,2,6,8,True,0
+CUST-01935,11,Month-to-Month,Fiber Optic,79.34,854.9,0,1,2,8,True,1
+CUST-01936,12,Month-to-Month,Fiber Optic,103.48,1217.66,0,0,55,2,False,1
+CUST-01937,27,One Year,Fiber Optic,92.42,2364.61,5,2,10,10,True,0
+CUST-01938,40,Two Year,Fiber Optic,92.86,3354.71,10,1,2,15,True,0
+CUST-01939,70,Month-to-Month,DSL,76.56,5082.99,5,2,39,8,False,0
+CUST-01940,15,Month-to-Month,None,33.39,370.97,20,4,16,10,False,0
+CUST-01941,12,Month-to-Month,DSL,58.7,562.07,20,2,43,4,False,1
+CUST-01942,19,Month-to-Month,Fiber Optic,115.66,2223.68,0,2,8,11,False,1
+CUST-01943,63,One Year,DSL,53.67,3382.22,0,0,12,9,True,0
+CUST-01944,3,One Year,None,18.0,55.71,0,2,1,1,False,0
+CUST-01945,28,One Year,DSL,53.53,1340.81,10,0,120,9,False,0
+CUST-01946,9,Month-to-Month,Fiber Optic,81.43,637.34,10,3,33,12,False,0
+CUST-01947,12,One Year,Fiber Optic,94.78,1114.29,0,3,120,7,False,1
+CUST-01948,67,Month-to-Month,None,25.52,1326.33,20,0,11,13,True,0
+CUST-01949,1,Month-to-Month,None,30.24,59.77,0,1,1,2,True,1
+CUST-01950,24,Two Year,Fiber Optic,85.03,1746.17,15,2,25,13,True,0
+CUST-01951,66,One Year,None,26.01,1461.22,15,2,23,3,True,0
+CUST-01952,44,Two Year,Fiber Optic,80.02,3528.27,0,0,5,6,False,0
+CUST-01953,6,Two Year,Fiber Optic,82.8,505.29,0,4,8,9,True,0
+CUST-01954,34,One Year,DSL,55.52,1869.32,0,0,25,9,False,0
+CUST-01955,70,Two Year,DSL,55.57,3103.79,20,1,27,11,True,0
+CUST-01956,29,Month-to-Month,Fiber Optic,58.66,1689.28,0,2,28,12,True,0
+CUST-01957,39,Month-to-Month,None,35.39,1235.96,15,4,7,12,True,0
+CUST-01958,39,Month-to-Month,None,34.98,1321.51,5,4,1,13,True,0
+CUST-01959,48,Month-to-Month,Fiber Optic,77.75,3549.6,5,1,17,16,False,1
+CUST-01960,14,Month-to-Month,DSL,51.24,608.04,20,3,17,9,False,0
+CUST-01961,61,Month-to-Month,DSL,68.62,4216.81,0,0,5,8,True,0
+CUST-01962,72,One Year,DSL,70.19,4513.8,10,1,86,12,False,0
+CUST-01963,11,Two Year,None,36.53,396.26,0,5,100,3,False,1
+CUST-01964,59,One Year,DSL,59.61,3516.58,0,2,44,11,False,0
+CUST-01965,59,Month-to-Month,Fiber Optic,108.3,6404.99,0,1,1,11,True,0
+CUST-01966,54,One Year,Fiber Optic,101.06,5451.64,0,3,1,9,True,0
+CUST-01967,27,Month-to-Month,None,25.68,621.56,10,4,72,12,False,0
+CUST-01968,34,Month-to-Month,None,31.58,1062.19,0,2,69,11,False,0
+CUST-01969,61,Month-to-Month,Fiber Optic,95.99,5588.84,5,3,2,16,True,0
+CUST-01970,12,Month-to-Month,Fiber Optic,74.95,863.32,0,4,1,4,False,1
+CUST-01971,60,Month-to-Month,DSL,43.01,2311.86,10,1,34,12,True,0
+CUST-01972,67,Two Year,Fiber Optic,55.64,3122.61,15,2,75,9,False,0
+CUST-01973,50,One Year,Fiber Optic,89.12,3984.66,10,1,10,13,True,0
+CUST-01974,25,One Year,None,22.1,422.3,25,0,11,16,False,0
+CUST-01975,41,Month-to-Month,DSL,58.99,2426.99,0,2,35,7,True,1
+CUST-01976,4,Two Year,None,23.54,86.33,0,3,1,5,True,0
+CUST-01977,68,One Year,DSL,48.16,3139.24,5,2,36,8,False,0
+CUST-01978,25,Month-to-Month,Fiber Optic,109.59,2773.6,0,1,6,9,True,1
+CUST-01979,5,One Year,None,23.66,104.74,10,1,6,8,False,0
+CUST-01980,58,Month-to-Month,Fiber Optic,70.94,3503.6,15,3,24,16,False,0
+CUST-01981,48,Month-to-Month,Fiber Optic,95.33,4564.53,0,3,1,11,True,1
+CUST-01982,45,Month-to-Month,None,35.1,1279.27,20,6,5,9,True,0
+CUST-01983,4,Month-to-Month,DSL,46.19,154.91,0,1,57,8,False,0
+CUST-01984,55,Month-to-Month,None,29.03,1481.88,10,2,49,8,False,0
+CUST-01985,46,Month-to-Month,Fiber Optic,89.6,4150.1,0,2,28,5,False,1
+CUST-01986,58,Month-to-Month,None,26.72,1364.81,10,1,2,10,True,0
+CUST-01987,60,Two Year,DSL,68.24,4074.67,0,0,32,13,False,0
+CUST-01988,16,Month-to-Month,DSL,53.01,689.06,20,1,18,16,False,1
+CUST-01989,16,Month-to-Month,None,37.28,468.73,20,6,18,10,False,1
+CUST-01990,67,Month-to-Month,Fiber Optic,54.01,3451.35,5,0,10,15,True,0
+CUST-01991,39,Two Year,DSL,61.29,2261.81,5,0,9,8,True,0
+CUST-01992,32,One Year,DSL,86.75,2536.52,10,0,6,19,False,0
+CUST-01993,21,Two Year,DSL,37.3,744.34,5,2,2,8,False,0
+CUST-01994,47,Month-to-Month,None,21.43,1017.36,5,1,5,13,True,0
+CUST-01995,55,Month-to-Month,DSL,54.93,2885.16,5,1,12,7,False,1
+CUST-01996,1,One Year,Fiber Optic,77.06,31.77,15,2,3,4,True,0
+CUST-01997,40,Month-to-Month,Fiber Optic,91.91,3360.92,10,2,1,9,True,0
+CUST-01998,72,Two Year,None,18.0,1323.47,0,3,13,6,True,0
+CUST-01999,21,Two Year,None,34.0,580.7,20,1,12,13,True,0
+CUST-02000,21,Month-to-Month,None,31.21,671.58,0,0,1,7,True,1
+CUST-02001,64,Two Year,Fiber Optic,84.56,5382.11,0,1,15,8,True,0
+CUST-02002,5,One Year,Fiber Optic,72.0,224.89,25,1,17,5,True,0
+CUST-02003,29,Month-to-Month,DSL,75.91,2200.35,0,1,7,9,False,0
+CUST-02004,33,Month-to-Month,DSL,55.07,1851.78,0,2,4,9,False,1
+CUST-02005,58,Month-to-Month,Fiber Optic,71.34,3940.73,5,1,30,11,False,0
+CUST-02006,10,Two Year,DSL,67.29,614.69,15,3,14,7,True,0
+CUST-02007,32,Month-to-Month,Fiber Optic,72.77,2361.67,0,4,4,18,False,1
+CUST-02008,11,Month-to-Month,DSL,58.63,613.2,5,1,7,14,True,0
+CUST-02009,57,One Year,Fiber Optic,92.41,5296.96,0,0,31,13,False,0
+CUST-02010,46,Month-to-Month,Fiber Optic,100.64,4667.5,0,0,46,15,False,0
+CUST-02011,36,Month-to-Month,Fiber Optic,82.78,2978.08,0,2,6,11,True,0
+CUST-02012,29,One Year,None,29.95,863.21,0,2,17,12,True,1
+CUST-02013,12,Month-to-Month,DSL,60.71,586.33,20,4,65,5,False,1
+CUST-02014,67,Month-to-Month,None,29.9,1742.67,10,2,11,13,False,0
+CUST-02015,47,Month-to-Month,Fiber Optic,90.98,3641.66,15,3,16,15,False,0
+CUST-02016,23,Month-to-Month,Fiber Optic,63.2,1180.89,20,3,19,11,False,0
+CUST-02017,30,Month-to-Month,Fiber Optic,78.88,1896.73,20,2,39,15,False,1
+CUST-02018,53,One Year,DSL,66.18,3165.4,10,4,2,7,True,0
+CUST-02019,52,Two Year,Fiber Optic,76.54,3978.99,0,1,28,11,False,0
+CUST-02020,34,Month-to-Month,DSL,52.2,1458.65,15,1,24,18,True,0
+CUST-02021,22,Two Year,DSL,48.46,1054.38,5,1,5,4,False,0
+CUST-02022,48,One Year,None,28.51,1359.28,0,1,8,8,True,0
+CUST-02023,48,One Year,Fiber Optic,85.26,4077.04,0,1,14,10,False,1
+CUST-02024,44,One Year,DSL,57.24,2552.51,0,0,26,12,False,0
+CUST-02025,6,One Year,Fiber Optic,69.29,419.42,5,1,20,9,True,0
+CUST-02026,35,Two Year,Fiber Optic,98.74,2944.34,15,3,2,10,True,0
+CUST-02027,45,Month-to-Month,DSL,52.34,2256.77,5,1,64,11,True,1
+CUST-02028,69,One Year,DSL,61.41,4208.42,0,0,5,13,False,0
+CUST-02029,38,Month-to-Month,DSL,50.73,1925.72,0,4,35,9,False,0
+CUST-02030,25,Month-to-Month,Fiber Optic,90.27,1950.61,15,2,7,6,True,1
+CUST-02031,41,One Year,None,25.16,1014.63,0,1,12,14,False,0
+CUST-02032,13,Month-to-Month,None,41.11,509.47,0,2,2,13,False,0
+CUST-02033,7,Month-to-Month,Fiber Optic,108.42,647.06,15,4,30,8,True,0
+CUST-02034,49,Month-to-Month,None,36.99,1543.18,15,3,15,8,False,0
+CUST-02035,72,Month-to-Month,Fiber Optic,85.49,5863.71,5,2,17,15,True,0
+CUST-02036,61,One Year,DSL,60.02,3260.64,10,2,5,14,True,0
+CUST-02037,43,One Year,None,25.69,1040.94,0,3,1,10,True,0
+CUST-02038,3,Month-to-Month,DSL,54.77,154.48,20,4,69,7,False,0
+CUST-02039,72,Month-to-Month,DSL,61.08,4150.8,5,1,5,12,True,0
+CUST-02040,33,Month-to-Month,Fiber Optic,112.56,3327.78,10,3,11,6,True,1
+CUST-02041,21,Month-to-Month,DSL,39.83,781.85,0,1,33,14,False,0
+CUST-02042,65,One Year,DSL,38.35,2269.05,10,1,120,9,False,1
+CUST-02043,54,One Year,Fiber Optic,74.51,4032.3,0,1,20,11,True,0
+CUST-02044,54,Month-to-Month,Fiber Optic,71.68,3684.94,5,2,8,14,True,1
+CUST-02045,20,Month-to-Month,DSL,38.68,703.83,10,3,17,7,False,0
+CUST-02046,72,Two Year,DSL,65.16,3936.29,15,4,19,13,True,0
+CUST-02047,33,One Year,DSL,64.32,2097.93,0,2,1,12,False,0
+CUST-02048,39,Month-to-Month,None,28.22,924.2,15,2,12,14,True,0
+CUST-02049,55,Month-to-Month,DSL,70.55,3861.53,0,2,13,15,True,0
+CUST-02050,48,Month-to-Month,Fiber Optic,97.22,4426.44,5,1,4,20,True,0
+CUST-02051,13,Two Year,Fiber Optic,77.18,1009.49,0,2,46,10,False,0
+CUST-02052,22,Month-to-Month,DSL,64.47,1443.5,0,0,32,8,True,1
+CUST-02053,27,Month-to-Month,DSL,52.48,1096.56,20,4,13,6,True,0
+CUST-02054,69,Two Year,DSL,44.26,3053.72,0,3,4,11,False,0
+CUST-02055,52,One Year,DSL,51.17,2146.46,20,0,25,6,False,0
+CUST-02056,27,Month-to-Month,DSL,57.52,1529.94,0,3,4,8,True,1
+CUST-02057,53,Month-to-Month,DSL,60.1,2861.95,10,3,85,11,False,0
+CUST-02058,54,Month-to-Month,None,24.06,1310.9,0,2,2,14,False,0
+CUST-02059,29,One Year,Fiber Optic,91.55,2389.74,10,1,70,14,True,0
+CUST-02060,30,Month-to-Month,DSL,58.34,1417.01,20,1,2,15,False,0
+CUST-02061,65,Two Year,DSL,64.57,3989.56,5,0,40,11,False,0
+CUST-02062,41,Two Year,Fiber Optic,101.83,4167.23,0,1,8,10,True,0
+CUST-02063,11,One Year,DSL,60.23,533.83,15,1,19,4,True,1
+CUST-02064,52,One Year,DSL,47.09,2209.99,10,1,2,10,True,0
+CUST-02065,43,Month-to-Month,DSL,36.18,1558.24,0,1,23,7,True,0
+CUST-02066,37,Month-to-Month,DSL,66.24,2180.97,10,4,8,12,False,0
+CUST-02067,53,One Year,Fiber Optic,83.95,4018.97,10,0,15,4,False,0
+CUST-02068,66,Month-to-Month,Fiber Optic,60.24,3609.95,10,2,37,8,False,0
+CUST-02069,24,Month-to-Month,Fiber Optic,109.44,2610.06,0,2,15,14,True,0
+CUST-02070,31,Month-to-Month,Fiber Optic,82.85,2550.16,0,1,10,11,True,1
+CUST-02071,14,Month-to-Month,DSL,64.65,659.72,25,2,1,18,True,0
+CUST-02072,47,Month-to-Month,None,26.99,1163.14,5,2,22,10,False,1
+CUST-02073,29,One Year,DSL,70.23,1984.95,5,2,26,9,True,1
+CUST-02074,25,Two Year,Fiber Optic,73.23,1361.84,25,0,6,10,False,1
+CUST-02075,51,One Year,Fiber Optic,112.75,5728.79,0,0,11,9,False,0
+CUST-02076,30,Two Year,Fiber Optic,92.65,2751.33,0,1,13,16,True,0
+CUST-02077,34,Month-to-Month,DSL,64.28,1957.27,10,1,1,12,False,1
+CUST-02078,32,Two Year,Fiber Optic,85.98,2458.84,10,0,32,10,False,0
+CUST-02079,19,Month-to-Month,DSL,25.63,401.18,25,1,69,9,False,0
+CUST-02080,10,Month-to-Month,DSL,54.39,458.29,10,3,3,8,False,1
+CUST-02081,60,Two Year,DSL,67.61,4018.14,0,0,5,9,True,0
+CUST-02082,7,Month-to-Month,Fiber Optic,114.15,812.84,0,2,1,4,False,1
+CUST-02083,24,Month-to-Month,Fiber Optic,103.46,2480.36,0,3,1,14,True,1
+CUST-02084,49,Month-to-Month,DSL,53.62,2096.33,20,0,4,16,False,0
+CUST-02085,10,Month-to-Month,DSL,45.29,466.89,0,1,3,4,True,1
+CUST-02086,48,Month-to-Month,Fiber Optic,104.86,4785.03,5,2,13,14,False,0
+CUST-02087,53,One Year,None,38.29,2028.2,0,1,46,9,False,0
+CUST-02088,48,Two Year,DSL,65.38,3103.1,0,1,1,5,True,0
+CUST-02089,22,Month-to-Month,Fiber Optic,84.29,1812.68,0,3,57,16,True,1
+CUST-02090,2,One Year,Fiber Optic,138.02,230.93,10,1,113,2,False,1
+CUST-02091,64,Month-to-Month,Fiber Optic,88.26,5621.53,0,2,4,10,True,0
+CUST-02092,24,Two Year,Fiber Optic,76.13,1377.07,25,0,24,11,False,0
+CUST-02093,58,Month-to-Month,Fiber Optic,71.86,3289.34,20,1,6,8,False,0
+CUST-02094,15,Month-to-Month,DSL,63.72,944.62,0,1,33,11,True,1
+CUST-02095,12,Month-to-Month,Fiber Optic,101.56,1031.59,15,5,29,8,False,1
+CUST-02096,57,One Year,None,28.12,1601.85,0,1,3,10,False,0
+CUST-02097,68,Two Year,None,23.68,1620.21,0,2,1,12,False,0
+CUST-02098,62,One Year,Fiber Optic,108.06,6691.56,0,1,8,6,True,0
+CUST-02099,55,Two Year,Fiber Optic,74.43,3462.92,15,0,26,15,True,0
+CUST-02100,18,Month-to-Month,DSL,54.54,914.66,10,3,2,18,True,0
+CUST-02101,66,Month-to-Month,None,27.36,1797.76,0,3,14,15,False,0
+CUST-02102,49,Month-to-Month,None,42.7,1918.55,10,0,18,8,False,0
+CUST-02103,13,Month-to-Month,Fiber Optic,93.1,1081.14,10,0,57,10,False,1
+CUST-02104,10,Month-to-Month,Fiber Optic,77.99,701.5,10,3,4,7,True,0
+CUST-02105,63,Month-to-Month,Fiber Optic,89.03,5324.98,5,3,6,10,False,1
+CUST-02106,20,Month-to-Month,None,20.36,351.9,15,2,33,6,False,0
+CUST-02107,56,One Year,DSL,55.79,2801.32,10,0,31,14,False,0
+CUST-02108,10,Month-to-Month,DSL,76.97,772.1,0,4,14,5,True,1
+CUST-02109,21,One Year,DSL,49.18,916.13,15,2,12,16,False,0
+CUST-02110,21,One Year,Fiber Optic,83.82,1786.44,0,1,1,13,True,0
+CUST-02111,21,Month-to-Month,DSL,67.66,1305.17,10,1,7,8,True,0
+CUST-02112,49,Month-to-Month,Fiber Optic,110.35,4832.89,10,2,37,7,False,1
+CUST-02113,66,One Year,DSL,71.21,4670.36,0,5,45,13,False,0
+CUST-02114,66,One Year,DSL,52.15,3447.34,0,2,3,9,True,0
+CUST-02115,54,Month-to-Month,DSL,59.02,2887.64,10,3,73,6,False,1
+CUST-02116,15,Month-to-Month,Fiber Optic,92.84,1170.73,15,3,31,6,False,1
+CUST-02117,70,One Year,None,34.32,2024.6,15,1,20,6,True,0
+CUST-02118,40,One Year,DSL,64.87,2370.17,10,0,18,13,False,0
+CUST-02119,40,Month-to-Month,Fiber Optic,103.3,4149.15,0,5,32,10,True,1
+CUST-02120,51,Month-to-Month,Fiber Optic,48.87,2518.82,0,0,9,14,True,0
+CUST-02121,56,Two Year,DSL,59.01,2963.07,10,2,58,10,True,0
+CUST-02122,69,Month-to-Month,Fiber Optic,88.37,6084.53,0,2,26,10,False,0
+CUST-02123,42,Two Year,Fiber Optic,75.36,2872.33,10,0,43,16,True,0
+CUST-02124,44,Month-to-Month,Fiber Optic,80.77,3547.31,0,1,4,10,True,0
+CUST-02125,54,Month-to-Month,Fiber Optic,117.43,6325.95,0,4,17,6,False,1
+CUST-02126,19,Month-to-Month,Fiber Optic,105.66,1783.96,10,2,12,8,False,0
+CUST-02127,23,Month-to-Month,DSL,70.12,1438.7,10,1,1,11,False,1
+CUST-02128,46,Two Year,Fiber Optic,80.49,3354.16,10,0,31,15,False,0
+CUST-02129,5,Month-to-Month,DSL,48.84,206.46,0,6,2,5,True,1
+CUST-02130,24,Two Year,Fiber Optic,99.28,2041.04,15,0,1,9,True,0
+CUST-02131,52,Month-to-Month,Fiber Optic,84.0,4131.89,5,3,52,6,False,1
+CUST-02132,71,Two Year,Fiber Optic,56.54,3406.93,15,0,101,11,False,0
+CUST-02133,38,Two Year,DSL,59.37,2026.8,10,0,54,12,True,0
+CUST-02134,29,One Year,None,34.42,992.66,0,2,15,13,True,0
+CUST-02135,32,Month-to-Month,DSL,54.26,1555.51,10,3,1,10,True,0
+CUST-02136,50,One Year,Fiber Optic,86.83,4113.32,5,2,4,12,True,0
+CUST-02137,40,One Year,Fiber Optic,82.04,3103.23,5,1,45,12,False,1
+CUST-02138,2,Two Year,Fiber Optic,119.78,248.6,10,0,10,6,False,0
+CUST-02139,39,Month-to-Month,None,19.38,756.45,0,1,17,12,True,0
+CUST-02140,29,Month-to-Month,Fiber Optic,99.51,2305.48,20,2,95,11,False,1
+CUST-02141,51,Month-to-Month,None,22.46,1129.34,0,4,11,9,False,0
+CUST-02142,64,One Year,DSL,51.71,3299.24,0,2,4,5,True,0
+CUST-02143,70,Two Year,DSL,59.28,3511.13,15,3,2,9,True,0
+CUST-02144,44,Month-to-Month,None,36.77,1637.01,0,3,25,15,False,0
+CUST-02145,27,One Year,Fiber Optic,68.67,1371.73,25,0,10,12,True,0
+CUST-02146,32,Two Year,DSL,68.82,2146.08,0,0,59,14,False,0
+CUST-02147,13,Month-to-Month,Fiber Optic,108.01,1405.59,0,0,35,9,False,0
+CUST-02148,68,Month-to-Month,None,29.85,2022.82,0,2,41,20,False,0
+CUST-02149,62,One Year,DSL,57.89,3574.54,0,2,12,10,False,0
+CUST-02150,62,One Year,Fiber Optic,112.28,6984.15,0,1,67,16,False,0
+CUST-02151,24,Month-to-Month,None,28.87,624.54,0,5,50,4,False,0
+CUST-02152,24,Two Year,Fiber Optic,103.9,2533.01,0,2,26,7,True,0
+CUST-02153,62,One Year,Fiber Optic,96.5,6009.37,0,4,90,8,False,1
+CUST-02154,40,Two Year,DSL,48.85,1938.3,0,1,44,11,False,0
+CUST-02155,51,Two Year,Fiber Optic,100.01,5089.24,0,2,50,12,False,0
+CUST-02156,36,Two Year,None,31.07,1131.13,0,2,69,12,False,0
+CUST-02157,32,Month-to-Month,DSL,39.42,1274.72,0,2,24,12,True,0
+CUST-02158,46,Month-to-Month,DSL,47.09,2150.29,0,3,43,11,False,0
+CUST-02159,59,Month-to-Month,Fiber Optic,71.71,4190.47,0,3,21,14,False,1
+CUST-02160,25,Month-to-Month,Fiber Optic,103.91,2650.59,0,4,5,14,False,0
+CUST-02161,59,One Year,None,23.31,1399.19,0,0,6,10,False,0
+CUST-02162,18,Month-to-Month,Fiber Optic,79.41,1147.43,20,2,2,11,False,0
+CUST-02163,30,Month-to-Month,DSL,72.99,2194.09,0,0,44,14,False,1
+CUST-02164,66,Month-to-Month,Fiber Optic,77.2,5110.73,0,0,5,9,True,0
+CUST-02165,69,Month-to-Month,Fiber Optic,96.77,6027.94,10,5,29,6,True,1
+CUST-02166,67,Month-to-Month,DSL,47.73,2985.86,5,4,8,9,False,0
+CUST-02167,23,One Year,DSL,66.38,1517.97,0,0,1,15,False,0
+CUST-02168,61,Two Year,DSL,52.55,2713.35,15,0,27,8,False,0
+CUST-02169,68,Month-to-Month,None,40.81,2493.54,10,4,20,14,True,0
+CUST-02170,71,Two Year,Fiber Optic,93.49,4997.61,25,3,5,19,True,0
+CUST-02171,2,Two Year,Fiber Optic,97.38,111.06,20,0,11,5,True,0
+CUST-02172,54,Month-to-Month,Fiber Optic,90.55,4611.49,5,2,1,19,False,0
+CUST-02173,72,One Year,DSL,70.73,4566.26,10,0,3,8,False,0
+CUST-02174,56,Month-to-Month,Fiber Optic,95.34,5342.9,0,2,10,15,False,0
+CUST-02175,17,Month-to-Month,DSL,56.83,793.69,20,0,13,12,True,0
+CUST-02176,55,One Year,Fiber Optic,93.97,4950.72,5,2,1,14,False,0
+CUST-02177,8,Month-to-Month,DSL,39.93,312.28,0,2,1,3,False,1
+CUST-02178,35,Two Year,DSL,75.66,2668.86,0,2,30,10,True,0
+CUST-02179,46,Two Year,None,21.57,960.36,5,1,41,17,False,0
+CUST-02180,33,Two Year,Fiber Optic,72.56,2288.3,5,0,9,13,False,0
+CUST-02181,51,One Year,None,24.34,1054.53,15,0,9,19,True,0
+CUST-02182,18,One Year,Fiber Optic,81.04,1448.73,0,2,23,12,True,1
+CUST-02183,44,Two Year,Fiber Optic,91.03,3377.89,15,1,75,9,False,0
+CUST-02184,47,Month-to-Month,Fiber Optic,86.04,4015.59,0,1,15,9,False,0
+CUST-02185,46,Month-to-Month,Fiber Optic,70.02,3068.55,5,3,57,14,False,0
+CUST-02186,21,One Year,DSL,55.65,1167.29,0,2,4,9,False,0
+CUST-02187,22,Month-to-Month,Fiber Optic,54.42,1186.85,0,3,5,12,True,0
+CUST-02188,19,Month-to-Month,Fiber Optic,38.09,740.33,0,3,38,7,False,1
+CUST-02189,34,Month-to-Month,DSL,68.18,2313.11,0,1,39,11,False,0
+CUST-02190,43,One Year,None,21.59,905.54,0,1,16,16,True,0
+CUST-02191,27,Month-to-Month,DSL,64.6,1475.91,15,3,120,10,False,1
+CUST-02192,30,Month-to-Month,DSL,48.51,1475.82,0,4,8,14,True,0
+CUST-02193,21,Month-to-Month,Fiber Optic,90.4,1682.97,10,1,1,11,True,0
+CUST-02194,16,Month-to-Month,DSL,39.93,580.22,10,2,1,12,True,0
+CUST-02195,48,Two Year,Fiber Optic,67.01,3215.09,0,1,60,11,False,0
+CUST-02196,59,Month-to-Month,Fiber Optic,68.84,3230.23,20,6,27,11,True,1
+CUST-02197,21,One Year,Fiber Optic,84.39,1499.03,15,2,17,8,True,0
+CUST-02198,62,One Year,DSL,42.17,2183.07,15,2,1,14,False,0
+CUST-02199,42,Month-to-Month,Fiber Optic,92.04,3288.57,15,2,25,13,True,0
+CUST-02200,13,Two Year,DSL,58.16,684.16,5,0,37,14,False,0
+CUST-02201,27,One Year,Fiber Optic,82.61,1699.66,25,0,22,9,False,0
+CUST-02202,1,One Year,Fiber Optic,88.58,86.28,0,0,26,11,True,0
+CUST-02203,3,Month-to-Month,Fiber Optic,70.5,197.2,0,2,3,6,True,1
+CUST-02204,25,Month-to-Month,Fiber Optic,66.49,1525.04,10,3,51,10,False,1
+CUST-02205,33,Two Year,Fiber Optic,64.02,2086.86,0,1,8,14,True,0
+CUST-02206,58,Two Year,DSL,72.64,3773.12,10,1,1,13,True,0
+CUST-02207,10,Two Year,DSL,68.91,643.37,0,0,67,6,False,0
+CUST-02208,61,Two Year,Fiber Optic,58.06,3574.4,0,0,23,9,False,0
+CUST-02209,17,Month-to-Month,DSL,49.83,724.51,20,0,23,12,False,0
+CUST-02210,10,Two Year,Fiber Optic,68.02,638.36,0,0,5,6,False,0
+CUST-02211,51,Month-to-Month,Fiber Optic,114.57,5822.68,0,2,21,10,False,1
+CUST-02212,56,Two Year,Fiber Optic,78.74,3970.24,10,3,14,11,False,0
+CUST-02213,44,Month-to-Month,DSL,66.99,2492.53,15,3,29,10,False,0
+CUST-02214,9,Month-to-Month,Fiber Optic,105.42,805.68,15,1,77,5,False,1
+CUST-02215,9,One Year,DSL,73.65,659.91,0,2,15,4,False,0
+CUST-02216,29,Two Year,Fiber Optic,89.22,2080.09,20,0,31,10,False,0
+CUST-02217,33,One Year,DSL,44.42,1295.25,10,2,24,18,True,0
+CUST-02218,72,Month-to-Month,Fiber Optic,89.85,5503.64,15,3,7,20,False,1
+CUST-02219,21,Month-to-Month,DSL,51.44,1052.34,0,1,5,9,False,0
+CUST-02220,14,Two Year,DSL,59.92,828.58,0,1,33,13,True,0
+CUST-02221,69,Month-to-Month,Fiber Optic,96.86,6305.75,5,1,97,7,True,1
+CUST-02222,12,Month-to-Month,Fiber Optic,80.22,904.39,5,2,60,6,False,1
+CUST-02223,2,One Year,DSL,41.27,68.22,0,1,16,4,True,0
+CUST-02224,31,Month-to-Month,None,26.25,796.65,5,4,1,15,True,0
+CUST-02225,29,One Year,None,18.0,468.32,10,2,6,10,True,0
+CUST-02226,45,Month-to-Month,Fiber Optic,93.58,4214.16,0,3,1,3,True,0
+CUST-02227,64,Two Year,DSL,61.25,3723.44,5,0,70,5,False,0
+CUST-02228,68,Two Year,Fiber Optic,99.01,6679.45,0,0,17,14,True,0
+CUST-02229,21,Two Year,Fiber Optic,111.93,1948.03,15,0,37,18,True,1
+CUST-02230,71,One Year,DSL,88.46,5958.66,5,0,7,15,False,0
+CUST-02231,46,Month-to-Month,DSL,72.09,3157.3,5,1,13,11,True,0
+CUST-02232,6,One Year,DSL,54.54,255.92,20,0,8,4,True,0
+CUST-02233,68,Two Year,None,22.04,1327.25,10,2,3,10,False,0
+CUST-02234,10,One Year,Fiber Optic,66.64,660.39,0,1,25,6,False,1
+CUST-02235,43,One Year,DSL,70.82,2732.56,10,0,52,11,False,0
+CUST-02236,57,One Year,Fiber Optic,84.7,3640.4,25,1,31,13,False,0
+CUST-02237,18,One Year,Fiber Optic,68.68,1254.32,0,1,79,7,False,1
+CUST-02238,20,One Year,Fiber Optic,96.01,1714.34,10,1,12,14,True,0
+CUST-02239,35,Month-to-Month,None,35.18,1230.05,0,2,8,17,False,0
+CUST-02240,64,Month-to-Month,DSL,63.33,3452.06,15,1,3,16,False,0
+CUST-02241,17,One Year,Fiber Optic,104.36,1607.32,10,2,15,12,True,0
+CUST-02242,48,Month-to-Month,DSL,66.3,2587.23,20,3,7,12,False,0
+CUST-02243,33,Two Year,None,34.97,1037.91,10,1,35,15,True,0
+CUST-02244,9,One Year,None,24.95,253.77,0,3,86,9,False,1
+CUST-02245,52,Month-to-Month,DSL,62.43,3055.04,5,1,38,11,False,1
+CUST-02246,60,Two Year,Fiber Optic,89.44,4277.18,20,1,24,13,False,0
+CUST-02247,42,One Year,DSL,32.92,1329.24,0,0,1,12,True,0
+CUST-02248,13,One Year,DSL,43.19,565.25,0,0,1,14,False,0
+CUST-02249,12,Month-to-Month,None,23.33,268.15,10,1,49,5,False,0
+CUST-02250,31,Two Year,DSL,70.95,2025.59,5,0,12,11,True,0
+CUST-02251,37,Month-to-Month,Fiber Optic,117.8,4363.31,0,1,22,6,True,0
+CUST-02252,40,One Year,Fiber Optic,68.23,2744.31,0,0,1,12,False,0
+CUST-02253,18,Month-to-Month,DSL,50.66,925.56,0,2,2,14,True,0
+CUST-02254,37,One Year,Fiber Optic,73.15,2406.0,10,0,56,11,False,0
+CUST-02255,22,One Year,Fiber Optic,71.45,1512.63,5,0,24,13,False,0
+CUST-02256,50,One Year,DSL,51.4,2441.73,5,1,15,15,True,0
+CUST-02257,58,Month-to-Month,DSL,93.5,4624.33,15,2,49,7,False,0
+CUST-02258,47,Two Year,None,18.0,842.85,0,0,5,9,True,0
+CUST-02259,1,One Year,DSL,83.26,84.46,10,1,8,8,False,0
+CUST-02260,72,Month-to-Month,None,38.79,2820.61,0,2,20,9,False,0
+CUST-02261,2,Two Year,DSL,45.66,86.22,0,1,1,10,True,0
+CUST-02262,72,One Year,DSL,60.79,4165.14,5,0,106,5,False,0
+CUST-02263,3,Two Year,Fiber Optic,83.86,257.67,10,1,25,6,False,0
+CUST-02264,38,Two Year,DSL,55.3,1677.79,20,2,1,10,False,0
+CUST-02265,8,Two Year,Fiber Optic,75.88,578.91,0,1,5,8,True,0
+CUST-02266,7,One Year,Fiber Optic,90.48,650.26,0,1,38,5,False,1
+CUST-02267,50,One Year,Fiber Optic,91.84,4627.87,0,1,31,10,False,0
+CUST-02268,53,Month-to-Month,None,30.94,1590.05,5,0,12,15,True,0
+CUST-02269,9,One Year,DSL,43.9,412.97,0,1,120,9,False,1
+CUST-02270,71,One Year,None,18.0,963.8,20,0,1,13,True,0
+CUST-02271,24,One Year,None,24.61,486.15,15,0,50,7,False,0
+CUST-02272,23,Two Year,None,21.73,460.19,5,0,1,10,True,0
+CUST-02273,22,Month-to-Month,Fiber Optic,73.37,1534.55,5,1,9,9,False,0
+CUST-02274,34,Month-to-Month,None,28.67,1016.99,0,4,9,9,True,0
+CUST-02275,13,Month-to-Month,None,28.01,318.91,5,4,11,9,True,0
+CUST-02276,31,Month-to-Month,None,18.0,586.16,5,4,34,10,False,0
+CUST-02277,16,Month-to-Month,Fiber Optic,91.83,1165.87,20,3,16,15,False,0
+CUST-02278,4,Month-to-Month,Fiber Optic,119.95,436.64,5,4,3,10,False,0
+CUST-02279,27,Two Year,None,28.08,779.29,0,1,33,9,False,0
+CUST-02280,49,Month-to-Month,Fiber Optic,99.3,4888.81,0,1,8,8,True,0
+CUST-02281,55,Month-to-Month,Fiber Optic,96.33,5314.4,0,7,36,7,False,1
+CUST-02282,26,Month-to-Month,Fiber Optic,78.59,1615.44,20,3,17,8,True,1
+CUST-02283,24,Month-to-Month,Fiber Optic,104.95,2153.53,15,1,5,5,True,1
+CUST-02284,57,Month-to-Month,Fiber Optic,74.4,3578.84,15,4,36,17,False,0
+CUST-02285,50,One Year,None,31.94,1337.52,15,0,17,7,False,0
+CUST-02286,60,Two Year,None,31.25,1872.63,0,1,37,10,True,0
+CUST-02287,66,Month-to-Month,None,27.31,1601.71,10,6,13,7,True,0
+CUST-02288,60,One Year,Fiber Optic,70.58,3837.64,10,2,13,15,False,0
+CUST-02289,68,Month-to-Month,Fiber Optic,73.21,4963.83,0,3,3,5,True,0
+CUST-02290,30,Month-to-Month,Fiber Optic,81.17,2307.83,5,4,1,16,True,0
+CUST-02291,29,Two Year,Fiber Optic,49.1,1259.51,10,4,3,12,True,0
+CUST-02292,24,One Year,Fiber Optic,84.27,1643.92,20,3,2,11,True,0
+CUST-02293,17,Two Year,DSL,43.68,725.91,0,1,9,16,True,0
+CUST-02294,54,Month-to-Month,None,38.35,1685.27,20,0,1,15,False,0
+CUST-02295,52,Month-to-Month,DSL,65.58,2754.84,20,2,1,11,True,0
+CUST-02296,58,Month-to-Month,Fiber Optic,76.68,3546.8,20,4,6,8,False,0
+CUST-02297,13,Month-to-Month,Fiber Optic,80.66,1049.32,0,0,32,7,False,1
+CUST-02298,36,Two Year,Fiber Optic,84.25,3021.16,0,2,59,15,False,0
+CUST-02299,16,Month-to-Month,Fiber Optic,111.78,1623.28,10,2,9,12,False,1
+CUST-02300,65,Two Year,DSL,40.18,2606.84,0,0,8,12,False,0
+CUST-02301,20,Two Year,Fiber Optic,76.48,1519.16,0,1,27,7,False,0
+CUST-02302,11,One Year,DSL,58.02,543.64,15,0,20,8,False,0
+CUST-02303,42,Month-to-Month,None,19.01,758.86,0,5,79,12,False,1
+CUST-02304,64,Month-to-Month,Fiber Optic,92.91,5944.34,0,1,26,14,False,0
+CUST-02305,66,Month-to-Month,Fiber Optic,91.25,4834.24,20,1,19,6,False,0
+CUST-02306,7,Two Year,Fiber Optic,108.52,763.09,0,1,15,7,True,0
+CUST-02307,24,Month-to-Month,Fiber Optic,104.66,2033.26,20,2,11,14,False,1
+CUST-02308,12,Two Year,DSL,49.17,580.61,0,0,43,3,False,0
+CUST-02309,23,One Year,DSL,44.23,1005.81,0,2,26,7,True,0
+CUST-02310,39,Month-to-Month,None,29.29,1114.38,0,3,1,15,False,0
+CUST-02311,21,One Year,DSL,40.73,845.19,0,1,15,12,True,0
+CUST-02312,5,Month-to-Month,Fiber Optic,99.15,544.9,0,2,23,6,True,1
+CUST-02313,37,Two Year,Fiber Optic,89.9,2834.24,15,1,3,11,False,0
+CUST-02314,4,Month-to-Month,Fiber Optic,98.42,300.31,20,2,2,3,True,1
+CUST-02315,17,Two Year,Fiber Optic,69.77,1160.94,0,2,15,7,True,0
+CUST-02316,1,Two Year,None,32.42,18.0,0,0,16,8,True,0
+CUST-02317,7,Two Year,DSL,84.66,512.6,10,2,25,3,False,0
+CUST-02318,32,Month-to-Month,Fiber Optic,90.22,2761.67,5,1,33,14,True,0
+CUST-02319,62,Two Year,Fiber Optic,77.07,4767.66,0,2,1,7,False,0
+CUST-02320,56,Month-to-Month,Fiber Optic,107.03,5969.73,0,4,16,11,False,1
+CUST-02321,8,One Year,None,29.97,218.56,0,0,11,6,False,0
+CUST-02322,3,Month-to-Month,Fiber Optic,70.23,216.39,5,3,14,6,False,0
+CUST-02323,25,Month-to-Month,Fiber Optic,99.53,2486.22,0,0,31,15,False,0
+CUST-02324,47,Month-to-Month,Fiber Optic,41.95,1758.8,10,2,7,12,True,0
+CUST-02325,54,Month-to-Month,DSL,74.61,4021.23,0,0,47,6,False,0
+CUST-02326,60,Month-to-Month,DSL,31.87,1967.35,0,1,29,9,False,0
+CUST-02327,25,Two Year,DSL,47.89,1167.88,5,1,2,13,True,0
+CUST-02328,13,Month-to-Month,Fiber Optic,66.99,907.59,0,1,1,13,True,0
+CUST-02329,2,One Year,Fiber Optic,84.55,91.48,20,0,7,2,False,0
+CUST-02330,11,Month-to-Month,None,35.15,344.21,10,3,2,4,True,0
+CUST-02331,5,One Year,Fiber Optic,58.28,231.57,15,0,15,4,False,0
+CUST-02332,62,Two Year,Fiber Optic,82.25,4858.12,5,0,4,12,True,0
+CUST-02333,20,Month-to-Month,DSL,67.55,1377.5,0,3,13,13,False,1
+CUST-02334,60,One Year,Fiber Optic,113.3,6806.16,0,2,12,12,True,0
+CUST-02335,40,Two Year,Fiber Optic,94.91,3584.77,5,1,3,12,False,0
+CUST-02336,39,Two Year,DSL,89.55,3301.3,5,1,2,10,True,0
+CUST-02337,33,Month-to-Month,DSL,60.36,2007.39,0,2,3,9,True,0
+CUST-02338,59,Month-to-Month,Fiber Optic,112.9,6679.1,0,2,32,12,True,1
+CUST-02339,4,Two Year,Fiber Optic,99.43,401.24,0,1,12,4,False,0
+CUST-02340,7,Month-to-Month,DSL,49.36,348.76,0,5,16,6,False,0
+CUST-02341,31,Two Year,Fiber Optic,83.73,2596.88,0,3,90,7,False,1
+CUST-02342,29,Month-to-Month,Fiber Optic,84.24,2327.54,5,1,5,11,True,0
+CUST-02343,40,Two Year,DSL,50.82,1644.14,20,1,19,12,False,0
+CUST-02344,54,Month-to-Month,DSL,76.03,4121.37,0,4,30,12,True,0
+CUST-02345,43,Month-to-Month,None,36.29,1561.06,0,4,28,15,True,0
+CUST-02346,19,Two Year,Fiber Optic,110.23,2093.14,0,0,81,9,False,0
+CUST-02347,24,Two Year,Fiber Optic,81.9,1963.42,0,2,9,14,False,0
+CUST-02348,55,Two Year,DSL,64.2,3158.39,10,1,11,11,False,0
+CUST-02349,15,Two Year,DSL,53.63,784.62,0,1,2,11,True,1
+CUST-02350,37,Month-to-Month,Fiber Optic,123.49,3440.45,25,2,7,11,True,1
+CUST-02351,39,Month-to-Month,DSL,58.44,1919.46,15,0,24,12,False,0
+CUST-02352,55,Month-to-Month,Fiber Optic,105.5,5532.72,5,3,23,9,True,1
+CUST-02353,52,Month-to-Month,None,26.69,1109.02,20,0,42,6,True,0
+CUST-02354,34,Month-to-Month,None,22.62,712.66,10,2,26,7,False,0
+CUST-02355,23,Two Year,Fiber Optic,88.2,1537.37,25,1,6,10,False,0
+CUST-02356,27,Month-to-Month,None,29.09,806.5,0,0,32,10,True,0
+CUST-02357,30,Month-to-Month,None,29.64,654.99,25,2,11,5,True,0
+CUST-02358,16,Month-to-Month,Fiber Optic,102.21,1645.58,0,2,1,13,False,1
+CUST-02359,46,Month-to-Month,Fiber Optic,75.19,3477.19,0,2,22,12,True,1
+CUST-02360,16,Month-to-Month,DSL,55.33,669.44,20,1,14,8,True,0
+CUST-02361,47,One Year,Fiber Optic,99.34,4711.52,0,1,20,7,True,0
+CUST-02362,55,Month-to-Month,Fiber Optic,74.81,4171.2,0,3,1,10,False,0
+CUST-02363,70,One Year,Fiber Optic,105.53,7410.78,0,0,22,15,False,0
+CUST-02364,9,Two Year,None,27.15,264.5,0,0,15,7,True,0
+CUST-02365,55,One Year,Fiber Optic,85.36,4709.52,0,1,8,11,True,0
+CUST-02366,7,One Year,DSL,67.87,467.0,0,0,1,4,False,0
+CUST-02367,25,Month-to-Month,Fiber Optic,82.02,1945.22,5,3,43,9,False,1
+CUST-02368,13,Month-to-Month,Fiber Optic,93.95,1062.26,15,4,10,14,False,0
+CUST-02369,12,Month-to-Month,None,28.0,311.67,0,1,23,6,True,0
+CUST-02370,13,Two Year,Fiber Optic,97.09,1046.33,15,2,49,19,False,0
+CUST-02371,4,One Year,Fiber Optic,106.02,392.94,5,1,10,2,False,0
+CUST-02372,60,Month-to-Month,Fiber Optic,68.65,3723.51,10,2,17,12,False,1
+CUST-02373,5,Month-to-Month,DSL,45.34,182.38,10,3,34,7,True,1
+CUST-02374,29,Two Year,Fiber Optic,107.53,2489.06,20,2,31,9,False,0
+CUST-02375,51,One Year,Fiber Optic,73.8,3761.13,0,1,14,10,True,1
+CUST-02376,72,One Year,Fiber Optic,103.44,7050.0,5,2,2,11,True,0
+CUST-02377,62,Two Year,Fiber Optic,99.73,4885.61,20,1,9,9,True,0
+CUST-02378,10,One Year,Fiber Optic,92.4,805.94,10,0,54,7,False,1
+CUST-02379,72,One Year,DSL,72.92,5256.76,0,0,2,11,True,0
+CUST-02380,48,Month-to-Month,Fiber Optic,72.22,3132.06,10,0,7,6,False,0
+CUST-02381,13,Month-to-Month,Fiber Optic,116.41,1298.69,15,0,19,6,False,0
+CUST-02382,33,Two Year,DSL,74.32,2467.8,0,0,16,6,False,0
+CUST-02383,67,One Year,DSL,52.87,3172.4,10,0,1,14,True,0
+CUST-02384,29,Month-to-Month,Fiber Optic,81.39,1985.25,15,1,97,18,False,1
+CUST-02385,14,One Year,Fiber Optic,88.61,1187.89,5,1,3,15,True,0
+CUST-02386,64,Month-to-Month,Fiber Optic,90.64,5795.67,0,1,28,6,False,1
+CUST-02387,69,Two Year,None,45.81,3025.52,5,0,12,11,True,0
+CUST-02388,71,Month-to-Month,Fiber Optic,99.75,6737.67,5,2,12,9,True,0
+CUST-02389,69,Two Year,Fiber Optic,75.48,5240.22,0,1,88,7,False,0
+CUST-02390,63,One Year,Fiber Optic,64.53,3647.21,10,0,59,15,True,0
+CUST-02391,33,Month-to-Month,Fiber Optic,89.35,2975.24,0,2,18,10,True,1
+CUST-02392,14,Month-to-Month,Fiber Optic,60.04,765.34,15,2,6,10,False,1
+CUST-02393,45,Two Year,Fiber Optic,82.82,3169.21,15,1,22,7,True,0
+CUST-02394,16,Month-to-Month,DSL,60.53,835.69,15,3,3,16,True,1
+CUST-02395,35,Month-to-Month,DSL,62.36,2050.21,5,0,10,11,True,0
+CUST-02396,48,One Year,DSL,64.91,3138.03,0,2,5,10,True,0
+CUST-02397,69,Month-to-Month,DSL,75.95,4744.72,10,5,3,8,False,1
+CUST-02398,21,Month-to-Month,Fiber Optic,124.39,2599.83,0,3,6,13,True,0
+CUST-02399,19,Month-to-Month,None,36.37,671.13,5,4,3,16,False,0
+CUST-02400,53,Two Year,DSL,71.78,3811.35,0,1,1,9,False,0
+CUST-02401,1,Month-to-Month,DSL,84.91,90.43,5,5,1,12,True,0
+CUST-02402,41,Month-to-Month,DSL,68.98,2565.66,10,5,21,10,False,1
+CUST-02403,54,Month-to-Month,Fiber Optic,88.66,4800.61,0,3,14,14,False,1
+CUST-02404,40,Month-to-Month,Fiber Optic,87.02,3477.33,0,1,3,9,True,0
+CUST-02405,28,Month-to-Month,Fiber Optic,57.0,1616.83,0,3,33,14,True,0
+CUST-02406,60,Month-to-Month,Fiber Optic,89.18,5378.6,0,0,1,12,True,0
+CUST-02407,27,Month-to-Month,Fiber Optic,101.53,2727.46,0,1,34,12,True,0
+CUST-02408,52,Month-to-Month,Fiber Optic,84.22,3722.48,15,2,73,9,False,0
+CUST-02409,34,Two Year,Fiber Optic,106.79,2860.47,20,1,17,11,False,0
+CUST-02410,2,Month-to-Month,None,22.99,51.37,20,2,1,6,True,1
+CUST-02411,39,Month-to-Month,DSL,40.23,1599.55,0,3,36,13,True,0
+CUST-02412,4,Two Year,DSL,55.74,216.53,0,1,32,2,True,0
+CUST-02413,68,Two Year,Fiber Optic,88.72,5734.65,5,1,8,11,False,0
+CUST-02414,44,One Year,DSL,64.93,2565.72,10,2,7,15,False,0
+CUST-02415,27,Month-to-Month,None,32.27,774.56,10,2,7,8,True,0
+CUST-02416,36,Month-to-Month,DSL,45.74,1405.45,15,3,1,17,False,0
+CUST-02417,45,Month-to-Month,DSL,75.65,3214.43,5,5,2,12,True,0
+CUST-02418,19,Month-to-Month,Fiber Optic,85.03,1528.91,5,3,87,13,False,1
+CUST-02419,21,Month-to-Month,Fiber Optic,66.18,1019.72,25,3,16,6,False,0
+CUST-02420,31,One Year,DSL,60.84,1900.77,0,0,26,11,False,0
+CUST-02421,19,Month-to-Month,None,20.3,333.83,15,5,8,11,True,0
+CUST-02422,55,One Year,Fiber Optic,101.63,5019.9,10,2,1,5,True,0
+CUST-02423,8,Month-to-Month,Fiber Optic,84.18,674.37,0,4,17,9,False,1
+CUST-02424,60,Month-to-Month,Fiber Optic,71.87,3444.24,20,4,1,12,True,0
+CUST-02425,26,Two Year,Fiber Optic,77.48,1740.91,15,2,15,14,True,0
+CUST-02426,41,Two Year,None,30.32,1045.63,15,0,120,12,False,0
+CUST-02427,12,Month-to-Month,DSL,59.53,730.24,0,1,11,5,False,0
+CUST-02428,28,One Year,Fiber Optic,50.31,1391.05,0,2,4,7,False,0
+CUST-02429,55,Month-to-Month,Fiber Optic,104.48,5192.12,10,0,26,15,False,0
+CUST-02430,20,Month-to-Month,Fiber Optic,112.01,2266.13,0,1,72,6,False,1
+CUST-02431,10,One Year,Fiber Optic,114.55,1172.61,0,0,6,5,True,0
+CUST-02432,38,Month-to-Month,DSL,47.81,1853.56,0,4,70,18,False,1
+CUST-02433,12,Month-to-Month,DSL,53.96,654.83,0,4,1,8,False,1
+CUST-02434,23,Month-to-Month,DSL,48.82,1041.52,10,2,120,7,False,0
+CUST-02435,33,Month-to-Month,Fiber Optic,54.78,1757.96,5,1,8,12,True,0
+CUST-02436,41,Month-to-Month,DSL,50.87,2057.62,0,0,15,11,True,0
+CUST-02437,47,Month-to-Month,DSL,55.64,2469.25,5,1,43,14,False,0
+CUST-02438,49,Two Year,Fiber Optic,85.84,4168.77,0,0,5,8,True,0
+CUST-02439,61,One Year,DSL,61.85,3799.38,0,2,12,5,True,0
+CUST-02440,5,Month-to-Month,DSL,45.32,177.56,5,2,39,6,False,1
+CUST-02441,27,Month-to-Month,None,31.28,757.84,5,1,24,10,False,0
+CUST-02442,1,One Year,Fiber Optic,117.41,89.98,0,1,16,2,True,0
+CUST-02443,1,Month-to-Month,Fiber Optic,117.99,62.73,10,2,7,5,True,1
+CUST-02444,16,One Year,DSL,72.69,1169.84,0,1,11,5,True,0
+CUST-02445,44,One Year,Fiber Optic,92.5,3839.39,5,2,8,11,False,0
+CUST-02446,65,Month-to-Month,Fiber Optic,72.31,4657.89,0,1,5,16,False,1
+CUST-02447,56,Month-to-Month,DSL,62.3,3138.87,10,2,45,6,True,1
+CUST-02448,47,Month-to-Month,Fiber Optic,116.15,5186.53,5,2,27,12,True,1
+CUST-02449,57,Month-to-Month,Fiber Optic,63.53,3574.47,0,3,46,7,True,1
+CUST-02450,13,Month-to-Month,None,36.31,406.98,10,4,1,19,True,0
+CUST-02451,61,Two Year,DSL,53.95,2795.44,15,1,55,12,True,0
+CUST-02452,65,Month-to-Month,DSL,33.69,2180.93,0,2,16,9,False,0
+CUST-02453,7,One Year,DSL,64.33,397.04,10,0,53,3,True,1
+CUST-02454,34,One Year,Fiber Optic,120.58,3514.24,15,1,4,11,True,0
+CUST-02455,60,Month-to-Month,Fiber Optic,84.26,5109.26,0,2,1,19,False,0
+CUST-02456,35,Month-to-Month,DSL,63.78,1778.01,20,4,11,9,True,0
+CUST-02457,61,Month-to-Month,Fiber Optic,89.35,5417.3,0,1,29,15,True,0
+CUST-02458,68,One Year,Fiber Optic,77.89,4761.0,10,0,12,14,True,0
+CUST-02459,35,Month-to-Month,Fiber Optic,92.33,2590.1,20,6,2,14,True,0
+CUST-02460,5,One Year,None,27.5,101.79,25,2,3,4,True,0
+CUST-02461,25,Two Year,Fiber Optic,91.47,2187.68,5,0,5,11,False,0
+CUST-02462,16,One Year,DSL,78.2,1181.38,10,2,26,11,True,0
+CUST-02463,35,Two Year,Fiber Optic,80.58,2777.47,0,2,25,11,False,1
+CUST-02464,43,One Year,DSL,54.13,2314.91,0,3,1,17,False,0
+CUST-02465,34,Two Year,Fiber Optic,74.52,2192.16,15,0,6,8,True,0
+CUST-02466,15,Two Year,Fiber Optic,93.02,1382.25,0,2,17,6,True,1
+CUST-02467,22,One Year,DSL,51.01,973.62,15,1,7,9,True,0
+CUST-02468,49,Two Year,DSL,52.36,2581.41,0,1,17,12,True,0
+CUST-02469,2,Two Year,Fiber Optic,74.28,179.48,0,0,27,6,False,0
+CUST-02470,16,Month-to-Month,Fiber Optic,78.76,1307.99,0,2,5,13,True,0
+CUST-02471,65,One Year,Fiber Optic,112.87,6978.05,5,1,6,10,False,0
+CUST-02472,8,Month-to-Month,Fiber Optic,85.37,639.31,0,1,37,7,False,1
+CUST-02473,30,Two Year,DSL,63.49,1887.19,0,1,39,12,False,0
+CUST-02474,15,Month-to-Month,Fiber Optic,85.2,1013.15,25,2,120,15,False,1
+CUST-02475,8,Two Year,DSL,68.25,428.75,15,1,10,1,False,1
+CUST-02476,31,Two Year,Fiber Optic,106.75,2825.28,15,1,120,12,False,1
+CUST-02477,38,Two Year,DSL,56.03,2066.28,0,1,13,18,False,0
+CUST-02478,13,Month-to-Month,Fiber Optic,88.43,1115.81,0,3,14,13,True,0
+CUST-02479,6,One Year,Fiber Optic,74.04,421.99,10,0,1,7,True,0
+CUST-02480,10,One Year,Fiber Optic,118.8,1188.9,0,0,45,8,True,1
+CUST-02481,47,Two Year,None,22.79,1061.72,0,0,1,3,True,0
+CUST-02482,62,Two Year,DSL,29.62,1448.79,20,2,5,8,False,0
+CUST-02483,13,One Year,DSL,57.04,691.61,0,0,14,14,True,0
+CUST-02484,24,One Year,Fiber Optic,79.43,1542.39,20,0,31,8,False,0
+CUST-02485,25,Month-to-Month,Fiber Optic,110.57,2757.17,0,2,55,10,False,1
+CUST-02486,26,Two Year,Fiber Optic,111.65,2864.85,0,2,9,7,True,0
+CUST-02487,18,Month-to-Month,Fiber Optic,73.26,1319.43,0,2,22,11,False,1
+CUST-02488,4,One Year,DSL,69.65,237.41,20,1,77,4,True,1
+CUST-02489,38,Two Year,None,30.56,1040.14,10,1,19,10,False,0
+CUST-02490,26,Month-to-Month,DSL,89.52,2097.67,10,3,31,14,False,0
+CUST-02491,25,Month-to-Month,DSL,51.79,1295.7,0,3,33,10,True,0
+CUST-02492,20,Month-to-Month,Fiber Optic,110.92,1867.97,15,4,69,6,False,1
+CUST-02493,67,Two Year,Fiber Optic,88.28,5620.38,5,2,10,17,True,0
+CUST-02494,44,Month-to-Month,DSL,49.6,2091.66,5,1,26,11,False,1
+CUST-02495,31,Month-to-Month,Fiber Optic,86.08,2427.5,10,4,13,12,False,0
+CUST-02496,15,One Year,Fiber Optic,88.04,1142.28,15,0,8,9,True,0
+CUST-02497,58,Month-to-Month,None,18.0,922.72,10,1,93,16,False,1
+CUST-02498,64,Two Year,None,31.84,2053.67,0,1,26,10,False,0
+CUST-02499,3,Month-to-Month,DSL,38.37,109.48,15,1,50,7,False,1
+CUST-02500,67,Month-to-Month,Fiber Optic,91.81,6133.53,0,1,1,12,False,0

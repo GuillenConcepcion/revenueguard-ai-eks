@@ -7,4 +7,4 @@ data:
   DB_HOST: "postgres-db.3-tier-app-eks.svc.cluster.local"
   DB_NAME: "postgres"
   DB_PORT: "5432"
-  FLASK_DEBUG: "0"
+  API_BASE_URL: "http://backend.3-tier-app-eks.svc.cluster.local:8000"

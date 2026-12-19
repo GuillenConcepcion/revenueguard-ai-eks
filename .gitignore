@@ -10,3 +10,7 @@ terraform.rc
 
 # Kubernetes secrets (never commit real secrets)
 k8s/secrets.yaml
+
+# Python cache
+__pycache__/
+*.py[cod]

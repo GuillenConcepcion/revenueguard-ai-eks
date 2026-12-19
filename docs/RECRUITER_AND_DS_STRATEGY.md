@@ -1,6 +1,6 @@
-# Estrategia de Alto Impacto: Reclutadores y Revisión Técnica (`SkillOps Readiness Platform`)
+# Estrategia de Alto Impacto: Reclutadores y Revisión Técnica (`Churn Intelligence Platform`)
 
-**Proyecto:** SkillOps Readiness Platform — 3-Tier Cloud-Native Architecture on AWS EKS (Terraform + Kubernetes)  
+**Proyecto:** Churn Intelligence Platform — 3-Tier MLOps on AWS EKS (PostgreSQL RFM + FastAPI/XGBoost + Streamlit + Terraform)  
 **Lead Architect:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) *(Senior Data Scientist & MLOps Engineer)*  
 **Contacto:** [LinkedIn](https://www.linkedin.com/in/guillen-concepcion-25266b127) | [GitHub](https://github.com/GuillenConcepcion) | `guillenconcepcion@gmail.com`
 
@@ -9,61 +9,51 @@
 ## 1. Para Reclutadores / Hiring Managers (Escaneo en 30 segundos)
 
 ### Elevator Pitch Ejecutivo
-**SkillOps Readiness Platform** transforma una aplicación clásica de 3 capas (`React + Flask + PostgreSQL`) en un producto **B2B SaaS / BYOC (*Bring Your Own Cloud*)** para evaluar, certificar y acelerar el *onboarding* técnico de equipos DevOps/Cloud. Toda la infraestructura en **AWS EKS** está codificada en **Terraform** con aislamiento de red, cifrado en reposo, CI/CD de seguridad (**TFLint + kubeconform + Trivy IaC**) y verificación local reproducible a costo **\$0** con **Podman Compose** y **Kind**.
-
-- **Propuesta de valor económica (modelo SaaS de referencia):**
-  - *Team:* ~**\$19/usuario/mes** · *Enterprise (BYOC + SSO + reportes):* ~**\$49/usuario/mes**.
-  - Costo cloud objetivo con *autoscaling* EKS (`min=1, max=3`) y *toggle* `single_nat_gateway`: **< \$2.50/usuario/mes** a escala de 100+ asientos (margen bruto SaaS **> 80%**).
-- **Confiabilidad y Seguridad:** disponibilidad objetivo **≥ 99.5%** (Rolling Updates `maxUnavailable: 0` + Multi-AZ RDS en `prod`), probes reales `/api/health` y `/api/ready`, cero secretos en Git y SG de RDS restringido exclusivamente al *Cluster Primary SG* de EKS.
+**Churn Intelligence Platform** lleva un modelo de Machine Learning más allá de un notebook estático hasta un producto **end-to-end de 3 capas** listo para **AWS EKS**: ingesta y vista SQL **RFM** en **PostgreSQL**, entrenamiento reproducible **Baseline → RandomForest → XGBoost** expuesto vía **FastAPI** (`POST /predict`, `GET /metrics`), y un **dashboard interactivo Streamlit** (sin acceso directo a DB) con simulador *What-If* cuantificado en **USD salvados**. Todo respaldado por **Terraform**, **Kubernetes** endurecido y CI/CD con **TFLint + kubeconform + Trivy IaC**.
 
 ### Bullets en Formato STAR (CV / LinkedIn)
-- **Cloud-Native IaC & FinOps:** Diseñé y endurecí la infraestructura de 3 capas en AWS EKS (`terraform-aws-modules/vpc` y `eks ~> 20.0`) con perfiles parametrizados `dev`/`prod` (`single_nat_gateway`, `multi_az`, `deletion_protection`), reduciendo el riesgo de exposición de datos y habilitando despliegue BYOC para clientes regulados con costo objetivo `< $2.50/usuario/mes`.
-- **Seguridad Shift-Left en Kubernetes & CI/CD:** Remedié vulnerabilidades de red y secretos heredadas del proyecto de referencia (eliminando credenciales Base64 y certificados `.pem` del repositorio, restringiendo RDS al puerto `5432` desde el SG primario de EKS, añadiendo `securityContext` y probes HTTP `/api/ready`), e implementé un pipeline de GitHub Actions con **`terraform validate`**, **`tflint v0.53.0`**, **`kubeconform`** y **Trivy IaC**.
-- **Operación Local Reproducible (\$0):** Construí y ejecuté el stack completo (`PostgreSQL 15 + Flask/Gunicorn + React/Nginx`) en **Podman Compose**, resolviendo colisiones de puerto (`5433:5432`), DNS interno (`nginx.local.conf`) y *port-forwarding* en WSL2, dejando el MVP verificado de extremo a extremo sin costos de nube.
+- **Producto ML End-to-End (`Understand → Predict → Decide`):** Diseñé un sistema de retención de clientes de 3 capas (`PostgreSQL RFM → FastAPI/XGBoost → Streamlit`) que evalúa riesgo de fuga calibrado y estima el ingreso anual salvado (`E[USD]`) ante descuentos, autopay o cambio de contrato en tiempo real.
+- **Rigor Estadístico & Cero Leakage:** Implementé un pipeline reproducible (`ColumnTransformer` + `Pipeline` + partición estratificada) comparando `LogisticRegression` (*baseline*), `RandomForest` y `XGBoost` con selección objetiva por **PR-AUC** y desempate por **Brier Score**.
+- **Cloud-Native IaC & Seguridad Shift-Left:** Codifiqué la infraestructura en AWS EKS (`terraform-aws-modules/vpc` y `eks ~> 20.0`) con RDS PostgreSQL privado y cifrado, contenedores *non-root*, probes HTTP reales (`/health`, `/ready`) y GitHub Actions automatizando `terraform validate`, `tflint`, `kubeconform` y **Trivy IaC**.
 
 ### Guion de Publicación Técnica para LinkedIn
-> ¿Cómo convertir una app de 3 capas en Kubernetes en una propuesta **B2B BYOC** lista para producción y auditada a costo **\$0**?
+> Un modelo de Machine Learning en un notebook no retiene clientes. Un producto desplegado de extremo a extremo, sí.
 >
-> Acabo de publicar **SkillOps Readiness Platform**: una plataforma de evaluación técnica y *onboarding* para equipos DevOps/Cloud (React + Flask + PostgreSQL) desplegada con **Terraform + AWS EKS**.
+> Acabo de publicar **Churn Intelligence Platform**: una arquitectura de **3 capas lista para AWS EKS**:
+> 1. **Capa de Datos (`PostgreSQL 15` + ETL Pandas):** ingesta idempotente y vista SQL **RFM** (`Recency, Frequency, Monetary`) con cohortes de antigüedad.
+> 2. **Capa de Lógica & ML (`FastAPI` + `XGBoost`):** comparativa *Baseline (`LogisticRegression`) → `RandomForest` → `XGBoost`* sin *leakage*, artefacto `joblib` y endpoints `POST /predict`, `GET /metrics`, `GET /health` y `GET /ready`.
+> 3. **Capa de Presentación (`Streamlit`):** simulador *What-If* en tiempo real que **solo** consume la API FastAPI (cero acceso directo a DB) y cuantifica el impacto en **USD**.
+> 4. **Infraestructura & Seguridad (`Terraform` + `K8s` + `CI/CD`):** VPC/EKS/RDS cifrado, contenedores *non-root*, `securityContext` endurecido y pipeline con `terraform validate`, `tflint`, `kubeconform` y **Trivy IaC**.
 >
-> Lo que endurecí frente a los tutoriales típicos:
-> 1. **Aislamiento real de datos:** RDS PostgreSQL cifrado, privado y con SG restringido únicamente al `cluster_primary_security_group_id` de EKS.
-> 2. **Cero secretos en Git:** plantillas `secrets.example.yaml`, backend remoto S3 + DynamoDB documentado y eliminación de certificados `.pem` versionados.
-> 3. **Confiabilidad y probes reales:** endpoints `/api/health` y `/api/ready` (verificando `SELECT 1` contra PostgreSQL), `securityContext` endurecido y `migration-job.yaml` sin ocultar fallos (`|| true` eliminado).
-> 4. **CI/CD Shift-Left:** GitHub Actions ejecutando `terraform fmt/validate`, `tflint v0.53.0`, `kubeconform` y **Trivy IaC**.
-> 5. **Demo viva a \$0:** stack completo corriendo localmente con **Podman Compose** y compatible con **Kind**.
->
-> La infraestructura como código no se trata de "levantar contenedores", sino de entregar valor de negocio con seguridad, trazabilidad y control de costos desde el día 1.
->
-> `#Terraform #Kubernetes #AWS #EKS #DevOps #PlatformEngineering #MLOps`
+> `#MachineLearning #MLOps #FastAPI #XGBoost #Streamlit #Terraform #Kubernetes #AWS #EKS`
 
 ---
 
-## 2. Para Científicos de Datos / Staff Platform Engineers (Revisión en 5 minutos)
+## 2. Para Científicos de Datos / Staff ML Engineers (Revisión en 5 minutos)
 
 ### Mapa Guiado de Auditoría del Repositorio
-1. **`README.md`** → propuesta de negocio *SkillOps*, *unit economics*, KPIs, diagrama Mermaid y tabla `dev` vs. `prod`.
-2. **`terraform/`** → `versions.tf` (backend S3) → `variables.tf` (perfiles parametrizados) → `vpc.tf` (etiquetas ALB/EKS) → `eks.tf` (`enable_cluster_creator_admin_permissions`, IRSA, control plane logs) → `rds.tf` (cifrado, backups, SG aislado).
-3. **`k8s/`** → `namespace.yaml` → `configmap.yaml` / `secrets.example.yaml` → `database-service.yaml` vs. `postgres-local.yaml` → `migration-job.yaml` → `backend.yaml` (`/api/ready` & `/api/health`) → `frontend.yaml` → `ingress.yaml`.
-4. **`.github/workflows/terraform-validate.yml`** → validación sin costo de Terraform, K8s y seguridad IaC con Trivy.
-5. **`docker-compose.yml` + `frontend/nginx.local.conf` + `backend/app/__init__.py`** → ejecución local verificada y endpoints de observabilidad.
+1. **`README.md`** → propuesta de negocio, ciclo IVADO (`Understand → Predict → Decide`), diagrama Mermaid y matriz de algoritmos.
+2. **`etl/etl_pipeline.py` & `etl/sql/views.sql`** → ETL idempotente + vista SQL `customer_rfm_features` (`NTILE(5)`).
+3. **`backend/train.py` & `backend/app/main.py`** → entrenamiento sin *leakage*, promoción por `PR-AUC` / `Brier`, FastAPI REST y recomendaciones de negocio.
+4. **`frontend/app.py`** → Streamlit consumiendo exclusivamente HTTP REST (`API_BASE_URL`).
+5. **`terraform/` + `k8s/` + `.github/workflows/terraform-validate.yml`** → infraestructura, *hardening* y CI/CD.
 
 ### 6 Preguntas Difíciles de Entrevista Técnica (y Respuestas Senior)
 
-1. **¿Por qué restringir el Security Group de RDS a `module.eks.cluster_primary_security_group_id` en lugar del CIDR de la VPC?**
-   - Restringir por CIDR (`10.0.0.0/16`) permite que cualquier recurso comprometido dentro de la VPC (bastión, instancia temporal, otro servicio) alcance el puerto `5432`. Usar el **Security Group primario del clúster EKS** aplica mínimo privilegio a nivel de identidad de red, limitando el acceso únicamente a los nodos gestionados del clúster.
+1. **¿Por qué elegir el modelo ganador por `PR-AUC` y desempate por `Brier Score` en vez de `Accuracy`?**
+   - En fuga de clientes suele haber desbalance de clases; `Accuracy` premia predecir siempre la clase mayoritaria. `PR-AUC` evalúa la precisión sobre la clase positiva (*churn*), y `Brier Score` asegura **probabilidades bien calibradas** para calcular valor esperado en USD (`MRR × 12 × P(churn)`).
 
-2. **En `terraform-aws-modules/eks/aws ~> 20.0`, ¿qué riesgo existe si omites `enable_cluster_creator_admin_permissions = true`?**
-   - A partir de la v20 del módulo (con AWS EKS Access Entries), se reemplaza la dependencia histórica de `aws-auth` ConfigMap. Sin `enable_cluster_creator_admin_permissions = true` (o `access_entries` explícitos), el rol/usuario de Terraform que creó el clúster puede quedar sin permisos de administración `kubectl` tras el despliegue.
+2. **¿Cómo garantizas cero *data leakage* en `backend/train.py`?**
+   - La partición `train_test_split(..., stratify=y)` ocurre **antes** de ajustar `StandardScaler` y `OneHotEncoder`, y todo vive encapsulado dentro de un `sklearn.pipeline.Pipeline`. Además, `permutation_importance` se calcula estrictamente sobre el conjunto de *holdout*.
 
-3. **¿Cuál es la diferencia práctica entre `/api/health` (`livenessProbe`) y `/api/ready` (`readinessProbe`) en Kubernetes?**
-   - `livenessProbe` (`/api/health`) solo valida que el proceso Flask/Gunicorn responda y no esté bloqueado; **no** consulta la base de datos para evitar reinicios en cascada si PostgreSQL sufre un corte temporal. `readinessProbe` (`/api/ready`) sí ejecuta `SELECT 1` contra PostgreSQL y devuelve `503` si la DB cae, retirando el Pod del balanceo de tráfico sin matarlo innecesariamente.
+3. **¿Por qué Streamlit no se conecta directamente a PostgreSQL?**
+   - Para mantener separación estricta de capas (arquitectura *API-first*): evita duplicar reglas de negocio/credenciales de base de datos en el frontend, facilita escalar API y UI por separado en EKS y permite que otros clientes (CRM, React, mobile) consuman el mismo `POST /predict`.
 
-4. **¿Por qué se eliminó `|| true` del comando de `k8s/migration-job.yaml`?**
-   - En Kubernetes, un `Job` con `|| true` siempre termina con exit code `0` (`Completed`), incluso si la migración falla por error SQL o falta de permisos. Eso introduce *drift* silencioso de esquema y provoca errores `500` en producción al desplegar nuevo código.
+4. **¿Qué diferencia hay entre `/health` (`livenessProbe`) y `/ready` (`readinessProbe`) en `backend/app/main.py`?**
+   - `/health` solo confirma que `uvicorn/FastAPI` está vivo (sin consultar DB, evitando reinicios en cascada). `/ready` verifica tanto que el artefacto `churn_model.joblib` esté cargado en memoria **como** que PostgreSQL responda a `SELECT 1`.
 
-5. **¿Cómo evitas la inconsistencia entre `frontend/nginx.conf` (EKS) y el entorno local en Podman Compose?**
-   - `frontend/nginx.conf` mantiene el DNS interno de Kubernetes (`backend.3-tier-app-eks.svc.cluster.local:8000`) para producción, mientras que `docker-compose.yml` monta en solo lectura `frontend/nginx.local.conf` (que proxya a `http://backend:8000/api`). Así se evita mantener dos `Dockerfile` divergentes y se preserva la paridad de imagen.
+5. **¿Por qué el Security Group de RDS permite tráfico solo desde `module.eks.cluster_primary_security_group_id`?**
+   - Aplicar mínimo privilegio por identidad de red en lugar de abrir el CIDR completo de la VPC (`10.0.0.0/16`) impide accesos laterales desde cualquier otra instancia comprometida.
 
-6. **¿Cómo escalarías este producto hacia el continuo `Understand → Predict → Decide` sin sobreingeniería?**
-   - Registrando los intentos de cuestionario en PostgreSQL (`user_id`, `topic_id`, `question_id`, `is_correct`, `latency_ms`, `timestamp`). Con eso: **(1) Understand:** dashboard de *Skill Gap Index* por cohorte; **(2) Predict:** baseline logístico → GBDT calibrado para estimar probabilidad de aprobar certificaciones; **(3) Decide:** recomendación adaptativa que seleccione preguntas maximizando la ganancia esperada de *readiness* por hora de estudio.
+6. **¿Cómo evolucionarías el seguimiento de modelos y el *retraining* en producción?**
+   - Registrar experimentos/versiones en **MLflow**, monitorear *data drift* en las features RFM con **PSI** (`PSI >= 0.25` como umbral de disparo) y ejecutar un `CronJob` de *retraining* con *promotion gate* (solo promueve si supera al campeón actual en `PR-AUC` y `Brier Score`).

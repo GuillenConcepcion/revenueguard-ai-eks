@@ -1,10 +1,12 @@
-# SkillOps Readiness Platform — 3-Tier App on AWS EKS (Terraform + K8s)
+# Churn Intelligence Platform — 3-Tier MLOps on AWS EKS (Terraform + FastAPI + Streamlit)
 
-> 💼 **Estrategia de Portafolio (Reclutadores & Staff Review):** [docs/RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md)
+> 💼 **Estrategia de Portafolio (Reclutadores & Staff ML Review):** [docs/RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md)
 
-Infraestructura como Código (IaC) con **Terraform**, manifiestos **Kubernetes** endurecidos y stack local **Podman Compose** para operar una plataforma **B2B SaaS / BYOC** de evaluación técnica y *onboarding* continuo en DevOps/Cloud (`React + Flask + PostgreSQL`).
-
-Basado técnicamente en [NotHarshhaa/DevOps-Projects — DevOps-Project-36/3-tier-app-eks](https://github.com/NotHarshhaa/DevOps-Projects/tree/master/DevOps-Project-36/3-tier-app-eks), reenfocado como producto de negocio y aplicando correcciones de seguridad, observabilidad y FinOps.
+Producto de Machine Learning de extremo a extremo (más allá de un notebook estático) desplegado sobre una **arquitectura de 3 capas Cloud-Native**:
+- **Capa 1 (Datos & ETL):** `Python (Pandas)` → **PostgreSQL 15** con vista analítica **RFM** (`customer_rfm_features`).
+- **Capa 2 (Lógica & ML):** entrenamiento reproducible **Baseline → RandomForest → XGBoost** + API REST **FastAPI** (`POST /predict`, `GET /metrics`, `GET /customers/summary`, `GET /health`, `GET /ready`).
+- **Capa 3 (Presentación):** Dashboard interactivo **Streamlit** consumiendo **únicamente** la API FastAPI (cero acceso directo a base de datos) con simulador *What-If* en USD.
+- **Infraestructura & CI/CD:** **Terraform** (`VPC`, `EKS 1.31`, `RDS PostgreSQL` privado cifrado), manifiestos **Kubernetes** endurecidos y pipeline de GitHub Actions (`terraform validate`, `tflint v0.53.0`, `kubeconform`, **Trivy IaC**).
 
 **Autor:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) *(Senior Data Scientist & MLOps Engineer)*  
 **Contacto:** [LinkedIn](https://www.linkedin.com/in/guillen-concepcion-25266b127) | [GitHub](https://github.com/GuillenConcepcion) | `guillenconcepcion@gmail.com`
@@ -13,30 +15,14 @@ Basado técnicamente en [NotHarshhaa/DevOps-Projects — DevOps-Project-36/3-tie
 
 ## Motivación y Objetivo de Negocio
 
-Las empresas de tecnología, consultoras y entidades reguladas enfrentan tres costos ocultos:
-1. **Onboarding lento** de ingenieros Cloud/DevOps hasta productividad real.
-2. **Incidentes en producción** derivados de brechas de conocimiento en Kubernetes, CI/CD y seguridad.
-3. **Evaluaciones técnicas manuales** costosas y poco estandarizadas (*technical screening*).
+Las empresas de suscripción (Telco, SaaS, Fintech) pierden ingresos recurrentes (MRR) cuando detectan la fuga de clientes demasiado tarde o aplican descuentos indiscriminados. Este producto traduce predicciones calibradas en **decisiones de retención cuantificadas en USD**.
 
-**Propuesta de valor (`SkillOps`):** plataforma de evaluación interactiva desplegable como **SaaS** o en la propia VPC AWS del cliente (**BYOC — *Bring Your Own Cloud***) con aislamiento de datos, cifrado en reposo y CI/CD auditado.
-
-### Unit Economics y KPIs Objetivo *(supuestos de referencia para MVP/portafolio)*
-
-| Dimensión | Métrica / Meta |
+### Marco de Inteligencia Digital (IVADO: `Understand → Predict → Decide`)
+| Bloque | Implementación en el Proyecto |
 | :--- | :--- |
-| **Pricing SaaS (Team)** | ~\$19 / usuario / mes |
-| **Pricing Enterprise (BYOC + SSO)** | ~\$49 / usuario / mes |
-| **Costo Infra Objetivo (AWS EKS)** | < \$2.50 / usuario / mes (100+ asientos, `single_nat_gateway` en *dev*, *autoscaling* `min=1, max=3` en *prod*) |
-| **Margen Bruto Objetivo** | > 80% |
-| **KPI — Time-to-Readiness** | Días hasta alcanzar ≥ 80% de acierto por dominio (`Docker`, `Kubernetes`, `Jenkins`, `AWS`, `Linux`) |
-| **KPI — Confiabilidad (SLA)** | Disponibilidad ≥ 99.5% (`maxUnavailable: 0`, RDS Multi-AZ en *prod*, probes `/api/health` y `/api/ready`) |
-
-### Posicionamiento Digital Intelligence (IVADO: `Understand → Predict → Decide`)
-- **Estado actual (MVP):** plataforma cloud-native auditable + captura de temas/preguntas + observabilidad HTTP (`/api/health`, `/api/ready`).
-- **Roadmap de evolución:**
-  1. **Understand (BI):** dashboard de *Skill Gap Index* por dominio y cohorte desde PostgreSQL.
-  2. **Predict (ML):** modelo calibrado (baseline logístico → GBDT) que estime probabilidad de aprobar certificaciones internas.
-  3. **Decide (Prescriptiva):** recomendación adaptativa para maximizar la ganancia de *readiness* por hora de estudio.
+| **1. Understand (BI)** | Vista SQL `customer_rfm_features` + pestaña de KPIs y cohortes (`GET /customers/summary`). |
+| **2. Predict (ML)** | Comparativa **Baseline (`LogisticRegression`) → `RandomForest` → `XGBoost`** sin *leakage* + `GET /metrics` (ROC-AUC, PR-AUC, F1, Brier). |
+| **3. Decide (Prescriptiva)** | Simulador *What-If* (`POST /predict`) que calcula la **reducción de probabilidad de fuga y el ingreso anual esperado salvado (`E[USD]`)**. |
 
 ---
 
@@ -44,24 +30,23 @@ Las empresas de tecnología, consultoras y entidades reguladas enfrentan tres co
 
 ```mermaid
 flowchart TB
-    Users["Internet Users"] --> ALB["Capa 1: Public Subnets\nApplication Load Balancer (Ingress)"]
-    ALB -->|"/ -> :80"| FE["Capa 2: Private Subnets (EKS)\nFrontend (React)"]
-    ALB -->|"/api -> :8000"| BE["Capa 2: Private Subnets (EKS)\nBackend (Flask API)"]
-    BE -->|"TCP 5432\n(solo Cluster Primary SG)"| RDS["Capa 3: Private Subnets\nAmazon RDS PostgreSQL 15\n(Encrypted)"]
-    NAT["NAT Gateway(s)"] --- BE
-    NAT --- FE
+    Users["Ejecutivos / Equipo de Retención"] --> ALB["Application Load Balancer (Ingress)"]
+    ALB -->|"/ -> :8501"| FE["Capa 3: Presentación\nStreamlit Dashboard (What-If)\nSin acceso directo a DB"]
+    FE -->|"REST JSON"| BE["Capa 2: Lógica y ML\nFastAPI + XGBoost/Baseline\n/predict · /metrics · /ready"]
+    ALB -->|"/predict · /metrics"| BE
+    BE -->|"TCP 5432\n(solo Cluster Primary SG)"| RDS["Capa 1: Datos\nAmazon RDS PostgreSQL 15\nVista SQL: customer_rfm_features"]
+    ETL["ETL Job (Pandas)\netl/etl_pipeline.py"] -->|"Carga limpia + RFM"| RDS
 ```
 
-### Perfil de Variables (`dev` vs. `prod`)
+---
 
-| Variable | `dev` (Default) | `prod` (Recomendado) |
+## Matriz de Selección de Algoritmos
+
+| Modelo | Rol | Trade-off |
 | :--- | :--- | :--- |
-| `single_nat_gateway` | `true` (ahorro) | `false` (1 NAT por AZ) |
-| `eks_public_access_cidrs` | `["0.0.0.0/0"]` | CIDRs VPN / oficina |
-| `db_multi_az` | `false` | `true` |
-| `db_backup_retention_period` | `7` | `14`–`30` |
-| `db_deletion_protection` | `false` | `true` |
-| `db_skip_final_snapshot` | `true` | `false` |
+| `LogisticRegression` | **Baseline lineal rápido** | Alta interpretabilidad, baja latencia; límite ante interacciones no lineales. |
+| `RandomForestClassifier` | Ensamble de referencia | Captura no linealidades y es robusto a *outliers*; mayor huella de memoria. |
+| `XGBoost` | Gradient Boosting tabular | Alta precisión y calibración en datos tabulares; seleccionado automáticamente por **mejor PR-AUC** (desempate por menor Brier score). |
 
 ---
 
@@ -69,54 +54,59 @@ flowchart TB
 
 ```text
 3-tier-app-eks-terraform/
-├── .github/
-│   └── workflows/
-│       └── terraform-validate.yml
+├── .github/workflows/
+│   └── terraform-validate.yml    # fmt, validate, tflint, kubeconform, Trivy IaC
+├── etl/
+│   ├── sql/views.sql             # Tabla customers + vista RFM (NTILE quintiles)
+│   ├── etl_pipeline.py           # Ingesta, limpieza y carga idempotente a PostgreSQL
+│   └── requirements.txt
 ├── backend/
-├── docs/
-│   ├── app-running.png
-│   └── RECRUITER_AND_DS_STRATEGY.md
+│   ├── app/main.py               # FastAPI (/predict, /metrics, /customers/summary, /health, /ready)
+│   ├── train.py                  # Baseline -> RandomForest -> XGBoost -> joblib + JSON metrics
+│   ├── artifacts/                # churn_model.joblib + model_metrics.json
+│   ├── Dockerfile                # Imagen non-root
+│   └── requirements.txt
 ├── frontend/
-│   └── nginx.local.conf
+│   ├── app.py                    # Streamlit (Simulador What-If, Resumen RFM, Gobernanza)
+│   ├── Dockerfile                # Imagen non-root
+│   └── requirements.txt
 ├── terraform/
-│   ├── versions.tf
-│   ├── variables.tf
-│   ├── vpc.tf
-│   ├── eks.tf
-│   ├── rds.tf
+│   ├── versions.tf               # Terraform >= 1.5, backend S3 comentado
+│   ├── variables.tf              # Perfiles dev vs prod
+│   ├── vpc.tf                    # VPC + etiquetas ALB/EKS
+│   ├── eks.tf                    # EKS 1.31 + IRSA + Access Entries + logs
+│   ├── rds.tf                    # RDS PostgreSQL 15 cifrado + SG aislado
 │   └── outputs.tf
-├── k8s/
-│   ├── namespace.yaml
-│   ├── database-service.yaml
-│   ├── postgres-local.yaml
-│   ├── configmap.yaml
-│   ├── secrets.example.yaml
-│   ├── migration-job.yaml
-│   ├── backend.yaml
-│   ├── frontend.yaml
-│   └── ingress.yaml
-├── docker-compose.yml
-├── .gitignore
+├── k8s/                          # 9 manifiestos endurecidos (non-root, probes HTTP, secrets.example)
+├── docs/
+│   └── RECRUITER_AND_DS_STRATEGY.md
+├── docker-compose.yml            # Stack local completo (db + etl + backend + frontend)
 └── README.md
 ```
 
 ---
 
-## Correcciones Aplicadas vs. Repositorio Original
+## Ejecución Local (\$0)
 
-- **Sin secretos en Git:** se reemplazó `k8s/secrets.yaml` (con contraseñas en Base64) por la plantilla [secrets.example.yaml](file:///d:/LabD/Proyecto%20Odysseus/experiments/3-tier-app-eks-terraform/k8s/secrets.example.yaml) y se excluyó `k8s/secrets.yaml` en `.gitignore`.
-- **Sin certificados ni claves privadas versionadas:** se omitieron archivos `.pem`, `.crt` y políticas con ARNs personales del repositorio original.
-- **Endpoints y dominios parametrizados:** `REPLACE_WITH_RDS_ENDPOINT` en `database-service.yaml` y `YOUR_DOMAIN` en `backend.yaml` (`ALLOWED_ORIGINS`).
-- **Seguridad de red en Terraform:**
-  - Etiquetas correctas `kubernetes.io/role/elb` (subredes públicas) y `kubernetes.io/role/internal-elb` (subredes privadas) para **AWS Load Balancer Controller**.
-  - `aws_security_group.rds_sg` restringe el puerto `5432` exclusivamente a `module.eks.cluster_primary_security_group_id`.
-- **Confiabilidad en Kubernetes:** `busybox:1.36` con versión fijada, `readinessProbe`/`livenessProbe` en `backend` y `frontend`, y `Job` dedicado para migraciones (`migration-job.yaml`).
+### 1. Generar dataset RFM y entrenar modelo
+```bash
+pip install -r backend/requirements.txt
+python etl/etl_pipeline.py
+python backend/train.py
+```
+
+### 2. Levantar el stack completo con Podman / Docker Compose
+```bash
+podman compose up -d --build
+```
+- **Dashboard Streamlit (What-If):** `http://localhost:8501`
+- **API FastAPI (Swagger Docs):** `http://localhost:8000/docs`
+- **Métricas del modelo:** `http://localhost:8000/metrics`
+- **PostgreSQL 15:** puerto local `5433` (evita colisión con servicios nativos en `5432`)
 
 ---
 
-## Validación de Terraform sin Costo (\$0)
-
-No requiere credenciales activas de AWS ni crea recursos reales:
+## Validación de Infraestructura y Kubernetes (\$0)
 
 ```bash
 cd terraform
@@ -125,51 +115,17 @@ terraform validate
 terraform fmt -check
 ```
 
-También se incluye el workflow de CI [.github/workflows/terraform-validate.yml](file:///d:/LabD/Proyecto%20Odysseus/experiments/3-tier-app-eks-terraform/.github/workflows/terraform-validate.yml), que ejecuta automáticamente:
-1. **Terraform:** `terraform fmt -check -recursive`, `terraform init -backend=false`, `terraform validate` y `tflint` (`v0.53.0`).
-2. **Kubernetes:** validación estricta de esquema con `kubeconform`.
-3. **Seguridad IaC:** escaneo de configuraciones con **Trivy** (`HIGH,CRITICAL`).
+El workflow [.github/workflows/terraform-validate.yml](file:///d:/LabD/Proyecto%20Odysseus/experiments/3-tier-app-eks-terraform/.github/workflows/terraform-validate.yml) automatiza **Terraform**, **TFLint `v0.53.0`**, **kubeconform** y **Trivy IaC** en cada *push* o *pull request*.
 
 ---
 
-## Demo en Vivo (Podman Compose — \$0)
+## Perfil de Variables Terraform (`dev` vs. `prod`)
 
-![Aplicación de 3 capas corriendo localmente](docs/app-running.png)
-
-```bash
-podman compose up -d --build
-```
-
-- **Frontend (React + Nginx):** `http://localhost:3000`
-- **Backend API (Flask + Gunicorn):** `http://localhost:8000/api/topics`
-- **PostgreSQL 15:** puerto local `5433` (evita colisión con servicios nativos en `5432`)
-
-> En Windows con Podman 6, si `gvproxy` no reenvía puertos automáticamente, abre el túnel SSH hacia los contenedores con:
-> ```powershell
-> ssh -N -p 65173 -i "$env:USERPROFILE\.local\share\containers\podman\machine\machine" -L 127.0.0.1:3000:<FRONTEND_IP>:80 -L 127.0.0.1:8000:<BACKEND_IP>:8000 root@127.0.0.1
-> ```
-
----
-
-## Prueba Local en Kubernetes con Kind (\$0)
-
-```bash
-kind create cluster --name three-tier-local
-kubectl apply -f k8s/namespace.yaml
-cp k8s/secrets.example.yaml k8s/secrets.yaml
-# Editar k8s/secrets.yaml con valores locales de prueba
-kubectl apply -f k8s/configmap.yaml
-kubectl apply -f k8s/secrets.yaml
-kubectl apply -f k8s/postgres-local.yaml
-kubectl apply -f k8s/backend.yaml
-kubectl apply -f k8s/frontend.yaml
-```
-
-> **Nota:** en AWS EKS, aplica `k8s/database-service.yaml` (apuntando al endpoint RDS de Terraform) en lugar de `k8s/postgres-local.yaml`.
-
-Expón los servicios con `port-forward`:
-
-```bash
-kubectl port-forward -n 3-tier-app-eks svc/backend 8000:8000
-kubectl port-forward -n 3-tier-app-eks svc/frontend 8080:80
-```
+| Variable | `dev` (Default) | `prod` (Recomendado) |
+| :--- | :--- | :--- |
+| `single_nat_gateway` | `true` | `false` (1 NAT por AZ) |
+| `eks_public_access_cidrs` | `["0.0.0.0/0"]` | CIDRs VPN / oficina |
+| `db_multi_az` | `false` | `true` |
+| `db_backup_retention_period` | `7` | `14`–`30` |
+| `db_deletion_protection` | `false` | `true` |
+| `db_skip_final_snapshot` | `true` | `false` |

@@ -22,35 +22,41 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: skymonil/frontend-image:v4
+          # Reemplazar por tu imagen en ECR con tag inmutable o digest sha256
+          image: REPLACE_WITH_ECR_REPO/churn-dashboard:v1.0.0
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
             capabilities:
               drop: ["ALL"]
           ports:
-            - containerPort: 80
+            - containerPort: 8501
           env:
-            - name: REACT_APP_API_URL
-              value: "/api"
+            # Consume exclusivamente FastAPI (sin acceso directo a PostgreSQL)
+            - name: API_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: API_BASE_URL
           resources:
             requests:
-              memory: "128Mi"
+              memory: "256Mi"
               cpu: "100m"
             limits:
-              memory: "256Mi"
-              cpu: "300m"
+              memory: "512Mi"
+              cpu: "400m"
           readinessProbe:
             httpGet:
-              path: /
-              port: 80
+              path: /_stcore/health
+              port: 8501
             initialDelaySeconds: 10
-            periodSeconds: 5
+            periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /
-              port: 80
-            initialDelaySeconds: 15
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 20
             periodSeconds: 20
 ---
 apiVersion: v1
@@ -62,6 +68,6 @@ spec:
   selector:
     app: frontend
   ports:
-    - port: 80
-      targetPort: 80
+    - port: 8501
+      targetPort: 8501
   type: ClusterIP

@@ -15,7 +15,7 @@ metadata:
   annotations:
     alb.ingress.kubernetes.io/scheme: "internet-facing"
     alb.ingress.kubernetes.io/target-type: "ip"
-    alb.ingress.kubernetes.io/healthcheck-path: "/"
+    alb.ingress.kubernetes.io/healthcheck-path: "/_stcore/health"
     # Opcional para HTTPS con AWS ACM en producción:
     # alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:eu-west-1:ACCOUNT_ID:certificate/CERT_ID"
     # alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
@@ -25,7 +25,14 @@ spec:
   rules:
     - http:
         paths:
-          - path: /api
+          - path: /predict
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  number: 8000
+          - path: /metrics
             pathType: Prefix
             backend:
               service:
@@ -38,4 +45,4 @@ spec:
               service:
                 name: frontend
                 port:
-                  number: 80
+                  number: 8501
