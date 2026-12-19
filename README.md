@@ -1,11 +1,42 @@
-# 3-Tier Application on AWS EKS (Terraform + Kubernetes)
+# SkillOps Readiness Platform — 3-Tier App on AWS EKS (Terraform + K8s)
 
-Infraestructura como Código (IaC) con **Terraform** y manifiestos **Kubernetes** saneados para desplegar una aplicación de **3 capas (React + Flask + PostgreSQL)** en **Amazon EKS** con **RDS privado**.
+> 💼 **Estrategia de Portafolio (Reclutadores & Staff Review):** [docs/RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md)
 
-Basado en el proyecto de referencia [NotHarshhaa/DevOps-Projects — DevOps-Project-36/3-tier-app-eks](https://github.com/NotHarshhaa/DevOps-Projects/tree/master/DevOps-Project-36/3-tier-app-eks), aplicando correcciones de seguridad y buenas prácticas de IaC.
+Infraestructura como Código (IaC) con **Terraform**, manifiestos **Kubernetes** endurecidos y stack local **Podman Compose** para operar una plataforma **B2B SaaS / BYOC** de evaluación técnica y *onboarding* continuo en DevOps/Cloud (`React + Flask + PostgreSQL`).
+
+Basado técnicamente en [NotHarshhaa/DevOps-Projects — DevOps-Project-36/3-tier-app-eks](https://github.com/NotHarshhaa/DevOps-Projects/tree/master/DevOps-Project-36/3-tier-app-eks), reenfocado como producto de negocio y aplicando correcciones de seguridad, observabilidad y FinOps.
 
 **Autor:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) *(Senior Data Scientist & MLOps Engineer)*  
 **Contacto:** [LinkedIn](https://www.linkedin.com/in/guillen-concepcion-25266b127) | [GitHub](https://github.com/GuillenConcepcion) | `guillenconcepcion@gmail.com`
+
+---
+
+## Motivación y Objetivo de Negocio
+
+Las empresas de tecnología, consultoras y entidades reguladas enfrentan tres costos ocultos:
+1. **Onboarding lento** de ingenieros Cloud/DevOps hasta productividad real.
+2. **Incidentes en producción** derivados de brechas de conocimiento en Kubernetes, CI/CD y seguridad.
+3. **Evaluaciones técnicas manuales** costosas y poco estandarizadas (*technical screening*).
+
+**Propuesta de valor (`SkillOps`):** plataforma de evaluación interactiva desplegable como **SaaS** o en la propia VPC AWS del cliente (**BYOC — *Bring Your Own Cloud***) con aislamiento de datos, cifrado en reposo y CI/CD auditado.
+
+### Unit Economics y KPIs Objetivo *(supuestos de referencia para MVP/portafolio)*
+
+| Dimensión | Métrica / Meta |
+| :--- | :--- |
+| **Pricing SaaS (Team)** | ~\$19 / usuario / mes |
+| **Pricing Enterprise (BYOC + SSO)** | ~\$49 / usuario / mes |
+| **Costo Infra Objetivo (AWS EKS)** | < \$2.50 / usuario / mes (100+ asientos, `single_nat_gateway` en *dev*, *autoscaling* `min=1, max=3` en *prod*) |
+| **Margen Bruto Objetivo** | > 80% |
+| **KPI — Time-to-Readiness** | Días hasta alcanzar ≥ 80% de acierto por dominio (`Docker`, `Kubernetes`, `Jenkins`, `AWS`, `Linux`) |
+| **KPI — Confiabilidad (SLA)** | Disponibilidad ≥ 99.5% (`maxUnavailable: 0`, RDS Multi-AZ en *prod*, probes `/api/health` y `/api/ready`) |
+
+### Posicionamiento Digital Intelligence (IVADO: `Understand → Predict → Decide`)
+- **Estado actual (MVP):** plataforma cloud-native auditable + captura de temas/preguntas + observabilidad HTTP (`/api/health`, `/api/ready`).
+- **Roadmap de evolución:**
+  1. **Understand (BI):** dashboard de *Skill Gap Index* por dominio y cohorte desde PostgreSQL.
+  2. **Predict (ML):** modelo calibrado (baseline logístico → GBDT) que estime probabilidad de aprobar certificaciones internas.
+  3. **Decide (Prescriptiva):** recomendación adaptativa para maximizar la ganancia de *readiness* por hora de estudio.
 
 ---
 
@@ -43,7 +74,8 @@ flowchart TB
 │       └── terraform-validate.yml
 ├── backend/
 ├── docs/
-│   └── app-running.png
+│   ├── app-running.png
+│   └── RECRUITER_AND_DS_STRATEGY.md
 ├── frontend/
 │   └── nginx.local.conf
 ├── terraform/

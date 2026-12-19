@@ -1,6 +1,7 @@
-from flask import Flask
+from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_migrate import Migrate
+from sqlalchemy import text
 from .config import Config
 from .models import db
 from .models.models import Topic, Question
@@ -32,5 +33,18 @@ def create_app(config_class=Config):
     # Register blueprints
     app.register_blueprint(topic_bp)
     app.register_blueprint(quiz_bp)
-    app.register_blueprint(api_bp) 
+    app.register_blueprint(api_bp)
+
+    @app.route('/api/health', methods=['GET'])
+    def health():
+        return jsonify({'status': 'ok'}), 200
+
+    @app.route('/api/ready', methods=['GET'])
+    def ready():
+        try:
+            db.session.execute(text('SELECT 1'))
+            return jsonify({'status': 'ready', 'database': 'connected'}), 200
+        except Exception:
+            return jsonify({'status': 'not_ready', 'database': 'disconnected'}), 503
+
     return app

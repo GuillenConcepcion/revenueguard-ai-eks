@@ -70,12 +70,14 @@ spec:
               memory: "512Mi"
               cpu: "500m"
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /api/ready
               port: 8000
             initialDelaySeconds: 10
             periodSeconds: 5
           livenessProbe:
-            tcpSocket:
+            httpGet:
+              path: /api/health
               port: 8000
             initialDelaySeconds: 20
             periodSeconds: 20
