@@ -94,6 +94,8 @@ def save_clean_csv(df: pd.DataFrame, path: Path = DATA_PATH) -> Path:
 
 
 def load_to_postgres(df: pd.DataFrame, database_url: str) -> None:
+    if database_url.startswith("postgresql://"):
+        database_url = database_url.replace("postgresql://", "postgresql+psycopg2://", 1)
     engine = create_engine(database_url, pool_pre_ping=True)
     ddl_sql = SQL_VIEW_PATH.read_text(encoding="utf-8")
 
