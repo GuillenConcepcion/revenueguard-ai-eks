@@ -101,7 +101,7 @@ with tab_sim:
             ["Mantener actual", "One Year", "Two Year"],
             index=1,
         )
-        sim_autopay = st.toggle("Incentivar activación de Autopay", value=True)
+        sim_autopay = st.toggle("Incentivar activación de Autopay", value=True, key="sim_autopay")
 
     base_payload = {
         "tenure_months": tenure,
@@ -213,7 +213,7 @@ with tab_mc:
         mc_accept = st.slider("Tasa media de aceptación esperada (%)", 10, 95, 55, step=5)
         mc_cost = st.slider("Costo operativo por contacto (USD)", 0.0, 100.0, 15.0, step=5.0)
         mc_upgrade = st.toggle("Ofrecer migración a contrato One Year", value=True)
-        mc_autopay = st.toggle("Incentivar activación de Autopay", value=True)
+        mc_autopay = st.toggle("Incentivar activación de Autopay", value=True, key="mc_autopay")
         mc_horizon = st.selectbox("Horizonte financiero (meses)", [6, 12, 24], index=1)
         mc_iters = st.select_slider("Iteraciones Monte Carlo", options=[500, 1000, 2000, 5000], value=2000)
 
