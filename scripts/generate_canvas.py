@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGET_FILES = [
     ("etl/etl_pipeline.py", "1. Data & ETL", "#2563eb"),
     ("backend/train.py", "2. ML Training", "#7c3aed"),
+    ("backend/mlops_registry.py", "2. MLOps Registry", "#0d9488"),
     ("backend/app/main.py", "2. FastAPI Service", "#059669"),
     ("frontend/app.py", "3. Streamlit UI", "#ea580c"),
 ]
@@ -31,7 +32,7 @@ def inspect_module(rel_path: str) -> dict:
 def main() -> None:
     nodes = []
     meta = []
-    x_positions = [40, 380, 720, 1060]
+    x_positions = [40, 340, 640, 940, 1240]
 
     for idx, (rel_path, layer, color) in enumerate(TARGET_FILES):
         info = inspect_module(rel_path)
@@ -58,8 +59,9 @@ def main() -> None:
 
     edges = [
         {"id": "e0", "fromNode": "node_0", "fromSide": "right", "toNode": "node_1", "toSide": "left", "label": "RFM CSV / SQL"},
-        {"id": "e1", "fromNode": "node_1", "fromSide": "right", "toNode": "node_2", "toSide": "left", "label": "churn_model.joblib"},
-        {"id": "e2", "fromNode": "node_2", "fromSide": "right", "toNode": "node_3", "toSide": "left", "label": "REST /predict /simulate"},
+        {"id": "e1", "fromNode": "node_1", "fromSide": "right", "toNode": "node_2", "toSide": "left", "label": "register + SHA-256"},
+        {"id": "e2", "fromNode": "node_2", "fromSide": "right", "toNode": "node_3", "toSide": "left", "label": "champion v1"},
+        {"id": "e3", "fromNode": "node_3", "fromSide": "right", "toNode": "node_4", "toSide": "left", "label": "REST /predict /simulate"},
     ]
 
     canvas_json = {"nodes": nodes, "edges": edges}

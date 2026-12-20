@@ -42,8 +42,10 @@ flowchart TB
 
     subgraph PrivateApp["Capa 2: App / Compute (EKS 1.31 — 10.0.1-2.0/24)"]
         FE["Streamlit Dashboard (:8501)\n4 Tabs · non-root · API-only\nProbe: /_stcore/health"]
-        API["FastAPI ML Service (:8000)\nnon-root · /predict · /simulate\n/metrics · /customers/summary\nProbes: /health & /ready"]
-        MODEL["Artefacto Promovido\nchurn_model.joblib\n(XGBoost Tuned + SHAP)"]
+        API["FastAPI ML Service (:8000)\nnon-root · X-Request-ID\n/predict · /simulate · /metrics\n/ready (SHA-256) · /prometheus/metrics"]
+        MODEL["Model Registry (v1 Champion)\nchurn_model.joblib + registry.json\n(XGBoost Tuned + SHAP)"]
+        REG["mlops_registry.py\nSHA-256 · PSI>=0.25 · Rollback"]
+        PROM["Prometheus & Alerts\nmonitoring/prometheus.yml\nmonitoring/alerts.yml"]
         ETL["K8s Job: etl-rfm-load\nPandas -> RFM Load"]
     end
 
@@ -54,7 +56,9 @@ flowchart TB
     ALB -->|"/ -> :8501"| FE
     ALB -->|"/predict · /metrics · /simulate"| API
     FE -->|"REST JSON (API_BASE_URL)"| API
-    API -->|"joblib.load"| MODEL
+    API -->|"joblib.load + SHA-256"| MODEL
+    REG --> MODEL
+    PROM -.->|"scrape 15s"| API
     API -->|"TCP 5432"| DB
     ETL -->|"TCP 5432"| DB
     PrivateApp -.->|"Egress controlado"| NAT
@@ -118,7 +122,8 @@ flowchart LR
     GHA --> TF["Terraform Job\nfmt · init -backend=false\nvalidate · tflint v0.53.0"]
     GHA --> K8S["Kubernetes Job\nkubeconform -strict\n(k8s/*.yaml)"]
     GHA --> SEC["Security Job\nTrivy IaC Scan\n(HIGH, CRITICAL)"]
-    Commit --> CHK["scripts/ds_project_check.py\n30 PASS | 0 FAIL"]
+    GHA --> PY["Python CI Job\nRuff Check · Pytest\n(6 passed)"]
+    Commit --> CHK["scripts/ds_project_check.py\n56 PASS | 0 FAIL"]
     Commit --> AST["scripts/generate_canvas.py\narchitecture.canvas + canvas.html"]
 ```
 

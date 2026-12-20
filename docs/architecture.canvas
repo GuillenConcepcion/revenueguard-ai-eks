@@ -13,7 +13,7 @@
     {
       "id": "node_1",
       "type": "text",
-      "x": 380,
+      "x": 340,
       "y": 140,
       "width": 280,
       "height": 220,
@@ -23,17 +23,27 @@
     {
       "id": "node_2",
       "type": "text",
-      "x": 720,
+      "x": 640,
       "y": 140,
       "width": 280,
       "height": 220,
-      "color": "#059669",
-      "text": "### 2. FastAPI Service\n**`backend/app/main.py`** (448 líneas)\n\n**Clases:** CustomerFeatures, PredictionResponse, ShapContribution, SimulationRequest\n**Funciones:** _init_explainer, build_feature_row, compute_local_shap, get_customers_summary, get_metrics, health"
+      "color": "#0d9488",
+      "text": "### 2. MLOps Registry\n**`backend/mlops_registry.py`** (155 líneas)\n\n**Clases:** —\n**Funciones:** check_drift, compute_psi, load_registry, main, register_current_model, rollback_to"
     },
     {
       "id": "node_3",
       "type": "text",
-      "x": 1060,
+      "x": 940,
+      "y": 140,
+      "width": 280,
+      "height": 220,
+      "color": "#059669",
+      "text": "### 2. FastAPI Service\n**`backend/app/main.py`** (519 líneas)\n\n**Clases:** CustomerFeatures, PredictionResponse, ShapContribution, SimulationRequest\n**Funciones:** _compute_sha256, _init_explainer, build_feature_row, compute_local_shap, get_customers_summary, get_metrics"
+    },
+    {
+      "id": "node_4",
+      "type": "text",
+      "x": 1240,
       "y": 140,
       "width": 280,
       "height": 220,
@@ -56,13 +66,21 @@
       "fromSide": "right",
       "toNode": "node_2",
       "toSide": "left",
-      "label": "churn_model.joblib"
+      "label": "register + SHA-256"
     },
     {
       "id": "e2",
       "fromNode": "node_2",
       "fromSide": "right",
       "toNode": "node_3",
+      "toSide": "left",
+      "label": "champion v1"
+    },
+    {
+      "id": "e3",
+      "fromNode": "node_3",
+      "fromSide": "right",
+      "toNode": "node_4",
       "toSide": "left",
       "label": "REST /predict /simulate"
     }

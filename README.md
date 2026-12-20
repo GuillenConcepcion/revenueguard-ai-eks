@@ -56,14 +56,16 @@ La mayoría de los modelos de *churn* en la industria nunca salen de un notebook
 flowchart TB
     Users["Ejecutivos / Equipo de Retención"] --> ALB["AWS ALB (IngressClass: alb)"]
     ALB -->|"/ -> :8501"| FE["Capa 3: Presentación\nStreamlit Dashboard (non-root)\nWhat-If · Monte Carlo · RFM · Gobernanza\nSin acceso directo a DB"]
-    FE -->|"REST JSON"| BE["Capa 2: Lógica y ML\nFastAPI (:8000, non-root)\n/predict · /simulate · /metrics\n/customers/summary · /health · /ready"]
+    FE -->|"REST JSON + X-Request-ID"| BE["Capa 2: Lógica y ML\nFastAPI (:8000, non-root)\n/predict · /simulate · /metrics\n/customers/summary · /health\n/ready (SHA-256) · /prometheus/metrics"]
     ALB -->|"/predict · /metrics"| BE
-    BE -->|"joblib"| MODEL["churn_model.joblib\n(XGBoost Tuned · ECE 0.0193)"]
-    TRAIN["backend/train.py\n(5-Fold CV + Tuning + SHAP)"] -->|"Promotion Gate\n(CV PR-AUC / Brier)"| MODEL
+    BE -->|"joblib + SHA-256"| MODEL["Model Registry (v1)\nchurn_model.joblib\n(XGBoost Tuned · ECE 0.0193)"]
+    REG["backend/mlops_registry.py\nSHA-256 · PSI>=0.25 · Rollback"] --> MODEL
+    PROM["Prometheus & Alerts\nmonitoring/prometheus.yml\nmonitoring/alerts.yml"] -.->|"scrape /prometheus/metrics"| BE
+    TRAIN["backend/train.py\n(5-Fold CV + Tuning + SHAP)"] -->|"Promotion Gate\n(CV PR-AUC / Brier)"| REG
     BE -->|"TCP 5432\n(solo Cluster Primary SG)"| RDS["Capa 1: Datos Aislados\nAmazon RDS PostgreSQL 15\nVista SQL: customer_rfm_features"]
     ETL["ETL Job (Pandas)\netl/etl_pipeline.py"] -->|"7,043 clientes Kaggle + RFM"| RDS
     RDS -.-> TRAIN
-    CI["GitHub Actions CI/CD\nfmt · validate · tflint\nkubeconform · Trivy IaC"] -.-> ALB
+    CI["GitHub Actions CI/CD\nTerraform · Kubeconform · Trivy\nRuff · Pytest (6 passed)"] -.-> ALB
 ```
 
 > Ver diagramas completos **C4 (N1 + N2 VPC)**, **Proceso E2E**, **Secuencia (`POST /predict` & `POST /simulate`)** y **CI/CD** en [docs/ARCHITECTURE_AND_ROADMAP.md](docs/ARCHITECTURE_AND_ROADMAP.md) · **Canvas Interactivo AST:** [docs/canvas.html](docs/canvas.html).
@@ -134,11 +136,18 @@ podman compose up -d --build
 - **Métricas del modelo:** `http://localhost:8000/metrics`
 - **PostgreSQL 15:** puerto local `5433` (evita colisión con servicios nativos en `5432`)
 
-### 3. Auditoría de Publicación (Checklist DS / MLOps)
+### 3. MLOps Enterprise (Registry, SHA-256, PSI Drift & Rollback)
+```bash
+python backend/mlops_registry.py status
+python backend/mlops_registry.py check-drift --csv etl/data/customers_clean.csv
+python backend/mlops_registry.py rollback --version v1
+```
+
+### 4. Auditoría de Publicación (Checklist DS / MLOps)
 ```bash
 python scripts/build_notebook_and_figures.py
 python scripts/generate_canvas.py
-python scripts/ds_project_check.py
+python scripts/ds_project_check.py   # 56 PASS | 0 FAIL
 ```
 
 ---
