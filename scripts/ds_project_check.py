@@ -15,6 +15,8 @@ REQUIRED_FILES = [
     "notebooks/02_estrategias_desbalance_y_calibracion_probabilistica.ipynb",
     "notebooks/03_business_analytics_eda_profundo.ipynb",
     "docs/banner.jpg",
+    "docs/demo.mp4",
+    "docs/demo.gif",
     "docs/RECRUITER_AND_DS_STRATEGY.md",
     "docs/EXECUTIVE_ACTION_PLAN.md",
     "docs/ARCHITECTURE_AND_ROADMAP.md",

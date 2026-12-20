@@ -15,6 +15,10 @@
 **Autor:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) *(Senior Data Scientist & MLOps Engineer)*  
 **Contacto:** [LinkedIn](https://www.linkedin.com/in/guillen-concepcion-25266b127) | [GitHub](https://github.com/GuillenConcepcion) | `guillenconcepcion@gmail.com`
 
+> 🎬 **Demo Animada:** [Ver Video HD (`docs/demo.mp4`)](docs/demo.mp4)
+
+![RevenueGuard AI Demo](docs/demo.gif)
+
 ---
 
 ## Motivación y Objetivo de Negocio
