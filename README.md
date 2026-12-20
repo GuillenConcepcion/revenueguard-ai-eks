@@ -270,3 +270,29 @@ El workflow [.github/workflows/terraform-validate.yml](file:///d:/LabD/Proyecto%
 | `db_backup_retention_period` | `7` | `14`–`30` |
 | `db_deletion_protection` | `false` | `true` |
 | `db_skip_final_snapshot` | `true` | `false` |
+
+---
+
+## Autor y Credenciales Profesionales
+
+<p align="center">
+  <img src="images/guillen_logo.png" alt="Guillén Concepción — Senior Data Scientist & MLOps Engineer" width="140" />
+</p>
+
+<h3 align="center">Guillén Concepción</h3>
+<p align="center">
+  <strong>Senior Data Scientist &amp; MLOps Engineer</strong><br/>
+  Experto en diseño, desarrollo y despliegue de soluciones integrales de Inteligencia Artificial orientadas al valor de negocio, desde la investigación (CRISP-DM) hasta sistemas de producción escalables, resilientes y auditables con arquitecturas Cloud-Native y prácticas MLOps.
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/guillen-concepcion-25266b127">
+    <img src="https://img.shields.io/badge/LinkedIn-Guill%C3%A9n%20Concepci%C3%B3n-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="https://github.com/GuillenConcepcion">
+    <img src="https://img.shields.io/badge/GitHub-GuillenConcepcion-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <a href="mailto:guillenconcepcion@gmail.com">
+    <img src="https://img.shields.io/badge/Email-guillenconcepcion%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+</p>
