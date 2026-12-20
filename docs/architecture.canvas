@@ -8,7 +8,7 @@
       "width": 280,
       "height": 220,
       "color": "#2563eb",
-      "text": "### 1. Data & ETL\n**`etl/etl_pipeline.py`** (134 líneas)\n\n**Clases:** —\n**Funciones:** generate_customer_dataset, load_to_postgres, main, save_clean_csv"
+      "text": "### 1. Data & ETL\n**`etl/etl_pipeline.py`** (113 líneas)\n\n**Clases:** —\n**Funciones:** clean_telco_dataset, load_to_postgres, main"
     },
     {
       "id": "node_1",
@@ -18,7 +18,7 @@
       "width": 280,
       "height": 220,
       "color": "#7c3aed",
-      "text": "### 2. ML Training\n**`backend/train.py`** (195 líneas)\n\n**Clases:** —\n**Funciones:** build_candidates, build_preprocessor, evaluate_model, load_training_data, main"
+      "text": "### 2. ML Training\n**`backend/train.py`** (284 líneas)\n\n**Clases:** —\n**Funciones:** build_preprocessor, compute_ece, compute_shap_global, evaluate_holdout, load_training_data, main"
     },
     {
       "id": "node_2",
@@ -28,7 +28,7 @@
       "width": 280,
       "height": 220,
       "color": "#059669",
-      "text": "### 2. FastAPI Service\n**`backend/app/main.py`** (426 líneas)\n\n**Clases:** CustomerFeatures, PredictionResponse, SimulationRequest\n**Funciones:** compute_recommendation, get_customers_summary, get_metrics, health, predict, ready"
+      "text": "### 2. FastAPI Service\n**`backend/app/main.py`** (448 líneas)\n\n**Clases:** CustomerFeatures, PredictionResponse, ShapContribution, SimulationRequest\n**Funciones:** _init_explainer, build_feature_row, compute_local_shap, get_customers_summary, get_metrics, health"
     },
     {
       "id": "node_3",
@@ -38,7 +38,7 @@
       "width": 280,
       "height": 220,
       "color": "#ea580c",
-      "text": "### 3. Streamlit UI\n**`frontend/app.py`** (375 líneas)\n\n**Clases:** —\n**Funciones:** api_get, api_post, risk_color"
+      "text": "### 3. Streamlit UI\n**`frontend/app.py`** (328 líneas)\n\n**Clases:** —\n**Funciones:** api_get, api_post, risk_color"
     }
   ],
   "edges": [

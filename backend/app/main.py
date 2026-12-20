@@ -1,4 +1,4 @@
-"""FastAPI REST Service para inferencia de Churn, métricas del modelo y KPIs RFM."""
+"""FastAPI REST Service para Churn (IBM Telco Kaggle), SHAP local y simulación Monte Carlo."""
 
 from __future__ import annotations
 
@@ -11,34 +11,71 @@ from typing import Literal
 import joblib
 import numpy as np
 import pandas as pd
+import shap
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from sklearn.linear_model import LogisticRegression
 from sqlalchemy import create_engine, text
 
 APP_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = Path(os.getenv("MODEL_PATH", APP_DIR / "artifacts" / "churn_model.joblib"))
+BACKGROUND_PATH = Path(os.getenv("BACKGROUND_PATH", APP_DIR / "artifacts" / "shap_background.joblib"))
 METRICS_PATH = Path(os.getenv("METRICS_PATH", APP_DIR / "artifacts" / "model_metrics.json"))
 DATABASE_URL = os.getenv("DATABASE_URL")
 if DATABASE_URL and DATABASE_URL.startswith("postgresql://"):
     DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
 
+FEATURE_COLS = [
+    "senior_citizen",
+    "partner",
+    "dependents",
+    "tenure_months",
+    "online_security",
+    "tech_support",
+    "paperless_billing",
+    "autopay_enabled",
+    "services_count",
+    "monthly_charges",
+    "total_charges",
+    "contract_type",
+    "internet_service",
+    "payment_method",
+]
+
 model_pipeline = None
+shap_explainer = None
 model_metrics: dict = {}
 db_engine = create_engine(DATABASE_URL, pool_pre_ping=True) if DATABASE_URL else None
 
 
 class CustomerFeatures(BaseModel):
-    tenure_months: int = Field(12, ge=0, le=120, description="Meses como cliente")
-    contract_type: Literal["Month-to-Month", "One Year", "Two Year"] = "Month-to-Month"
-    internet_service: Literal["Fiber Optic", "DSL", "None"] = "Fiber Optic"
-    monthly_charges: float = Field(79.0, ge=0, le=500, description="Cargo mensual bruto (USD)")
-    total_charges: float | None = Field(None, ge=0, description="Total histórico facturado (USD)")
-    discount_pct: float = Field(0.0, ge=0, le=50, description="Descuento aplicado (%)")
-    support_tickets_90d: int = Field(2, ge=0, le=50, description="Tickets de soporte últimos 90 días")
-    recency_days: int = Field(25, ge=0, le=365, description="Días desde última interacción/compra")
-    frequency_orders_12m: int = Field(6, ge=0, le=100, description="Frecuencia de transacciones últimos 12m")
+    senior_citizen: bool = False
+    partner: bool = False
+    dependents: bool = False
+    tenure_months: int = Field(6, ge=0, le=120, description="Meses como cliente")
+    contract_type: Literal["Month-to-month", "One year", "Two year"] = "Month-to-month"
+    internet_service: Literal["Fiber optic", "DSL", "No"] = "Fiber optic"
+    payment_method: Literal[
+        "Electronic check",
+        "Mailed check",
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+    ] = "Electronic check"
+    online_security: bool = False
+    tech_support: bool = False
+    paperless_billing: bool = True
     autopay_enabled: bool = False
+    services_count: int = Field(3, ge=0, le=8, description="Servicios contratados (0-8)")
+    monthly_charges: float = Field(85.0, ge=0, le=300, description="Cargo mensual bruto (USD)")
+    total_charges: float | None = Field(None, ge=0, description="Total histórico facturado (USD)")
+    discount_pct: float = Field(0.0, ge=0, le=40, description="Descuento simulado aplicado (%)")
+
+
+class ShapContribution(BaseModel):
+    feature: str
+    shap_value: float
+    direction: Literal["aumenta_riesgo", "reduce_riesgo"]
 
 
 class PredictionResponse(BaseModel):
@@ -48,32 +85,85 @@ class PredictionResponse(BaseModel):
     net_monthly_revenue: float
     estimated_annual_revenue_at_risk: float
     recommended_action: str
-    key_risk_drivers: list[str]
+    shap_contributions: list[ShapContribution]
 
 
-def compute_recommendation(prob: float, data: CustomerFeatures) -> tuple[str, list[str]]:
-    drivers: list[str] = []
-    if data.contract_type == "Month-to-Month":
-        drivers.append("Contrato mensual sin permanencia")
-    if data.support_tickets_90d >= 3:
-        drivers.append(f"Alta fricción de soporte ({data.support_tickets_90d} tickets/90d)")
-    if data.recency_days >= 30:
-        drivers.append(f"Inactividad reciente ({data.recency_days} días)")
-    if data.frequency_orders_12m <= 5:
-        drivers.append(f"Baja frecuencia anual ({data.frequency_orders_12m} órdenes)")
-    if not data.autopay_enabled:
-        drivers.append("Pago automático desactivado")
-    if data.discount_pct == 0 and data.monthly_charges >= 75:
-        drivers.append("Cargo mensual alto sin descuento")
+def build_feature_row(data: CustomerFeatures) -> tuple[pd.DataFrame, float]:
+    net_monthly = round(data.monthly_charges * (1.0 - data.discount_pct / 100.0), 2)
+    total_charges = (
+        data.total_charges
+        if data.total_charges is not None
+        else round(net_monthly * max(data.tenure_months, 1), 2)
+    )
+    autopay = int(data.autopay_enabled or "automatic" in data.payment_method.lower())
+    row = pd.DataFrame(
+        [
+            {
+                "senior_citizen": int(data.senior_citizen),
+                "partner": int(data.partner),
+                "dependents": int(data.dependents),
+                "tenure_months": data.tenure_months,
+                "online_security": int(data.online_security),
+                "tech_support": int(data.tech_support),
+                "paperless_billing": int(data.paperless_billing),
+                "autopay_enabled": autopay,
+                "services_count": data.services_count,
+                "monthly_charges": net_monthly,
+                "total_charges": total_charges,
+                "contract_type": data.contract_type,
+                "internet_service": data.internet_service,
+                "payment_method": data.payment_method,
+            }
+        ]
+    )
+    return row, net_monthly
 
-    if prob >= 0.65:
-        action = "Intervención inmediata: ofrecer plan anual con 15% de descuento y contacto proactivo de soporte."
-    elif prob >= 0.35:
-        action = "Retención preventiva: incentivar autopay + descuento de 5-10% y seguimiento de satisfacción."
+
+def compute_local_shap(row: pd.DataFrame, top_k: int = 8) -> list[ShapContribution]:
+    if model_pipeline is None or shap_explainer is None:
+        return []
+    pre = model_pipeline.named_steps["preprocessor"]
+    X_t = pre.transform(row)
+    names = [n.replace("num__", "").replace("cat__", "") for n in pre.get_feature_names_out()]
+
+    raw_vals = shap_explainer.shap_values(X_t)
+    if isinstance(raw_vals, list):
+        vals = raw_vals[1][0]
+    elif raw_vals.ndim == 3:
+        vals = raw_vals[0, :, 1]
     else:
-        action = "Bajo riesgo: mantener experiencia actual y explorar upselling anual."
+        vals = raw_vals[0]
 
-    return action, drivers[:4]
+    ranked = sorted(zip(names, vals), key=lambda pair: abs(pair[1]), reverse=True)[:top_k]
+    return [
+        ShapContribution(
+            feature=name,
+            shap_value=round(float(val), 4),
+            direction="aumenta_riesgo" if val >= 0 else "reduce_riesgo",
+        )
+        for name, val in ranked
+    ]
+
+
+def recommend_action(prob: float) -> str:
+    if prob >= 0.65:
+        return "Intervención inmediata: migrar a contrato 1 año + 15% descuento + TechSupport / Autopay."
+    if prob >= 0.35:
+        return "Retención preventiva: incentivar Autopay + OnlineSecurity / descuento 5-10%."
+    return "Bajo riesgo: no subsidiar con descuento; preservar margen y evaluar upselling."
+
+
+def _init_explainer() -> None:
+    global shap_explainer
+    if model_pipeline is None:
+        shap_explainer = None
+        return
+    model = model_pipeline.named_steps["model"]
+    if isinstance(model, LogisticRegression) and BACKGROUND_PATH.exists():
+        bg = joblib.load(BACKGROUND_PATH)
+        shap_explainer = shap.LinearExplainer(model, bg)
+    elif not isinstance(model, LogisticRegression):
+        shap_explainer = shap.TreeExplainer(model)
 
 
 @asynccontextmanager
@@ -81,23 +171,27 @@ async def lifespan(_: FastAPI):
     global model_pipeline, model_metrics
     if MODEL_PATH.exists():
         model_pipeline = joblib.load(MODEL_PATH)
+        _init_explainer()
     if METRICS_PATH.exists():
         model_metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
     yield
 
 
 app = FastAPI(
-    title="Churn Intelligence API",
-    description="Servicio REST de inferencia ML (XGBoost / Baseline) y analítica RFM para retención de clientes.",
-    version="1.0.0",
+    title="RevenueGuard AI — Churn & Monte Carlo API",
+    description="Inferencia ML sobre IBM Telco Customer Churn (Kaggle), explicabilidad local SHAP y simulación Monte Carlo.",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
-allowed_origins = os.getenv("ALLOWED_ORIGINS", "*").split(",")
+# CORS seguro: nunca permitir allow_credentials=True junto con wildcard "*"
+raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:8501,http://127.0.0.1:8501")
+allowed_origins = [o.strip() for o in raw_origins.split(",") if o.strip()]
+allow_creds = "*" not in allowed_origins
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    allow_credentials=True,
+    allow_credentials=allow_creds,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -118,13 +212,12 @@ def ready() -> dict:
                 conn.execute(text("SELECT 1"))
         except Exception:
             db_ok = False
-
     if not model_ok or not db_ok:
         raise HTTPException(
             status_code=503,
             detail={"status": "not_ready", "model_loaded": model_ok, "database_connected": db_ok},
         )
-    return {"status": "ready", "model_loaded": model_ok, "database_connected": db_ok}
+    return {"status": "ready", "model_loaded": model_ok, "database_connected": db_ok, "shap_ready": shap_explainer is not None}
 
 
 @app.post("/predict", response_model=PredictionResponse, tags=["Machine Learning"])
@@ -132,35 +225,12 @@ def predict(customer: CustomerFeatures) -> PredictionResponse:
     if model_pipeline is None:
         raise HTTPException(status_code=503, detail="Modelo no cargado. Ejecuta train.py primero.")
 
-    net_monthly = round(customer.monthly_charges * (1.0 - customer.discount_pct / 100.0), 2)
-    total_charges = (
-        customer.total_charges
-        if customer.total_charges is not None
-        else round(net_monthly * max(customer.tenure_months, 1), 2)
-    )
-
-    row = pd.DataFrame(
-        [
-            {
-                "tenure_months": customer.tenure_months,
-                "contract_type": customer.contract_type,
-                "internet_service": customer.internet_service,
-                "monthly_charges": customer.monthly_charges,
-                "total_charges": total_charges,
-                "discount_pct": customer.discount_pct,
-                "support_tickets_90d": customer.support_tickets_90d,
-                "recency_days": customer.recency_days,
-                "frequency_orders_12m": customer.frequency_orders_12m,
-                "autopay_enabled": int(customer.autopay_enabled),
-            }
-        ]
-    )
-
+    row, net_monthly = build_feature_row(customer)
     prob = float(model_pipeline.predict_proba(row)[0, 1])
     tier: Literal["Low", "Medium", "High"] = (
         "High" if prob >= 0.65 else "Medium" if prob >= 0.35 else "Low"
     )
-    action, drivers = compute_recommendation(prob, customer)
+    shap_contribs = compute_local_shap(row, top_k=8)
 
     return PredictionResponse(
         churn_probability=round(prob, 4),
@@ -168,43 +238,32 @@ def predict(customer: CustomerFeatures) -> PredictionResponse:
         model_name=model_metrics.get("selected_model", "unknown"),
         net_monthly_revenue=net_monthly,
         estimated_annual_revenue_at_risk=round(net_monthly * 12 * prob, 2),
-        recommended_action=action,
-        key_risk_drivers=drivers,
+        recommended_action=recommend_action(prob),
+        shap_contributions=shap_contribs,
     )
 
 
 class SimulationRequest(BaseModel):
-    risk_threshold: float = Field(0.50, ge=0.10, le=0.95, description="Umbral mínimo P(churn) para intervenir")
-    discount_pct: float = Field(15.0, ge=0.0, le=40.0, description="Descuento ofrecido en la campaña (%)")
-    offer_acceptance_rate: float = Field(0.55, ge=0.05, le=0.99, description="Tasa media esperada de aceptación")
-    contact_cost_usd: float = Field(15.0, ge=0.0, le=200.0, description="Costo operativo por cliente contactado (USD)")
-    upgrade_to_one_year: bool = Field(True, description="Si el cliente acepta, migra Month-to-Month -> One Year")
-    enable_autopay: bool = Field(True, description="Si el cliente acepta, activa pago automático")
-    n_simulations: int = Field(2000, ge=200, le=10000, description="Número de iteraciones Monte Carlo")
-    horizon_months: int = Field(12, ge=3, le=36, description="Horizonte financiero en meses")
-    seed: int = Field(42, description="Semilla aleatoria reproducible")
+    risk_threshold: float = Field(0.45, ge=0.10, le=0.95)
+    discount_pct: float = Field(15.0, ge=0.0, le=40.0)
+    offer_acceptance_rate: float = Field(0.55, ge=0.05, le=0.99)
+    contact_cost_usd: float = Field(15.0, ge=0.0, le=200.0)
+    upgrade_to_one_year: bool = True
+    enable_autopay: bool = True
+    add_tech_support: bool = False
+    n_simulations: int = Field(2000, ge=200, le=10000)
+    horizon_months: int = Field(12, ge=3, le=36)
+    seed: int = 42
 
 
 @app.post("/simulate", tags=["Simulation"])
 def simulate_retention(req: SimulationRequest) -> dict:
-    """Simulación probabilística Monte Carlo de campañas de retención sobre la cartera RFM."""
+    """Simulación probabilística Monte Carlo (Beta-Bernoulli) sobre la cartera real IBM Telco."""
     if model_pipeline is None:
         raise HTTPException(status_code=503, detail="Modelo no cargado. Ejecuta train.py primero.")
     if db_engine is None:
         raise HTTPException(status_code=503, detail="DATABASE_URL no configurada.")
 
-    feature_cols = [
-        "tenure_months",
-        "contract_type",
-        "internet_service",
-        "monthly_charges",
-        "total_charges",
-        "discount_pct",
-        "support_tickets_90d",
-        "recency_days",
-        "frequency_orders_12m",
-        "autopay_enabled",
-    ]
     try:
         with db_engine.connect() as conn:
             df = pd.read_sql("SELECT * FROM customer_rfm_features", con=conn)
@@ -214,29 +273,29 @@ def simulate_retention(req: SimulationRequest) -> dict:
     if df.empty:
         raise HTTPException(status_code=404, detail="No hay clientes en customer_rfm_features.")
 
-    df["autopay_enabled"] = df["autopay_enabled"].astype(int)
-    base_X = df[feature_cols].copy()
+    base_X = df[FEATURE_COLS].copy()
     p_base = model_pipeline.predict_proba(base_X)[:, 1]
     mrr_base = df["net_monthly_revenue"].astype(float).to_numpy()
 
-    # Construir escenario contrafactual si el cliente acepta la oferta
     sim_X = base_X.copy()
-    sim_X["discount_pct"] = np.clip(sim_X["discount_pct"].astype(float) + req.discount_pct, 0.0, 50.0)
+    mrr_accept = mrr_base * (1.0 - req.discount_pct / 100.0)
+    sim_X["monthly_charges"] = mrr_accept
     if req.upgrade_to_one_year:
-        sim_X.loc[sim_X["contract_type"] == "Month-to-Month", "contract_type"] = "One Year"
+        sim_X.loc[sim_X["contract_type"] == "Month-to-month", "contract_type"] = "One year"
     if req.enable_autopay:
         sim_X["autopay_enabled"] = 1
+        sim_X.loc[sim_X["payment_method"].isin(["Electronic check", "Mailed check"]), "payment_method"] = (
+            "Bank transfer (automatic)"
+        )
+    if req.add_tech_support:
+        sim_X["tech_support"] = 1
 
     p_accept = model_pipeline.predict_proba(sim_X)[:, 1]
-    mrr_accept = (
-        df["monthly_charges"].astype(float).to_numpy() * (1.0 - sim_X["discount_pct"].astype(float).to_numpy() / 100.0)
-    )
-
-    # Identificar clientes objetivo
     targeted = p_base >= req.risk_threshold
     n_targeted = int(targeted.sum())
 
     if n_targeted == 0:
+        base_var = round(float((p_base * mrr_base * req.horizon_months).sum()), 2)
         return {
             "summary": {
                 "total_customers": int(len(df)),
@@ -249,66 +308,38 @@ def simulate_retention(req: SimulationRequest) -> dict:
                 "prob_positive_roi": 0.0,
                 "expected_customers_saved": 0.0,
                 "total_campaign_cost_usd": 0.0,
-                "base_revenue_at_risk_usd": round(float((p_base * mrr_base * req.horizon_months).sum()), 2),
-                "strategy_revenue_at_risk_usd": round(float((p_base * mrr_base * req.horizon_months).sum()), 2),
+                "base_revenue_at_risk_usd": base_var,
+                "strategy_revenue_at_risk_usd": base_var,
             },
             "histogram": {"bin_centers": [], "counts": []},
             "threshold_curve": [],
             "optimal_threshold": req.risk_threshold,
         }
 
-    # Simulación Monte Carlo vectorizada (incertidumbre en aceptación Beta + churn Bernoulli)
     rng = np.random.default_rng(req.seed)
     horizon = float(req.horizon_months)
+    p_b_t, p_a_t = p_base[targeted], p_accept[targeted]
+    mrr_b_t, mrr_a_t = mrr_base[targeted], mrr_accept[targeted]
 
-    p_b_t = p_base[targeted]
-    p_a_t = p_accept[targeted]
-    mrr_b_t = mrr_base[targeted]
-    mrr_a_t = mrr_accept[targeted]
-
-    # Parámetros Beta centrados en offer_acceptance_rate (dispersión moderada ~ concentración 20)
     conc = 20.0
-    alpha = max(req.offer_acceptance_rate * conc, 0.5)
-    beta = max((1.0 - req.offer_acceptance_rate) * conc, 0.5)
-    accept_rates = rng.beta(alpha, beta, size=req.n_simulations)
+    accept_rates = rng.beta(max(req.offer_acceptance_rate * conc, 0.5), max((1.0 - req.offer_acceptance_rate) * conc, 0.5), size=req.n_simulations)
+    p_eff = p_b_t[None, :] * (1.0 - accept_rates[:, None]) + p_a_t[None, :] * accept_rates[:, None]
+    mrr_eff = mrr_b_t[None, :] * (1.0 - accept_rates[:, None]) + mrr_a_t[None, :] * accept_rates[:, None]
 
-    # Ingreso retenido esperado por cliente y simulación con varianza binomial
-    p_effective = p_b_t[None, :] * (1.0 - accept_rates[:, None]) + p_a_t[None, :] * accept_rates[:, None]
-    mrr_effective = mrr_b_t[None, :] * (1.0 - accept_rates[:, None]) + mrr_a_t[None, :] * accept_rates[:, None]
-
-    # Varianza del churn agregado vía aproximación normal de suma de Bernoulli (rápida y precisa para N>=30)
-    # y muestreo directo cuando n_targeted es pequeño
     campaign_cost = n_targeted * req.contact_cost_usd
     base_rev_mean = float(((1.0 - p_b_t) * mrr_b_t * horizon).sum())
+    rev_base_std = float(np.sqrt((p_b_t * (1.0 - p_b_t) * (mrr_b_t * horizon) ** 2).sum()))
+    rev_eff_mean = ((1.0 - p_eff) * mrr_eff * horizon).sum(axis=1)
+    rev_eff_std = np.sqrt((p_eff * (1.0 - p_eff) * (mrr_eff * horizon) ** 2).sum(axis=1))
 
-    if n_targeted <= 400:
-        churn_base_draws = rng.binomial(1, np.broadcast_to(p_b_t, (req.n_simulations, n_targeted)))
-        churn_eff_draws = rng.binomial(1, p_effective)
-        rev_base_sim = ((1 - churn_base_draws) * mrr_b_t[None, :] * horizon).sum(axis=1)
-        rev_eff_sim = ((1 - churn_eff_draws) * mrr_effective * horizon).sum(axis=1)
-        saved_customers_sim = (churn_base_draws.sum(axis=1) - churn_eff_draws.sum(axis=1)).astype(float)
-    else:
-        rev_eff_mean = ((1.0 - p_effective) * mrr_effective * horizon).sum(axis=1)
-        rev_eff_std = np.sqrt((p_effective * (1.0 - p_effective) * (mrr_effective * horizon) ** 2).sum(axis=1))
-        rev_base_std = float(np.sqrt((p_b_t * (1.0 - p_b_t) * (mrr_b_t * horizon) ** 2).sum()))
-        rev_base_sim = rng.normal(base_rev_mean, rev_base_std, size=req.n_simulations)
-        rev_eff_sim = rng.normal(rev_eff_mean, rev_eff_std)
+    net_benefit_sim = (rng.normal(rev_eff_mean, rev_eff_std) - rng.normal(base_rev_mean, rev_base_std, size=req.n_simulations)) - campaign_cost
+    saved_customers_sim = rng.normal(float(p_b_t.sum()), float(np.sqrt((p_b_t * (1.0 - p_b_t)).sum())), size=req.n_simulations) - rng.normal(
+        p_eff.sum(axis=1), np.sqrt((p_eff * (1.0 - p_eff)).sum(axis=1))
+    )
 
-        base_churn_mean = float(p_b_t.sum())
-        base_churn_std = float(np.sqrt((p_b_t * (1.0 - p_b_t)).sum()))
-        eff_churn_mean = p_effective.sum(axis=1)
-        eff_churn_std = np.sqrt((p_effective * (1.0 - p_effective)).sum(axis=1))
-        saved_customers_sim = rng.normal(base_churn_mean, base_churn_std, size=req.n_simulations) - rng.normal(
-            eff_churn_mean, eff_churn_std
-        )
-
-    net_benefit_sim = (rev_eff_sim - rev_base_sim) - campaign_cost
-
-    # Histograma compacto (30 bins)
     counts, bin_edges = np.histogram(net_benefit_sim, bins=30)
     bin_centers = ((bin_edges[:-1] + bin_edges[1:]) / 2.0).round(2).tolist()
 
-    # Curva determinística de optimización de umbral tau (0.20 a 0.85)
     thresholds = np.round(np.arange(0.20, 0.90, 0.05), 2)
     threshold_curve = []
     for tau in thresholds:
@@ -317,26 +348,17 @@ def simulate_retention(req: SimulationRequest) -> dict:
         if cnt == 0:
             exp_net = 0.0
         else:
-            p_eff_det = p_base[mask] * (1.0 - req.offer_acceptance_rate) + p_accept[mask] * req.offer_acceptance_rate
-            mrr_eff_det = mrr_base[mask] * (1.0 - req.offer_acceptance_rate) + mrr_accept[mask] * req.offer_acceptance_rate
-            gain = ((1.0 - p_eff_det) * mrr_eff_det - (1.0 - p_base[mask]) * mrr_base[mask]) * horizon
+            p_eff_d = p_base[mask] * (1.0 - req.offer_acceptance_rate) + p_accept[mask] * req.offer_acceptance_rate
+            mrr_eff_d = mrr_base[mask] * (1.0 - req.offer_acceptance_rate) + mrr_accept[mask] * req.offer_acceptance_rate
+            gain = ((1.0 - p_eff_d) * mrr_eff_d - (1.0 - p_base[mask]) * mrr_base[mask]) * horizon
             exp_net = float(gain.sum() - cnt * req.contact_cost_usd)
-        threshold_curve.append(
-            {"threshold": float(tau), "targeted_customers": cnt, "expected_net_benefit_usd": round(exp_net, 2)}
-        )
+        threshold_curve.append({"threshold": float(tau), "targeted_customers": cnt, "expected_net_benefit_usd": round(exp_net, 2)})
 
     optimal_entry = max(threshold_curve, key=lambda x: x["expected_net_benefit_usd"])
-
     base_var_total = float((p_base * mrr_base * horizon).sum())
-    p_eff_mean_vec = p_base.copy()
-    mrr_eff_mean_vec = mrr_base.copy()
-    p_eff_mean_vec[targeted] = (
-        p_base[targeted] * (1.0 - req.offer_acceptance_rate) + p_accept[targeted] * req.offer_acceptance_rate
-    )
-    mrr_eff_mean_vec[targeted] = (
-        mrr_base[targeted] * (1.0 - req.offer_acceptance_rate) + mrr_accept[targeted] * req.offer_acceptance_rate
-    )
-    strategy_var_total = float((p_eff_mean_vec * mrr_eff_mean_vec * horizon).sum())
+    p_eff_vec, mrr_eff_vec = p_base.copy(), mrr_base.copy()
+    p_eff_vec[targeted] = p_base[targeted] * (1.0 - req.offer_acceptance_rate) + p_accept[targeted] * req.offer_acceptance_rate
+    mrr_eff_vec[targeted] = mrr_base[targeted] * (1.0 - req.offer_acceptance_rate) + mrr_accept[targeted] * req.offer_acceptance_rate
 
     return {
         "summary": {
@@ -351,7 +373,7 @@ def simulate_retention(req: SimulationRequest) -> dict:
             "expected_customers_saved": round(float(saved_customers_sim.mean()), 1),
             "total_campaign_cost_usd": round(float(campaign_cost), 2),
             "base_revenue_at_risk_usd": round(base_var_total, 2),
-            "strategy_revenue_at_risk_usd": round(strategy_var_total, 2),
+            "strategy_revenue_at_risk_usd": round(float((p_eff_vec * mrr_eff_vec * horizon).sum()), 2),
         },
         "histogram": {"bin_centers": bin_centers, "counts": counts.tolist()},
         "threshold_curve": threshold_curve,
@@ -380,8 +402,8 @@ def get_customers_summary() -> dict:
                         ROUND((AVG(churned) * 100)::numeric, 2) AS churn_rate_pct,
                         ROUND(AVG(net_monthly_revenue)::numeric, 2) AS avg_net_mrr,
                         ROUND(SUM(net_monthly_revenue)::numeric, 2) AS total_mrr,
-                        ROUND(AVG(recency_days)::numeric, 1) AS avg_recency_days,
-                        ROUND(AVG(frequency_orders_12m)::numeric, 1) AS avg_frequency_12m
+                        ROUND(AVG(tenure_months)::numeric, 1) AS avg_tenure_months,
+                        ROUND(AVG(services_count)::numeric, 1) AS avg_services_count
                     FROM customer_rfm_features
                     """
                 )
@@ -409,7 +431,7 @@ def get_customers_summary() -> dict:
                         tenure_cohort,
                         COUNT(*) AS customers,
                         ROUND((AVG(churned) * 100)::numeric, 2) AS churn_rate_pct,
-                        ROUND(AVG(m_score)::numeric, 2) AS avg_monetary_score
+                        ROUND(AVG(m_monetary_score)::numeric, 2) AS avg_monetary_score
                     FROM customer_rfm_features
                     GROUP BY tenure_cohort
                     ORDER BY tenure_cohort

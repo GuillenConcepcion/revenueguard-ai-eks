@@ -87,3 +87,26 @@ jobs:
           severity: "HIGH,CRITICAL"
           # Cambiar a "1" cuando quieras bloquear PRs por hallazgos HIGH/CRITICAL
           exit-code: "0"
+
+  python-ci:
+    name: Python Lint (Ruff) & Tests (Pytest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r backend/requirements.txt pytest httpx ruff
+
+      - name: Ruff lint
+        run: ruff check etl/etl_pipeline.py backend/train.py backend/app/main.py tests/
+
+      - name: Run pytest
+        run: pytest -q

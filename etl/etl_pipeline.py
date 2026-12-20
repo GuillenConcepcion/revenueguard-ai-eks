@@ -1,96 +1,67 @@
-"""ETL reproducible para Churn Intelligence (Pandas -> PostgreSQL + vista RFM)."""
+"""ETL reproducible sobre el dataset real IBM Telco Customer Churn (Kaggle).
+
+Limpia valores nulos reales (11 filas con TotalCharges en blanco), normaliza
+variables categóricas y carga los datos + vista SQL RFM en PostgreSQL.
+"""
 
 from __future__ import annotations
 
 import os
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from sqlalchemy import create_engine, text
 
-SEED = 42
-N_CUSTOMERS = 2500
-DATA_PATH = Path(os.getenv("DATA_PATH", Path(__file__).parent / "data" / "customers_clean.csv"))
+RAW_PATH = Path(os.getenv("RAW_DATA_PATH", Path(__file__).parent / "data" / "telco_churn_raw.csv"))
+CLEAN_PATH = Path(os.getenv("DATA_PATH", Path(__file__).parent / "data" / "customers_clean.csv"))
 SQL_VIEW_PATH = Path(__file__).parent / "sql" / "views.sql"
 
+SERVICE_COLS = [
+    "PhoneService",
+    "MultipleLines",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+]
 
-def generate_customer_dataset(n: int = N_CUSTOMERS, seed: int = SEED) -> pd.DataFrame:
-    """Genera un dataset sintético realista de clientes Telco/SaaS con comportamiento RFM."""
-    rng = np.random.default_rng(seed)
 
-    customer_ids = [f"CUST-{i:05d}" for i in range(1, n + 1)]
-    tenure_months = rng.integers(1, 73, size=n)
-    contract_type = rng.choice(
-        ["Month-to-Month", "One Year", "Two Year"],
-        size=n,
-        p=[0.52, 0.25, 0.23],
-    )
-    internet_service = rng.choice(
-        ["Fiber Optic", "DSL", "None"],
-        size=n,
-        p=[0.48, 0.34, 0.18],
-    )
-    autopay_enabled = rng.choice([True, False], size=n, p=[0.46, 0.54])
+def clean_telco_dataset(raw_df: pd.DataFrame) -> pd.DataFrame:
+    """Limpia y transforma el dataset crudo IBM Telco Customer Churn."""
+    df = raw_df.copy()
 
-    base_charge = np.where(
-        internet_service == "Fiber Optic",
-        rng.normal(88, 16, size=n),
-        np.where(internet_service == "DSL", rng.normal(58, 12, size=n), rng.normal(28, 7, size=n)),
-    )
-    monthly_charges = np.round(np.clip(base_charge, 18.0, 140.0), 2)
-    discount_pct = np.round(
-        np.clip(rng.choice([0, 5, 10, 15, 20, 25], size=n, p=[0.45, 0.15, 0.16, 0.12, 0.08, 0.04]), 0, 50),
-        2,
-    )
-    effective_monthly = monthly_charges * (1.0 - discount_pct / 100.0)
-    total_charges = np.round(np.clip(effective_monthly * tenure_months + rng.normal(0, 25, size=n), 18.0, 15000.0), 2)
+    # Limpieza real de TotalCharges (11 clientes nuevos con cadena vacía " ")
+    df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
+    df["TotalCharges"] = df["TotalCharges"].fillna(df["MonthlyCharges"] * df["tenure"].clip(lower=1))
 
-    support_tickets_90d = rng.poisson(lam=np.where(contract_type == "Month-to-Month", 2.1, 1.0), size=n)
-    recency_days = np.clip(rng.exponential(scale=np.where(autopay_enabled, 14, 29), size=n).astype(int), 1, 120)
-    frequency_orders_12m = np.clip(rng.poisson(lam=np.where(tenure_months > 12, 11, 6), size=n), 1, 36)
+    # Conteo real de servicios contratados (proxy de profundidad / Frequency)
+    services_count = sum((df[col].astype(str).str.strip() == "Yes").astype(int) for col in SERVICE_COLS)
 
-    # Log-odds realista de churn (para que el simulador what-if refleje causalidad coherente)
-    logit = (
-        -1.35
-        + 1.35 * (contract_type == "Month-to-Month")
-        - 0.70 * (contract_type == "Two Year")
-        + 0.45 * (internet_service == "Fiber Optic")
-        + 0.018 * (monthly_charges - 60.0)
-        - 0.048 * discount_pct
-        - 0.032 * tenure_months
-        + 0.36 * support_tickets_90d
-        + 0.025 * (recency_days - 20.0)
-        - 0.075 * (frequency_orders_12m - 8.0)
-        - 0.55 * autopay_enabled.astype(float)
-    )
-    prob = 1.0 / (1.0 + np.exp(-logit))
-    churned = rng.binomial(1, prob).astype(int)
-
-    df = pd.DataFrame(
+    cleaned = pd.DataFrame(
         {
-            "customer_id": customer_ids,
-            "tenure_months": tenure_months,
-            "contract_type": contract_type,
-            "internet_service": internet_service,
-            "monthly_charges": monthly_charges,
-            "total_charges": total_charges,
-            "discount_pct": discount_pct,
-            "support_tickets_90d": support_tickets_90d,
-            "recency_days": recency_days,
-            "frequency_orders_12m": frequency_orders_12m,
-            "autopay_enabled": autopay_enabled,
-            "churned": churned,
+            "customer_id": df["customerID"].astype(str).str.strip(),
+            "senior_citizen": df["SeniorCitizen"].astype(int),
+            "partner": (df["Partner"].astype(str).str.strip() == "Yes").astype(int),
+            "dependents": (df["Dependents"].astype(str).str.strip() == "Yes").astype(int),
+            "tenure_months": df["tenure"].astype(int),
+            "contract_type": df["Contract"].astype(str).str.strip(),
+            "internet_service": df["InternetService"].astype(str).str.strip(),
+            "online_security": (df["OnlineSecurity"].astype(str).str.strip() == "Yes").astype(int),
+            "tech_support": (df["TechSupport"].astype(str).str.strip() == "Yes").astype(int),
+            "paperless_billing": (df["PaperlessBilling"].astype(str).str.strip() == "Yes").astype(int),
+            "autopay_enabled": df["PaymentMethod"].astype(str).str.contains("automatic", case=False).astype(int),
+            "payment_method": df["PaymentMethod"].astype(str).str.strip(),
+            "services_count": services_count.astype(int),
+            "monthly_charges": df["MonthlyCharges"].astype(float).round(2),
+            "total_charges": df["TotalCharges"].astype(float).round(2),
+            "churned": (df["Churn"].astype(str).str.strip() == "Yes").astype(int),
         }
     )
-    return df
 
-
-def save_clean_csv(df: pd.DataFrame, path: Path = DATA_PATH) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(path, index=False)
-    print(f"Saved clean dataset: {path} ({len(df)} rows, churn_rate={df['churned'].mean():.2%})")
-    return path
+    cleaned = cleaned.drop_duplicates(subset=["customer_id"]).reset_index(drop=True)
+    return cleaned
 
 
 def load_to_postgres(df: pd.DataFrame, database_url: str) -> None:
@@ -100,14 +71,11 @@ def load_to_postgres(df: pd.DataFrame, database_url: str) -> None:
     ddl_sql = SQL_VIEW_PATH.read_text(encoding="utf-8")
 
     with engine.begin() as conn:
-        # Ejecutar DDL de tabla base + vista RFM
         for stmt in ddl_sql.split(";"):
-            cleaned = stmt.strip()
-            if cleaned:
-                conn.execute(text(cleaned))
+            cleaned_stmt = stmt.strip()
+            if cleaned_stmt:
+                conn.execute(text(cleaned_stmt))
 
-        # Carga idempotente (reemplaza solo si se ejecuta ETL)
-        conn.execute(text("TRUNCATE TABLE customers"))
         df.to_sql("customers", con=conn, if_exists="append", index=False, method="multi", chunksize=500)
 
         summary = conn.execute(
@@ -116,16 +84,27 @@ def load_to_postgres(df: pd.DataFrame, database_url: str) -> None:
                 "FROM customer_rfm_features"
             )
         ).fetchone()
-        print(f"PostgreSQL loaded: rows={summary[0]}, churn_rate={summary[1]}, avg_net_mrr=${summary[2]}")
+        print(f"PostgreSQL loaded: rows={summary[0]}, churn_rate={summary[1]}, avg_mrr=${summary[2]}")
 
 
 def main() -> None:
-    df = generate_customer_dataset()
-    save_clean_csv(df)
+    if not RAW_PATH.exists():
+        raise FileNotFoundError(f"Raw dataset not found at {RAW_PATH}")
+
+    raw_df = pd.read_csv(RAW_PATH)
+    blank_count = int((raw_df["TotalCharges"].astype(str).str.strip() == "").sum())
+    cleaned = clean_telco_dataset(raw_df)
+
+    CLEAN_PATH.parent.mkdir(parents=True, exist_ok=True)
+    cleaned.to_csv(CLEAN_PATH, index=False)
+    print(
+        f"Cleaned IBM Telco dataset: {CLEAN_PATH} | rows={len(cleaned)} | "
+        f"imputed_TotalCharges={blank_count} | churn_rate={cleaned['churned'].mean():.2%}"
+    )
 
     database_url = os.getenv("DATABASE_URL")
     if database_url:
-        load_to_postgres(df, database_url)
+        load_to_postgres(cleaned, database_url)
     else:
         print("DATABASE_URL not set; skipping PostgreSQL load (CSV saved).")
 
