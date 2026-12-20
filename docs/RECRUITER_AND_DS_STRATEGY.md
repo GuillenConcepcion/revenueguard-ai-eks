@@ -12,9 +12,9 @@
 **Churn Intelligence Platform** lleva un modelo de Machine Learning más allá de un notebook estático hasta un producto **end-to-end de 3 capas** listo para **AWS EKS**: ingesta y vista SQL **RFM** en **PostgreSQL**, entrenamiento reproducible **Baseline → RandomForest → XGBoost** expuesto vía **FastAPI** (`POST /predict`, `GET /metrics`), y un **dashboard interactivo Streamlit** (sin acceso directo a DB) con simulador *What-If* cuantificado en **USD salvados**. Todo respaldado por **Terraform**, **Kubernetes** endurecido y CI/CD con **TFLint + kubeconform + Trivy IaC**.
 
 ### Bullets en Formato STAR (CV / LinkedIn)
-- **Producto ML End-to-End (`Understand → Predict → Decide`):** Diseñé un sistema de retención de clientes de 3 capas (`PostgreSQL RFM → FastAPI/XGBoost → Streamlit`) que evalúa riesgo de fuga calibrado y estima el ingreso anual salvado (`E[USD]`) ante descuentos, autopay o cambio de contrato en tiempo real.
-- **Rigor Estadístico & Cero Leakage:** Implementé un pipeline reproducible (`ColumnTransformer` + `Pipeline` + partición estratificada) comparando `LogisticRegression` (*baseline*), `RandomForest` y `XGBoost` con selección objetiva por **PR-AUC** y desempate por **Brier Score**.
-- **Cloud-Native IaC & Seguridad Shift-Left:** Codifiqué la infraestructura en AWS EKS (`terraform-aws-modules/vpc` y `eks ~> 20.0`) con RDS PostgreSQL privado y cifrado, contenedores *non-root*, probes HTTP reales (`/health`, `/ready`) y GitHub Actions automatizando `terraform validate`, `tflint`, `kubeconform` y **Trivy IaC**.
+- **Producto ML & Simulación Prescriptiva (`Understand → Predict → Decide`):** Diseñé **Churn Intelligence Platform (Odysseus)** de 3 capas (`PostgreSQL RFM → FastAPI → Streamlit`), incorporando un motor **Monte Carlo Beta-Bernoulli (`POST /simulate`)** que cuantificó **`$71,737` de beneficio neto esperado (12m)** (`P5–P95: $39,323–$101,977`, `P(ROI>0) = 100%`, umbral óptimo `τ* = 0.25`).
+- **Rigor Estadístico & Cero Leakage:** Validé hipótesis (`Chi-cuadrado`, `Mann-Whitney U`, `Welch t-test`), boxplots (`1.5×IQR`) y un pipeline estratificado (`LogisticRegression` vs. `RandomForest` vs. `XGBoost`), promoviendo honestamente el **Baseline lineal calibrado (`ROC-AUC=0.8622`, `PR-AUC=0.6591`, `Brier=0.1215`)**.
+- **Cloud-Native IaC, AST Canvas & CI/CD Shift-Left:** Codifiqué AWS EKS con Terraform + RDS privado cifrado, contenedores *non-root*, probes HTTP reales (`/health`, `/ready`), **Canvas interactivo generado por Python `ast`** (`docs/canvas.html`), checklist auditable (`ds_project_check.py`) y GitHub Actions (`tflint`, `kubeconform`, **Trivy IaC**).
 
 ### Guion de Publicación Técnica para LinkedIn
 > Un modelo de Machine Learning en un notebook no retiene clientes. Un producto desplegado de extremo a extremo, sí.
@@ -33,10 +33,12 @@
 
 ### Mapa Guiado de Auditoría del Repositorio
 1. **`README.md`** → propuesta de negocio, ciclo IVADO (`Understand → Predict → Decide`), diagrama Mermaid y matriz de algoritmos.
-2. **`etl/etl_pipeline.py` & `etl/sql/views.sql`** → ETL idempotente + vista SQL `customer_rfm_features` (`NTILE(5)`).
-3. **`backend/train.py` & `backend/app/main.py`** → entrenamiento sin *leakage*, promoción por `PR-AUC` / `Brier`, FastAPI REST y recomendaciones de negocio.
-4. **`frontend/app.py`** → Streamlit consumiendo exclusivamente HTTP REST (`API_BASE_URL`).
-5. **`terraform/` + `k8s/` + `.github/workflows/terraform-validate.yml`** → infraestructura, *hardening* y CI/CD.
+2. **`notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb`** → auditoría descriptiva, boxplots (`1.5×IQR`), pruebas de hipótesis, selección de modelos y Monte Carlo.
+3. **`docs/ARCHITECTURE_AND_ROADMAP.md` & `docs/canvas.html`** → C4 (N1+N2), E2E, Secuencia, formulación matemática y canvas AST interactivo.
+4. **`etl/etl_pipeline.py` & `etl/sql/views.sql`** → ETL idempotente + vista SQL `customer_rfm_features` (`NTILE(5)`).
+5. **`backend/train.py` & `backend/app/main.py`** → entrenamiento sin *leakage*, promoción por `PR-AUC` / `Brier`, FastAPI REST (`/predict`, `/simulate`, `/metrics`).
+6. **`frontend/app.py`** → Streamlit consumiendo exclusivamente HTTP REST (`API_BASE_URL`).
+7. **`terraform/` + `k8s/` + `.github/workflows/terraform-validate.yml` + `scripts/ds_project_check.py`** → infraestructura, *hardening*, CI/CD y checklist auditable.
 
 ### 6 Preguntas Difíciles de Entrevista Técnica (y Respuestas Senior)
 

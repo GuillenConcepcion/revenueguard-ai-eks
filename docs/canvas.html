@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Architecture Canvas — Churn Intelligence Platform</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0f172a; color:#f8fafc; display:flex; height:100vh; overflow:hidden; }
+  #stage { flex:1; position:relative; cursor:grab; overflow:hidden; background-image:radial-gradient(#334155 1px, transparent 1px); background-size:24px 24px; }
+  #inspector { width:320px; background:#1e293b; border-left:1px solid #334155; padding:20px; overflow-y:auto; }
+  .node { position:absolute; width:250px; background:#1e293b; border:2px solid #475569; border-radius:12px; padding:14px; box-shadow:0 10px 25px rgba(0,0,0,.35); user-select:none; cursor:move; transition:box-shadow .15s; }
+  .node.active { box-shadow:0 0 0 3px #38bdf8; }
+  .node h3 { margin:0 0 6px; font-size:14px; }
+  .node code { font-size:12px; color:#93c5fd; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; margin-bottom:8px; color:#fff; }
+  svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .pill { display:inline-block; background:#0f172a; border:1px solid #334155; padding:3px 7px; border-radius:6px; margin:3px 3px 0 0; font-size:11px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="edges"></svg>
+</div>
+<aside id="inspector">
+  <h2 style="margin-top:0;font-size:18px;">AST Architecture Canvas</h2>
+  <p style="font-size:12px;color:#94a3b8;">Generado automáticamente desde Python <code>ast</code>. Arrastra nodos o haz clic para inspeccionar símbolos.</p>
+  <div id="details"><em style="color:#64748b;">Selecciona un nodo...</em></div>
+</aside>
+<script>
+const DATA = {"nodes": [{"id": "node_0", "layer": "1. Data & ETL", "color": "#2563eb", "file": "etl/etl_pipeline.py", "lines": 134, "classes": [], "functions": ["generate_customer_dataset", "load_to_postgres", "main", "save_clean_csv"]}, {"id": "node_1", "layer": "2. ML Training", "color": "#7c3aed", "file": "backend/train.py", "lines": 195, "classes": [], "functions": ["build_candidates", "build_preprocessor", "evaluate_model", "load_training_data", "main"]}, {"id": "node_2", "layer": "2. FastAPI Service", "color": "#059669", "file": "backend/app/main.py", "lines": 426, "classes": ["CustomerFeatures", "PredictionResponse", "SimulationRequest"], "functions": ["compute_recommendation", "get_customers_summary", "get_metrics", "health", "predict", "ready", "simulate_retention"]}, {"id": "node_3", "layer": "3. Streamlit UI", "color": "#ea580c", "file": "frontend/app.py", "lines": 375, "classes": [], "functions": ["api_get", "api_post", "risk_color"]}], "edges": [{"id": "e0", "fromNode": "node_0", "fromSide": "right", "toNode": "node_1", "toSide": "left", "label": "RFM CSV / SQL"}, {"id": "e1", "fromNode": "node_1", "fromSide": "right", "toNode": "node_2", "toSide": "left", "label": "churn_model.joblib"}, {"id": "e2", "fromNode": "node_2", "fromSide": "right", "toNode": "node_3", "toSide": "left", "label": "REST /predict /simulate"}]};
+const stage = document.getElementById('stage');
+const svg = document.getElementById('edges');
+const details = document.getElementById('details');
+const positions = {};
+const els = {};
+
+DATA.nodes.forEach((n, i) => {
+  positions[n.id] = { x: 60 + i * 290, y: 180 + (i % 2) * 30 };
+  const el = document.createElement('div');
+  el.className = 'node';
+  el.style.borderColor = n.color;
+  el.style.left = positions[n.id].x + 'px';
+  el.style.top = positions[n.id].y + 'px';
+  el.innerHTML = `<span class="badge" style="background:${n.color}">${n.layer}</span><h3><code>${n.file}</code></h3><div style="font-size:12px;color:#cbd5e1">${n.lines} líneas · ${n.classes.length} clases · ${n.functions.length} funciones</div>`;
+  let dragging = false, ox = 0, oy = 0;
+  el.addEventListener('mousedown', (e) => {
+    dragging = true; ox = e.clientX - positions[n.id].x; oy = e.clientY - positions[n.id].y;
+    document.querySelectorAll('.node').forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+    details.innerHTML = `<h3>${n.layer}</h3><p><code>${n.file}</code> (${n.lines} líneas)</p><strong>Clases:</strong><div>${n.classes.map(c => `<span class='pill'>${c}</span>`).join('') || '—'}</div><br/><strong>Funciones:</strong><div>${n.functions.map(f => `<span class='pill'>${f}()</span>`).join('') || '—'}</div>`;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    positions[n.id].x = e.clientX - ox;
+    positions[n.id].y = e.clientY - oy;
+    el.style.left = positions[n.id].x + 'px';
+    el.style.top = positions[n.id].y + 'px';
+    drawEdges();
+  });
+  window.addEventListener('mouseup', () => dragging = false);
+  stage.appendChild(el);
+  els[n.id] = el;
+});
+
+function drawEdges() {
+  svg.innerHTML = DATA.edges.map(e => {
+    const a = positions[e.fromNode], b = positions[e.toNode];
+    const x1 = a.x + 278, y1 = a.y + 52, x2 = b.x, y2 = b.y + 52;
+    const mx = (x1 + x2) / 2;
+    return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="#64748b" stroke-width="2.5" fill="none"/><text x="${mx}" y="${(y1+y2)/2 - 10}" fill="#94a3b8" font-size="11" text-anchor="middle">${e.label}</text>`;
+  }).join('');
+}
+drawEdges();
+</script>
+</body>
+</html>

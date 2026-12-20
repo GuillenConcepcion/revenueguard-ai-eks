@@ -1,8 +1,8 @@
 # Churn Intelligence Platform — 3-Tier MLOps on AWS EKS (Terraform + FastAPI + Streamlit)
 
-> 💼 **Estrategia de Portafolio (Reclutadores & Staff ML Review):** [docs/RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md)
+> 💼 **Estrategia Reclutadores & Staff Review:** [docs/RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md) · **Arquitectura & Rigor Matemático:** [docs/ARCHITECTURE_AND_ROADMAP.md](docs/ARCHITECTURE_AND_ROADMAP.md) · **Canvas Interactivo AST:** [docs/canvas.html](docs/canvas.html) · **Notebook Raíz (`00_`):** [00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb](notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb)
 
-Producto de Machine Learning de extremo a extremo (más allá de un notebook estático) desplegado sobre una **arquitectura de 3 capas Cloud-Native**:
+Producto de Machine Learning de extremo a extremo (Proyecto **Odysseus** — más allá de un notebook estático) desplegado sobre una **arquitectura de 3 capas Cloud-Native**:
 - **Capa 1 (Datos & ETL):** `Python (Pandas)` → **PostgreSQL 15** con vista analítica **RFM** (`customer_rfm_features`).
 - **Capa 2 (Lógica & ML):** entrenamiento reproducible **Baseline → RandomForest → XGBoost** + API REST **FastAPI** (`POST /predict`, `POST /simulate`, `GET /metrics`, `GET /customers/summary`, `GET /health`, `GET /ready`).
 - **Capa 3 (Presentación):** Dashboard interactivo **Streamlit** consumiendo **únicamente** la API FastAPI (cero acceso directo a base de datos) con simulador *What-If* por cliente y **Simulación Probabilística Monte Carlo** sobre toda la cartera en USD.
@@ -18,11 +18,15 @@ Producto de Machine Learning de extremo a extremo (más allá de un notebook est
 Las empresas de suscripción (Telco, SaaS, Fintech) pierden ingresos recurrentes (MRR) cuando detectan la fuga de clientes demasiado tarde o aplican descuentos indiscriminados. Este producto traduce predicciones calibradas en **decisiones de retención cuantificadas en USD**.
 
 ### Marco de Inteligencia Digital (IVADO: `Understand → Predict → Decide`)
+- **Posicionamiento:** **Full Digital Intelligence** (`Understand + Predict + Decide`)
+- **Capacidades de IA:** `Classification`, `Forecast`, `Optimization`, `Automation`
+- **Tecnologías Habilitadoras:** `Cloud computing (AWS EKS)`, `Databases / Warehouses (PostgreSQL / RDS)`, `Terraform IaC`
+
 | Bloque | Implementación en el Proyecto |
 | :--- | :--- |
-| **1. Understand (BI)** | Vista SQL `customer_rfm_features` + pestaña de KPIs y cohortes (`GET /customers/summary`). |
+| **1. Understand (BI)** | Vista SQL `customer_rfm_features` + EDA con boxplots (`1.5×IQR`) + pestaña de KPIs y cohortes (`GET /customers/summary`). |
 | **2. Predict (ML)** | Comparativa **Baseline (`LogisticRegression`) → `RandomForest` → `XGBoost`** sin *leakage* + `GET /metrics` (ROC-AUC, PR-AUC, F1, Brier). |
-| **3. Decide (Prescriptiva)** | Simulador *What-If* (`POST /predict`) + **Simulación Monte Carlo (`POST /simulate`)** con incertidumbre Beta/Bernoulli, `P(ROI > 0)`, intervalo `P5–P95` y curva de optimización del umbral $\tau^*$ en USD. |
+| **3. Decide (Prescriptiva)** | Simulador *What-If* (`POST /predict`) + **Simulación Monte Carlo (`POST /simulate`)** con incertidumbre Beta/Bernoulli, `P(ROI > 0) = 100%`, Beneficio Neto Esperado **`\$71,737`**, IC 90% (`\$39,323`–`\$101,977`) y umbral óptimo $\tau^* = 0.25$. |
 
 ---
 
@@ -103,6 +107,13 @@ podman compose up -d --build
 - **API FastAPI (Swagger Docs):** `http://localhost:8000/docs`
 - **Métricas del modelo:** `http://localhost:8000/metrics`
 - **PostgreSQL 15:** puerto local `5433` (evita colisión con servicios nativos en `5432`)
+
+### 3. Auditoría de Publicación (Checklist DS / MLOps)
+```bash
+python scripts/build_notebook_and_figures.py
+python scripts/generate_canvas.py
+python scripts/ds_project_check.py
+```
 
 ---
 
