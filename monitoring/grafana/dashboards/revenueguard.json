@@ -1,0 +1,68 @@
+{
+  "title": "RevenueGuard AI — MLOps & Inference Observability",
+  "uid": "revenueguard-mlops",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Model Ready (SHA-256 Verified)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "revenueguard_model_ready", "refId": "A" }],
+      "fieldConfig": { "defaults": { "min": 0, "max": 1 } }
+    },
+    {
+      "id": 2,
+      "title": "Max PSI Data Drift Score (Alert >= 0.25)",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "revenueguard_data_drift_psi_max", "refId": "A" }],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 0.5,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 0.1 },
+              { "color": "red", "value": 0.25 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Rolling P95 Inference Latency (ms)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "revenueguard_inference_latency_ms_p95", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "ms" } }
+    },
+    {
+      "id": 4,
+      "title": "Average Inference Latency (ms)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "revenueguard_inference_latency_ms_avg", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "ms" } }
+    },
+    {
+      "id": 5,
+      "title": "Predictions by Risk Tier (Low / Medium / High)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "targets": [{ "expr": "revenueguard_predictions_total", "legendFormat": "{{risk_tier}}", "refId": "A" }]
+    },
+    {
+      "id": 6,
+      "title": "HTTP Requests by Endpoint & Status",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "targets": [{ "expr": "revenueguard_http_requests_total", "legendFormat": "{{method}} {{path}} ({{status}})", "refId": "A" }]
+    }
+  ]
+}

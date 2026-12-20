@@ -1,0 +1,11 @@
+{
+  "status": "OK",
+  "max_psi": 0.0,
+  "threshold_critical": 0.25,
+  "features": {
+    "tenure_months": 0.0,
+    "services_count": 0.0,
+    "monthly_charges": 0.0,
+    "total_charges": 0.0
+  }
+}

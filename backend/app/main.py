@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import time
 import uuid
-from collections import Counter
+from collections import Counter, deque
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -27,6 +29,20 @@ APP_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = Path(os.getenv("MODEL_PATH", APP_DIR / "artifacts" / "churn_model.joblib"))
 BACKGROUND_PATH = Path(os.getenv("BACKGROUND_PATH", APP_DIR / "artifacts" / "shap_background.joblib"))
 METRICS_PATH = Path(os.getenv("METRICS_PATH", APP_DIR / "artifacts" / "model_metrics.json"))
+DRIFT_STATUS_PATH = Path(os.getenv("DRIFT_STATUS_PATH", APP_DIR / "artifacts" / "drift_status.json"))
+
+logger = logging.getLogger("revenueguard.api")
+if not logger.handlers:
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("%(message)s"))
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
+
+
+def log_json(event: str, **fields) -> None:
+    payload = {"timestamp": datetime.now(timezone.utc).isoformat(), "level": "INFO", "event": event, **fields}
+    logger.info(json.dumps(payload, ensure_ascii=False))
 DATABASE_URL = os.getenv("DATABASE_URL")
 if DATABASE_URL and DATABASE_URL.startswith("postgresql://"):
     DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
@@ -59,6 +75,17 @@ REQUEST_COUNTER: Counter[tuple[str, str, int]] = Counter()
 PREDICTION_RISK_COUNTER: Counter[str] = Counter()
 INFERENCE_LATENCY_SUM: float = 0.0
 INFERENCE_LATENCY_COUNT: int = 0
+INFERENCE_LATENCIES_MS: deque[float] = deque(maxlen=1000)
+
+
+def _load_latest_psi() -> float:
+    if DRIFT_STATUS_PATH.exists():
+        try:
+            data = json.loads(DRIFT_STATUS_PATH.read_text(encoding="utf-8"))
+            return float(data.get("max_psi", 0.0))
+        except Exception:
+            return 0.0
+    return 0.0
 
 
 def _compute_sha256(path: Path) -> str:
@@ -221,9 +248,21 @@ app.add_middleware(
 @app.middleware("http")
 async def request_id_and_metrics_middleware(request: Request, call_next):
     request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+    t0 = time.perf_counter()
     response = await call_next(request)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     response.headers["X-Request-ID"] = request_id
     REQUEST_COUNTER[(request.method, request.url.path, response.status_code)] += 1
+    if request.url.path != "/prometheus/metrics":
+        log_json(
+            "http_request",
+            request_id=request_id,
+            method=request.method,
+            path=request.url.path,
+            status_code=response.status_code,
+            latency_ms=elapsed_ms,
+            model=model_metrics.get("selected_model", "unloaded"),
+        )
     return response
 
 
@@ -280,9 +319,17 @@ def prometheus_metrics() -> str:
     for tier in ("Low", "Medium", "High"):
         lines.append(f'revenueguard_predictions_total{{risk_tier="{tier}"}} {PREDICTION_RISK_COUNTER.get(tier, 0)}')
     avg_ms = (INFERENCE_LATENCY_SUM / INFERENCE_LATENCY_COUNT * 1000.0) if INFERENCE_LATENCY_COUNT else 0.0
+    p95_ms = float(np.percentile(list(INFERENCE_LATENCIES_MS), 95)) if INFERENCE_LATENCIES_MS else 0.0
+    latest_psi = _load_latest_psi()
     lines.append("# HELP revenueguard_inference_latency_ms_avg Average /predict latency in milliseconds.")
     lines.append("# TYPE revenueguard_inference_latency_ms_avg gauge")
     lines.append(f"revenueguard_inference_latency_ms_avg {avg_ms:.3f}")
+    lines.append("# HELP revenueguard_inference_latency_ms_p95 Rolling P95 /predict latency in milliseconds.")
+    lines.append("# TYPE revenueguard_inference_latency_ms_p95 gauge")
+    lines.append(f"revenueguard_inference_latency_ms_p95 {p95_ms:.3f}")
+    lines.append("# HELP revenueguard_data_drift_psi_max Latest maximum PSI drift score across monitored features.")
+    lines.append("# TYPE revenueguard_data_drift_psi_max gauge")
+    lines.append(f"revenueguard_data_drift_psi_max {latest_psi:.4f}")
     return "\n".join(lines) + "\n"
 
 
@@ -299,8 +346,10 @@ def predict(customer: CustomerFeatures) -> PredictionResponse:
         "High" if prob >= 0.65 else "Medium" if prob >= 0.35 else "Low"
     )
     shap_contribs = compute_local_shap(row, top_k=8)
-    INFERENCE_LATENCY_SUM += time.perf_counter() - t0
+    latency_s = time.perf_counter() - t0
+    INFERENCE_LATENCY_SUM += latency_s
     INFERENCE_LATENCY_COUNT += 1
+    INFERENCE_LATENCIES_MS.append(latency_s * 1000.0)
     PREDICTION_RISK_COUNTER[tier] += 1
 
     return PredictionResponse(

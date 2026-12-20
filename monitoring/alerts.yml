@@ -17,10 +17,18 @@ groups:
         annotations:
           summary: "ML model missing or SHA-256 integrity check failed"
 
-      - alert: RevenueGuardHighInferenceLatency
-        expr: revenueguard_inference_latency_ms_avg > 250
+      - alert: RevenueGuardHighInferenceP95Latency
+        expr: revenueguard_inference_latency_ms_p95 > 250
         for: 5m
         labels:
           severity: warning
         annotations:
-          summary: "Average /predict latency exceeded 250ms SLA"
+          summary: "Rolling P95 /predict latency exceeded 250ms SLA"
+
+      - alert: RevenueGuardDataDriftDetected
+        expr: revenueguard_data_drift_psi_max >= 0.25
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Data drift detected (max PSI >= 0.25) — trigger retraining"

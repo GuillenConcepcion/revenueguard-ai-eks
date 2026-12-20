@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: RevenueGuard
+    orgId: 1
+    folder: "RevenueGuard AI"
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

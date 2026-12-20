@@ -48,6 +48,7 @@ REQUIRED_FILES = [
     "backend/mlops_registry.py",
     "monitoring/prometheus.yml",
     "monitoring/alerts.yml",
+    "monitoring/grafana/dashboards/revenueguard.json",
     "tests/test_mlops_phase5.py",
     "frontend/app.py",
     "docker-compose.yml",

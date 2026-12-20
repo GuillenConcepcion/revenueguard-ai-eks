@@ -126,6 +126,7 @@ def check_drift(current_csv: Path, ref_csv: Path = REF_CSV) -> dict:
     max_psi = max(scores.values()) if scores else 0.0
     status = "DRIFT" if max_psi >= PSI_CRITICAL else "WARN" if max_psi >= PSI_WARN else "OK"
     report = {"status": status, "max_psi": max_psi, "threshold_critical": PSI_CRITICAL, "features": scores}
+    (ARTIFACTS_DIR / "drift_status.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     return report
 

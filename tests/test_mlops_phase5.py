@@ -40,3 +40,5 @@ def test_prometheus_metrics_exposition_format():
     assert "revenueguard_http_requests_total" in text
     assert "revenueguard_predictions_total" in text
     assert "revenueguard_inference_latency_ms_avg" in text
+    assert "revenueguard_inference_latency_ms_p95" in text
+    assert "revenueguard_data_drift_psi_max" in text
