@@ -34,13 +34,19 @@ Las empresas de suscripción (Telco, SaaS, Fintech) pierden ingresos recurrentes
 
 ```mermaid
 flowchart TB
-    Users["Ejecutivos / Equipo de Retención"] --> ALB["Application Load Balancer (Ingress)"]
-    ALB -->|"/ -> :8501"| FE["Capa 3: Presentación\nStreamlit Dashboard (What-If)\nSin acceso directo a DB"]
-    FE -->|"REST JSON"| BE["Capa 2: Lógica y ML\nFastAPI + XGBoost/Baseline\n/predict · /metrics · /ready"]
+    Users["Ejecutivos / Equipo de Retención"] --> ALB["AWS ALB (IngressClass: alb)"]
+    ALB -->|"/ -> :8501"| FE["Capa 3: Presentación\nStreamlit Dashboard (non-root)\nWhat-If · Monte Carlo · RFM · Gobernanza\nSin acceso directo a DB"]
+    FE -->|"REST JSON"| BE["Capa 2: Lógica y ML\nFastAPI (:8000, non-root)\n/predict · /simulate · /metrics\n/customers/summary · /health · /ready"]
     ALB -->|"/predict · /metrics"| BE
-    BE -->|"TCP 5432\n(solo Cluster Primary SG)"| RDS["Capa 1: Datos\nAmazon RDS PostgreSQL 15\nVista SQL: customer_rfm_features"]
-    ETL["ETL Job (Pandas)\netl/etl_pipeline.py"] -->|"Carga limpia + RFM"| RDS
+    BE -->|"joblib"| MODEL["churn_model.joblib\n(LogisticRegression Baseline)"]
+    TRAIN["backend/train.py\n(Baseline -> RF -> XGB)"] -->|"Promotion Gate\n(PR-AUC / Brier)"| MODEL
+    BE -->|"TCP 5432\n(solo Cluster Primary SG)"| RDS["Capa 1: Datos Aislados\nAmazon RDS PostgreSQL 15\nVista SQL: customer_rfm_features"]
+    ETL["ETL Job (Pandas)\netl/etl_pipeline.py"] -->|"2,500 clientes + RFM"| RDS
+    RDS -.-> TRAIN
+    CI["GitHub Actions CI/CD\nfmt · validate · tflint\nkubeconform · Trivy IaC"] -.-> ALB
 ```
+
+> Ver diagramas completos **C4 (N1 + N2 VPC)**, **Proceso E2E**, **Secuencia (`POST /predict` & `POST /simulate`)** y **CI/CD** en [docs/ARCHITECTURE_AND_ROADMAP.md](docs/ARCHITECTURE_AND_ROADMAP.md) · **Canvas Interactivo AST:** [docs/canvas.html](docs/canvas.html).
 
 ---
 

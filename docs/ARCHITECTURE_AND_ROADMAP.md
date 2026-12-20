@@ -1,70 +1,125 @@
 # Arquitectura, Roadmap y Rigor Matemático (`Churn Intelligence Platform`)
 
-**Lead Architect:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) *(Senior Data Scientist & MLOps Engineer)*
+**Lead Architect:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) *(Senior Data Scientist & MLOps Engineer)*  
+**Posicionamiento:** **Full Digital Intelligence (IVADO: `Understand → Predict → Decide`)** — Proyecto **Odysseus**
 
 ---
 
 ## 1. Roadmap por Fases
 
-- **Fase 1 — Infraestructura Base & Seguridad (Completada):** VPC en 2 AZs, EKS `1.31` con IRSA y *control plane logs*, RDS PostgreSQL `15` privado/cifrado, SG restringido al *Cluster Primary SG* y CI/CD con `terraform validate`, `tflint v0.53.0`, `kubeconform` y **Trivy IaC**.
-- **Fase 2 — Producto ML End-to-End de 3 Capas (Completada):** ETL idempotente + vista SQL `customer_rfm_features`, entrenamiento `Baseline → RandomForest → XGBoost` sin *leakage*, API **FastAPI** (`POST /predict`, `GET /metrics`, `GET /customers/summary`, `/health`, `/ready`) y Dashboard **Streamlit** (*API-first*, sin acceso directo a DB).
-- **Fase 3 — Simulación Probabilística & Decisión (Completada):** Endpoint `POST /simulate` con Monte Carlo vectorizado (**Beta-Bernoulli**), `P(ROI > 0)`, intervalo `P5–P95` y curva de optimización del umbral $\tau^*$.
-- **Fase 4 — Producción Enterprise (Siguiente paso):** MLflow Model Registry, monitoreo de *drift* (`PSI >= 0.25`) con reentrenamiento automático, métricas Prometheus `/metrics`, TLS con ACM y `NetworkPolicy` interna.
+- **Fase 1 — Infraestructura Base & Seguridad (Completada):** VPC en 2 AZs, EKS `1.31` con IRSA, Access Entries y *control plane logs*, RDS PostgreSQL `15` privado/cifrado, SG restringido al *Cluster Primary SG* y CI/CD con `terraform validate`, `tflint v0.53.0`, `kubeconform` y **Trivy IaC**.
+- **Fase 2 — Producto ML End-to-End de 3 Capas (Completada):** ETL idempotente + vista SQL `customer_rfm_features`, entrenamiento `Baseline → RandomForest → XGBoost` sin *leakage* (`ROC-AUC=0.8622`, `PR-AUC=0.6591`, `Brier=0.1215`), API **FastAPI** (`POST /predict`, `GET /metrics`, `GET /customers/summary`, `/health`, `/ready`) y Dashboard **Streamlit** (*API-first*, cero acceso directo a DB).
+- **Fase 3 — Simulación Probabilística & Decisión (Completada):** Endpoint `POST /simulate` con Monte Carlo vectorizado (**Beta-Bernoulli**), `P(ROI > 0) = 100%`, intervalo `P5–P95` (`\$39,323`–`\$101,977`), beneficio neto esperado **`\$71,737`** y curva de optimización del umbral $\tau^* = 0.25$.
+- **Fase 4 — Portafolio Ejecutivo & Auditoría (Completada):** Notebook raíz `00_` con descriptiva `1.5×IQR`, boxplots y pruebas de hipótesis, Canvas AST-driven (`docs/architecture.canvas` + `docs/canvas.html`) y checklist `scripts/ds_project_check.py` (**`30 PASS | 0 FAIL`**).
+- **Fase 5 — Producción Enterprise (Siguiente paso):** MLflow Model Registry, monitoreo de *drift* (`PSI >= 0.25`) con *auto-retrain*, `/metrics` Prometheus, TLS con ACM y `NetworkPolicy` interna.
 
 ---
 
 ## 2. Diagramas de Arquitectura (Justificación Explícita)
 
-> Se utilizan **C4 (N1 + N2)**, **Proceso E2E** y **Secuencia** porque comunican valor de negocio, límites de red y flujo de inferencia/simulación sin sobre-diagramar clases UML (N3–N4) innecesarias.
+> Se utilizan **C4 (N1 + N2 con límites de red AWS)**, **Proceso E2E**, **Secuencia** y **CI/CD** porque comunican valor de negocio, seguridad de red, flujo de inferencia/simulación y gobernanza sin sobre-diagramar clases UML (N3–N4) innecesarias.
 
 ### C4 Nivel 1 — Contexto del Sistema
 ```mermaid
 flowchart LR
-    Exec["Ejecutivo / Equipo Retención"] --> Platform["Churn Intelligence Platform\n(3-Tier AWS EKS)"]
-    DataEng["Data / MLOps Engineer"] --> Platform
-    Platform --> AWS["AWS Cloud\n(VPC, EKS, RDS, Secrets Manager)"]
-    Platform --> CI["GitHub Actions\n(Terraform, Kubeconform, Trivy)"]
+    Exec["Ejecutivo / Equipo de Retención"] --> Platform["Churn Intelligence Platform\n(3-Tier AWS EKS + Monte Carlo)"]
+    DS["Data Scientist / MLOps Engineer"] --> Platform
+    DS --> Repo["GitHub Repository\n(Terraform + K8s + Notebook 00_)"]
+    Platform --> AWS["AWS Cloud\n(VPC, EKS, RDS PostgreSQL, KMS/Secrets)"]
+    Repo --> CI["GitHub Actions\n(fmt, validate, tflint, kubeconform, Trivy)"]
+    Repo --> Pages["GitHub Pages\n(docs/canvas.html AST)"]
 ```
 
-### C4 Nivel 2 — Contenedores
+### C4 Nivel 2 — Contenedores y Aislamiento de Red VPC
 ```mermaid
 flowchart TB
-    User["Usuario de Negocio"] --> ALB["AWS ALB (Ingress)"]
-    ALB -->|"/ -> :8501"| FE["Streamlit Dashboard\n(non-root, API-only)"]
-    ALB -->|"/predict · /metrics · /simulate"| API["FastAPI ML Service\n(Uvicorn, non-root)"]
-    FE -->|"REST JSON"| API
-    API -->|"joblib"| Model["churn_model.joblib\n(Calibrated Pipeline)"]
-    API -->|"TCP 5432\n(Cluster Primary SG)"| DB["Amazon RDS PostgreSQL 15\nVista: customer_rfm_features"]
-    ETL["ETL Job (Pandas)\netl_pipeline.py"] -->|"Carga limpia + RFM"| DB
+    User["Usuario de Negocio"] -->|"HTTPS / HTTP"| ALB
+
+    subgraph Public["Capa Red Pública (Subredes 10.0.101-102.0/24)"]
+        ALB["AWS Application Load Balancer\n(IngressClass: alb)"]
+        NAT["NAT Gateway(s)\n(single_nat_gateway toggle)"]
+    end
+
+    subgraph PrivateApp["Capa 2: App / Compute (EKS 1.31 — 10.0.1-2.0/24)"]
+        FE["Streamlit Dashboard (:8501)\n4 Tabs · non-root · API-only\nProbe: /_stcore/health"]
+        API["FastAPI ML Service (:8000)\nnon-root · /predict · /simulate\n/metrics · /customers/summary\nProbes: /health & /ready"]
+        MODEL["Artefacto Promovido\nchurn_model.joblib\n(LogisticRegression Baseline)"]
+        ETL["K8s Job: etl-rfm-load\nPandas -> RFM Load"]
+    end
+
+    subgraph PrivateDB["Capa 1: Datos Aislados (RDS SG = Cluster Primary SG)"]
+        DB["Amazon RDS PostgreSQL 15\nStorage Encrypted · Private Only\nTabla: customers\nVista: customer_rfm_features"]
+    end
+
+    ALB -->|"/ -> :8501"| FE
+    ALB -->|"/predict · /metrics · /simulate"| API
+    FE -->|"REST JSON (API_BASE_URL)"| API
+    API -->|"joblib.load"| MODEL
+    API -->|"TCP 5432"| DB
+    ETL -->|"TCP 5432"| DB
+    PrivateApp -.->|"Egress controlado"| NAT
 ```
 
 ### Diagrama de Proceso E2E (`Understand → Predict → Decide`)
 ```mermaid
 flowchart LR
-    A["1. Ingesta & Limpieza\n(Pandas ETL)"] --> B["2. Vista SQL RFM\n(customer_rfm_features)"]
-    B --> C["3. Train & Gate\n(Baseline -> RF -> XGB)"]
-    C --> D["4. Artefacto Promovido\n(PR-AUC / Brier Score)"]
-    D --> E["5. Inferencia REST\n(POST /predict)"]
-    D --> F["6. Monte Carlo\n(POST /simulate)"]
-    E --> G["7. Decisión Ejecutiva\n(Streamlit What-If / USD)"]
-    F --> G
+    subgraph Understand["1. Understand (BI & EDA)"]
+        A["etl/etl_pipeline.py\n(2,500 clientes)"] --> B["PostgreSQL\ncustomer_rfm_features\n(NTILE(5) RFM)"]
+        B --> C["Notebook 00_ & Figures\n(Boxplots 1.5xIQR + Tests)"]
+    end
+
+    subgraph Predict["2. Predict (ML Calibrado)"]
+        B --> D["backend/train.py\n(Baseline -> RF -> XGB)"]
+        D --> E["Promotion Gate\n(PR-AUC + Brier Score)"]
+        E --> F["churn_model.joblib\n& model_metrics.json"]
+    end
+
+    subgraph Decide["3. Decide (Prescriptiva USD)"]
+        F --> G["POST /predict\n(What-If Cliente)"]
+        F --> H["POST /simulate\n(Monte Carlo 2,000 iters)"]
+        B --> H
+        G --> I["Streamlit UI\nAcción + E[USD] Salvado\nτ* = 0.25"]
+        H --> I
+    end
 ```
 
-### Diagrama de Secuencia — Simulación Monte Carlo (`POST /simulate`)
+### Diagrama de Secuencia — Inferencia (`POST /predict`) y Monte Carlo (`POST /simulate`)
 ```mermaid
 sequenceDiagram
     actor U as Usuario (Streamlit)
     participant FE as Frontend :8501
     participant API as FastAPI :8000
+    participant M as churn_model.joblib
     participant DB as PostgreSQL :5432
-    U->>FE: Ajusta τ, descuento, aceptación, costo
+
+    Note over U,FE: Flujo A — Simulador What-If (Individual)
+    U->>FE: Ajusta descuento, contrato, autopay
+    FE->>API: POST /predict (Base + Simulado)
+    API->>M: predict_proba()
+    M-->>API: Probabilidad calibrada
+    API-->>FE: risk_tier, E[VAR USD], drivers, acción
+    FE-->>U: Gauge + Delta pp + Impacto anual
+
+    Note over U,DB: Flujo B — Simulación Monte Carlo (Cartera)
+    U->>FE: Define τ, descuento, aceptación, costo, iters
     FE->>API: POST /simulate (JSON)
     API->>DB: SELECT * FROM customer_rfm_features
     DB-->>API: 2,500 clientes + scores RFM
-    API->>API: Scoring base vs contrafactual (joblib)
-    API->>API: 2,000 iteraciones Beta-Bernoulli + curva τ
-    API-->>FE: Beneficio Neto (P5/P50/P95), P(ROI>0), τ*
+    API->>M: Scoring base vs contrafactual
+    API->>API: Beta(α,β) + Bernoulli + Curva τ (0.20–0.85)
+    API-->>FE: P5/P50/P95, P(ROI>0), E[Salvados], τ*
     FE-->>U: Histograma USD + Curva de optimización
+```
+
+### Diagrama de CI/CD Shift-Left & Auditoría de Portafolio
+```mermaid
+flowchart LR
+    Commit["git push / PR (main)"] --> GHA["GitHub Actions\nterraform-validate.yml"]
+    GHA --> TF["Terraform Job\nfmt · init -backend=false\nvalidate · tflint v0.53.0"]
+    GHA --> K8S["Kubernetes Job\nkubeconform -strict\n(k8s/*.yaml)"]
+    GHA --> SEC["Security Job\nTrivy IaC Scan\n(HIGH, CRITICAL)"]
+    Commit --> CHK["scripts/ds_project_check.py\n30 PASS | 0 FAIL"]
+    Commit --> AST["scripts/generate_canvas.py\narchitecture.canvas + canvas.html"]
 ```
 
 ---
