@@ -296,3 +296,9 @@ El workflow [.github/workflows/terraform-validate.yml](file:///d:/LabD/Proyecto%
     <img src="https://img.shields.io/badge/Email-guillenconcepcion%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=flat-square" alt="All Rights Reserved" />
+</p>
+
+> **Aviso de Propiedad Intelectual (Anti-Copia):** Copyright © 2026 **Guillén Concepción**. Todos los derechos reservados — ver [LICENSE](LICENSE). Este repositorio se publica exclusivamente para **revisión de portafolio, evaluación técnica y procesos de selección**. Queda prohibida la copia, redistribución, modificación o uso comercial sin autorización previa por escrito.
