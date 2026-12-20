@@ -1,3 +1,5 @@
+![RevenueGuard AI Banner](docs/banner.jpg)
+
 # RevenueGuard AI — Predicting & Optimizing Customer Retention with Monte Carlo Economics on AWS EKS
 
 ### *End-to-End 3-Tier Decision Intelligence Platform · PostgreSQL RFM → FastAPI/ML → Streamlit What-If → Terraform IaC*
