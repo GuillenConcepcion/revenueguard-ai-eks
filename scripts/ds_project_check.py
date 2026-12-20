@@ -12,6 +12,7 @@ REQUIRED_FILES = [
     "README.md",
     "notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb",
     "docs/RECRUITER_AND_DS_STRATEGY.md",
+    "docs/EXECUTIVE_ACTION_PLAN.md",
     "docs/ARCHITECTURE_AND_ROADMAP.md",
     "docs/architecture.canvas",
     "docs/canvas.html",
@@ -37,6 +38,7 @@ README_KEYWORDS = [
     "Decide",
     "Matriz de Selección de Algoritmos",
     "RECRUITER_AND_DS_STRATEGY.md",
+    "EXECUTIVE_ACTION_PLAN.md",
     "ARCHITECTURE_AND_ROADMAP.md",
     "canvas.html",
 ]

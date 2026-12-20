@@ -1,8 +1,10 @@
-# Churn Intelligence Platform — 3-Tier MLOps on AWS EKS (Terraform + FastAPI + Streamlit)
+# RevenueGuard AI — Predicting & Optimizing Customer Retention with Monte Carlo Economics on AWS EKS
 
-> 💼 **Estrategia Reclutadores & Staff Review:** [docs/RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md) · **Arquitectura & Rigor Matemático:** [docs/ARCHITECTURE_AND_ROADMAP.md](docs/ARCHITECTURE_AND_ROADMAP.md) · **Canvas Interactivo AST:** [docs/canvas.html](docs/canvas.html) · **Notebook Raíz (`00_`):** [00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb](notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb)
+### *End-to-End 3-Tier Decision Intelligence Platform · PostgreSQL RFM → FastAPI/ML → Streamlit What-If → Terraform IaC*
 
-Producto de Machine Learning de extremo a extremo (Proyecto **Odysseus** — más allá de un notebook estático) desplegado sobre una **arquitectura de 3 capas Cloud-Native**:
+> 💼 **Estrategia Reclutadores & Staff ML Review:** [docs/RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md) · **Plan de Acción Gerencial (30-60-90d):** [docs/EXECUTIVE_ACTION_PLAN.md](docs/EXECUTIVE_ACTION_PLAN.md) · **Arquitectura & Rigor Matemático:** [docs/ARCHITECTURE_AND_ROADMAP.md](docs/ARCHITECTURE_AND_ROADMAP.md) · **Canvas Interactivo AST:** [docs/canvas.html](docs/canvas.html) · **Notebook Raíz (`00_`):** [00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb](notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb)
+
+**RevenueGuard AI** *(Proyecto Odysseus)* lleva un modelo de Machine Learning más allá de un notebook estático hasta convertirlo en un **sistema operativo de decisiones de retención** sobre una **arquitectura de 3 capas Cloud-Native**:
 - **Capa 1 (Datos & ETL):** `Python (Pandas)` → **PostgreSQL 15** con vista analítica **RFM** (`customer_rfm_features`).
 - **Capa 2 (Lógica & ML):** entrenamiento reproducible **Baseline → RandomForest → XGBoost** + API REST **FastAPI** (`POST /predict`, `POST /simulate`, `GET /metrics`, `GET /customers/summary`, `GET /health`, `GET /ready`).
 - **Capa 3 (Presentación):** Dashboard interactivo **Streamlit** consumiendo **únicamente** la API FastAPI (cero acceso directo a base de datos) con simulador *What-If* por cliente y **Simulación Probabilística Monte Carlo** sobre toda la cartera en USD.
@@ -15,7 +17,20 @@ Producto de Machine Learning de extremo a extremo (Proyecto **Odysseus** — má
 
 ## Motivación y Objetivo de Negocio
 
-Las empresas de suscripción (Telco, SaaS, Fintech) pierden ingresos recurrentes (MRR) cuando detectan la fuga de clientes demasiado tarde o aplican descuentos indiscriminados. Este producto traduce predicciones calibradas en **decisiones de retención cuantificadas en USD**.
+La mayoría de los modelos de *churn* en la industria nunca salen de un notebook estático porque responden *"quién se va"* pero no **"a quién intervenir, con qué oferta y cuánto dinero neto se salva"**. Además, los descuentos masivos canibalizan el margen en clientes leales.
+
+**RevenueGuard AI** cierra esa brecha integrando **inferencia estadística, calibración de probabilidad, simulación estocástica Monte Carlo e infraestructura AWS EKS auditada** en un único producto de negocio.
+
+### Resultados Verificados sobre la Cartera (`2,500` clientes · `$158,067` MRR)
+
+| Indicador / Hallazgo | Valor Medido | Decisión Asociada |
+| :--- | :---: | :--- |
+| **Tasa de fuga global** | **`23.16%`** | `$505,485.41` de ingreso anual en riesgo sin intervención |
+| **Segmento crítico por contrato** | **`35.51%`** (`Month-to-Month`) | 5.6× más fuga que `Two Year` (`6.35%`) → priorizar migración anual |
+| **Segmento crítico por antigüedad** | **`42.26%`** (`0-5m Onboarding`) | Intervención temprana antes de consolidar hábito |
+| **Modelo promovido (Holdout)** | **`LogisticRegression (Baseline)`** | Superó a RF y XGBoost en `ROC-AUC=0.8622`, `PR-AUC=0.6591`, `Brier=0.1215` |
+| **Beneficio Neto Monte Carlo (`τ=0.45`)** | **`$71,737.40`** | IC 90%: `$39,323`–`$101,977` · **`P(ROI > 0) = 100%`** · costo `$7,035` |
+| **Umbral óptimo matemático (`τ*`)** | **`0.25`** | Ver playbook completo en [docs/EXECUTIVE_ACTION_PLAN.md](docs/EXECUTIVE_ACTION_PLAN.md) |
 
 ### Marco de Inteligencia Digital (IVADO: `Understand → Predict → Decide`)
 - **Posicionamiento:** **Full Digital Intelligence** (`Understand + Predict + Decide`)

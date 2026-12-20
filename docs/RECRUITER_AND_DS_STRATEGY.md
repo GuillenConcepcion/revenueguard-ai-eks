@@ -1,6 +1,7 @@
-# Estrategia de Alto Impacto: Reclutadores y Revisión Técnica (`Churn Intelligence Platform`)
+# Estrategia de Alto Impacto: Reclutadores y Revisión Técnica (`RevenueGuard AI`)
 
-**Proyecto:** Churn Intelligence Platform — 3-Tier MLOps on AWS EKS (PostgreSQL RFM + FastAPI/XGBoost + Streamlit + Terraform)  
+**Proyecto:** **RevenueGuard AI** — *Predicting & Optimizing Customer Retention with Monte Carlo Economics on AWS EKS* (Odysseus)  
+**Plan de Acción Gerencial:** [EXECUTIVE_ACTION_PLAN.md](EXECUTIVE_ACTION_PLAN.md)  
 **Lead Architect:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) *(Senior Data Scientist & MLOps Engineer)*  
 **Contacto:** [LinkedIn](https://www.linkedin.com/in/guillen-concepcion-25266b127) | [GitHub](https://github.com/GuillenConcepcion) | `guillenconcepcion@gmail.com`
 
@@ -9,7 +10,7 @@
 ## 1. Para Reclutadores / Hiring Managers (Escaneo en 30 segundos)
 
 ### Elevator Pitch Ejecutivo
-**Churn Intelligence Platform** lleva un modelo de Machine Learning más allá de un notebook estático hasta un producto **end-to-end de 3 capas** listo para **AWS EKS**: ingesta y vista SQL **RFM** en **PostgreSQL**, entrenamiento reproducible **Baseline → RandomForest → XGBoost** expuesto vía **FastAPI** (`POST /predict`, `GET /metrics`), y un **dashboard interactivo Streamlit** (sin acceso directo a DB) con simulador *What-If* cuantificado en **USD salvados**. Todo respaldado por **Terraform**, **Kubernetes** endurecido y CI/CD con **TFLint + kubeconform + Trivy IaC**.
+**RevenueGuard AI** lleva un modelo de Machine Learning más allá de un notebook estático hasta un producto **end-to-end de 3 capas** listo para **AWS EKS**: ingesta y vista SQL **RFM** en **PostgreSQL**, entrenamiento reproducible **Baseline → RandomForest → XGBoost** expuesto vía **FastAPI** (`POST /predict`, `POST /simulate`, `GET /metrics`), **plan gerencial 30–60–90 días** (`docs/EXECUTIVE_ACTION_PLAN.md`) y un **dashboard interactivo Streamlit** (cero acceso directo a DB) con simulador *What-If* y **Monte Carlo Beta-Bernoulli (`$71,737` de beneficio neto esperado, `P(ROI>0)=100%`, `τ*=0.25`)**. Todo respaldado por **Terraform**, **Kubernetes** endurecido y CI/CD con **TFLint + kubeconform + Trivy IaC**.
 
 ### Bullets en Formato STAR (CV / LinkedIn)
 - **Producto ML & Simulación Prescriptiva (`Understand → Predict → Decide`):** Diseñé **Churn Intelligence Platform (Odysseus)** de 3 capas (`PostgreSQL RFM → FastAPI → Streamlit`), incorporando un motor **Monte Carlo Beta-Bernoulli (`POST /simulate`)** que cuantificó **`$71,737` de beneficio neto esperado (12m)** (`P5–P95: $39,323–$101,977`, `P(ROI>0) = 100%`, umbral óptimo `τ* = 0.25`).
