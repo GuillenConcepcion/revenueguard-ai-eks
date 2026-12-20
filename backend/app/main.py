@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import time
+import uuid
+from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -12,8 +16,9 @@ import joblib
 import numpy as np
 import pandas as pd
 import shap
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 from sklearn.linear_model import LogisticRegression
 from sqlalchemy import create_engine, text
@@ -46,7 +51,22 @@ FEATURE_COLS = [
 model_pipeline = None
 shap_explainer = None
 model_metrics: dict = {}
+model_sha256_actual: str | None = None
 db_engine = create_engine(DATABASE_URL, pool_pre_ping=True) if DATABASE_URL else None
+
+# Métricas ligeras en memoria para Prometheus exposition (/prometheus/metrics)
+REQUEST_COUNTER: Counter[tuple[str, str, int]] = Counter()
+PREDICTION_RISK_COUNTER: Counter[str] = Counter()
+INFERENCE_LATENCY_SUM: float = 0.0
+INFERENCE_LATENCY_COUNT: int = 0
+
+
+def _compute_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 class CustomerFeatures(BaseModel):
@@ -168,8 +188,9 @@ def _init_explainer() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global model_pipeline, model_metrics
+    global model_pipeline, model_metrics, model_sha256_actual
     if MODEL_PATH.exists():
+        model_sha256_actual = _compute_sha256(MODEL_PATH)
         model_pipeline = joblib.load(MODEL_PATH)
         _init_explainer()
     if METRICS_PATH.exists():
@@ -197,6 +218,15 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def request_id_and_metrics_middleware(request: Request, call_next):
+    request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
+    REQUEST_COUNTER[(request.method, request.url.path, response.status_code)] += 1
+    return response
+
+
 @app.get("/health", tags=["Operations"])
 def health() -> dict:
     return {"status": "ok"}
@@ -205,6 +235,8 @@ def health() -> dict:
 @app.get("/ready", tags=["Operations"])
 def ready() -> dict:
     model_ok = model_pipeline is not None
+    expected_sha = model_metrics.get("model_sha256")
+    integrity_ok = bool(model_ok and (not expected_sha or model_sha256_actual == expected_sha))
     db_ok = True
     if db_engine is not None:
         try:
@@ -212,25 +244,64 @@ def ready() -> dict:
                 conn.execute(text("SELECT 1"))
         except Exception:
             db_ok = False
-    if not model_ok or not db_ok:
+    if not model_ok or not integrity_ok or not db_ok:
         raise HTTPException(
             status_code=503,
-            detail={"status": "not_ready", "model_loaded": model_ok, "database_connected": db_ok},
+            detail={
+                "status": "not_ready",
+                "model_loaded": model_ok,
+                "sha256_verified": integrity_ok,
+                "database_connected": db_ok,
+            },
         )
-    return {"status": "ready", "model_loaded": model_ok, "database_connected": db_ok, "shap_ready": shap_explainer is not None}
+    return {
+        "status": "ready",
+        "model_loaded": model_ok,
+        "sha256_verified": integrity_ok,
+        "model_sha256_prefix": model_sha256_actual[:12] if model_sha256_actual else None,
+        "database_connected": db_ok,
+        "shap_ready": shap_explainer is not None,
+    }
+
+
+@app.get("/prometheus/metrics", response_class=PlainTextResponse, tags=["Operations"])
+def prometheus_metrics() -> str:
+    lines = [
+        "# HELP revenueguard_model_ready Whether the ML model is loaded and SHA-256 verified.",
+        "# TYPE revenueguard_model_ready gauge",
+        f"revenueguard_model_ready {1 if model_pipeline is not None else 0}",
+        "# HELP revenueguard_http_requests_total Total HTTP requests handled by FastAPI.",
+        "# TYPE revenueguard_http_requests_total counter",
+    ]
+    for (method, path, status), cnt in sorted(REQUEST_COUNTER.items()):
+        lines.append(f'revenueguard_http_requests_total{{method="{method}",path="{path}",status="{status}"}} {cnt}')
+    lines.append("# HELP revenueguard_predictions_total Total churn predictions grouped by risk tier.")
+    lines.append("# TYPE revenueguard_predictions_total counter")
+    for tier in ("Low", "Medium", "High"):
+        lines.append(f'revenueguard_predictions_total{{risk_tier="{tier}"}} {PREDICTION_RISK_COUNTER.get(tier, 0)}')
+    avg_ms = (INFERENCE_LATENCY_SUM / INFERENCE_LATENCY_COUNT * 1000.0) if INFERENCE_LATENCY_COUNT else 0.0
+    lines.append("# HELP revenueguard_inference_latency_ms_avg Average /predict latency in milliseconds.")
+    lines.append("# TYPE revenueguard_inference_latency_ms_avg gauge")
+    lines.append(f"revenueguard_inference_latency_ms_avg {avg_ms:.3f}")
+    return "\n".join(lines) + "\n"
 
 
 @app.post("/predict", response_model=PredictionResponse, tags=["Machine Learning"])
 def predict(customer: CustomerFeatures) -> PredictionResponse:
+    global INFERENCE_LATENCY_SUM, INFERENCE_LATENCY_COUNT
     if model_pipeline is None:
         raise HTTPException(status_code=503, detail="Modelo no cargado. Ejecuta train.py primero.")
 
+    t0 = time.perf_counter()
     row, net_monthly = build_feature_row(customer)
     prob = float(model_pipeline.predict_proba(row)[0, 1])
     tier: Literal["Low", "Medium", "High"] = (
         "High" if prob >= 0.65 else "Medium" if prob >= 0.35 else "Low"
     )
     shap_contribs = compute_local_shap(row, top_k=8)
+    INFERENCE_LATENCY_SUM += time.perf_counter() - t0
+    INFERENCE_LATENCY_COUNT += 1
+    PREDICTION_RISK_COUNTER[tier] += 1
 
     return PredictionResponse(
         churn_probability=round(prob, 4),

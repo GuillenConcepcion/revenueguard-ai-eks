@@ -1,0 +1,16 @@
+{
+  "champion": "v1",
+  "versions": [
+    {
+      "version": "v1",
+      "model_name": "XGBoost (Tuned)",
+      "sha256": "c2e996b1c415a3a8efb26a07d67047213d4b5376c8284f501b61e22b9c63e9cc",
+      "cv_pr_auc_mean": 0.6652,
+      "roc_auc": 0.8449,
+      "brier_score": 0.1358,
+      "ece": 0.0193,
+      "registered_at": "2026-12-20T15:38:03.168022+00:00",
+      "status": "champion"
+    }
+  ]
+}

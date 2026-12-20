@@ -1,0 +1,26 @@
+groups:
+  - name: revenueguard_mlops_alerts
+    rules:
+      - alert: RevenueGuardApiDown
+        expr: up{job="revenueguard-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "RevenueGuard AI FastAPI service is down"
+
+      - alert: RevenueGuardModelNotReady
+        expr: revenueguard_model_ready == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ML model missing or SHA-256 integrity check failed"
+
+      - alert: RevenueGuardHighInferenceLatency
+        expr: revenueguard_inference_latency_ms_avg > 250
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Average /predict latency exceeded 250ms SLA"

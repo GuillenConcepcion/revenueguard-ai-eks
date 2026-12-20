@@ -409,5 +409,6 @@
     "contract_type",
     "internet_service",
     "payment_method"
-  ]
+  ],
+  "model_sha256": "c2e996b1c415a3a8efb26a07d67047213d4b5376c8284f501b61e22b9c63e9cc"
 }
