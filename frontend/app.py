@@ -65,8 +65,13 @@ with st.sidebar:
         "- **Decide:** Simulador What-If en USD"
     )
 
-tab_sim, tab_rfm, tab_gov = st.tabs(
-    ["🎯 Simulador What-If (Decide)", "📊 Resumen RFM (Understand)", "🤖 Gobernanza del Modelo (Predict)"]
+tab_sim, tab_mc, tab_rfm, tab_gov = st.tabs(
+    [
+        "🎯 Simulador What-If (Cliente)",
+        "🎲 Simulación Monte Carlo (Cartera)",
+        "📊 Resumen RFM (Understand)",
+        "🤖 Gobernanza del Modelo (Predict)",
+    ]
 )
 
 # -----------------------------------------------------------------------------
@@ -190,7 +195,115 @@ with tab_sim:
                 st.plotly_chart(fig_var, use_container_width=True)
 
 # -----------------------------------------------------------------------------
-# TAB 2: Resumen Ejecutivo & RFM (GET /customers/summary)
+# TAB 2: Simulación Probabilística Monte Carlo (POST /simulate)
+# -----------------------------------------------------------------------------
+with tab_mc:
+    st.subheader("Simulación Probabilística Monte Carlo — ROI de Campaña de Retención")
+    st.write(
+        "Simula miles de escenarios estocásticos sobre toda la cartera en PostgreSQL (`customer_rfm_features`), "
+        "incorporando incertidumbre en la **aceptación de la oferta (Beta)** y el **abandono individual (Bernoulli)**."
+    )
+
+    mc_left, mc_right = st.columns([1.0, 1.5], gap="large")
+
+    with mc_left:
+        st.markdown("#### Parámetros de la Campaña")
+        mc_threshold = st.slider("Umbral de intervención τ — P(churn) ≥ τ", 0.20, 0.85, 0.45, step=0.05)
+        mc_discount = st.slider("Descuento ofrecido (%)", 0.0, 35.0, 15.0, step=2.5)
+        mc_accept = st.slider("Tasa media de aceptación esperada (%)", 10, 95, 55, step=5)
+        mc_cost = st.slider("Costo operativo por contacto (USD)", 0.0, 100.0, 15.0, step=5.0)
+        mc_upgrade = st.toggle("Ofrecer migración a contrato One Year", value=True)
+        mc_autopay = st.toggle("Incentivar activación de Autopay", value=True)
+        mc_horizon = st.selectbox("Horizonte financiero (meses)", [6, 12, 24], index=1)
+        mc_iters = st.select_slider("Iteraciones Monte Carlo", options=[500, 1000, 2000, 5000], value=2000)
+
+    mc_payload = {
+        "risk_threshold": mc_threshold,
+        "discount_pct": mc_discount,
+        "offer_acceptance_rate": mc_accept / 100.0,
+        "contact_cost_usd": mc_cost,
+        "upgrade_to_one_year": mc_upgrade,
+        "enable_autopay": mc_autopay,
+        "n_simulations": mc_iters,
+        "horizon_months": mc_horizon,
+        "seed": 42,
+    }
+    mc_res = api_post("/simulate", mc_payload)
+
+    with mc_right:
+        if mc_res:
+            s = mc_res["summary"]
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("Beneficio Neto E[USD]", f"${s['expected_net_benefit_usd']:,.0f}")
+            k2.metric("P(ROI > 0)", f"{s['prob_positive_roi']:.1f}%")
+            k3.metric("Clientes Intervenidos", f"{s['targeted_customers']:,} ({s['targeted_pct']:.1f}%)")
+            k4.metric("Clientes Salvados (E)", f"{s['expected_customers_saved']:.1f}")
+
+            st.caption(
+                f"Intervalo de confianza 90% del Beneficio Neto: **P5 = ${s['p5_net_benefit_usd']:,.0f}** · "
+                f"**Mediana = ${s['median_net_benefit_usd']:,.0f}** · "
+                f"**P95 = ${s['p95_net_benefit_usd']:,.0f}** · "
+                f"Costo operativo campaña: **${s['total_campaign_cost_usd']:,.0f}**"
+            )
+
+            hist = mc_res["histogram"]
+            if hist["bin_centers"]:
+                fig_hist = go.Figure(
+                    data=[
+                        go.Bar(
+                            x=hist["bin_centers"],
+                            y=hist["counts"],
+                            marker_color=["#188038" if v > 0 else "#d93025" for v in hist["bin_centers"]],
+                            name="Frecuencia",
+                        )
+                    ]
+                )
+                fig_hist.add_vline(x=0, line_dash="dash", line_color="#202124", annotation_text="Breakeven $0")
+                fig_hist.add_vline(
+                    x=s["p5_net_benefit_usd"],
+                    line_dash="dot",
+                    line_color="#d93025",
+                    annotation_text="P5",
+                    annotation_position="top left",
+                )
+                fig_hist.add_vline(
+                    x=s["p95_net_benefit_usd"],
+                    line_dash="dot",
+                    line_color="#188038",
+                    annotation_text="P95",
+                    annotation_position="top right",
+                )
+                fig_hist.update_layout(
+                    title=f"Distribución del Beneficio Neto ({mc_iters:,} simulaciones · {mc_horizon}m)",
+                    xaxis_title="Beneficio Neto de la Estrategia (USD)",
+                    yaxis_title="Frecuencia",
+                    height=310,
+                    margin=dict(l=20, r=20, t=45, b=20),
+                )
+                st.plotly_chart(fig_hist, use_container_width=True)
+
+            curve = mc_res["threshold_curve"]
+            if curve:
+                curve_df = pd.DataFrame(curve)
+                opt_tau = mc_res["optimal_threshold"]
+                fig_tau = px.line(
+                    curve_df,
+                    x="threshold",
+                    y="expected_net_benefit_usd",
+                    markers=True,
+                    title=f"Optimización del Umbral τ (óptimo matemático: τ* = {opt_tau:.2f})",
+                    labels={
+                        "threshold": "Umbral de riesgo τ",
+                        "expected_net_benefit_usd": "Beneficio Neto Esperado (USD)",
+                    },
+                )
+                fig_tau.add_vline(x=opt_tau, line_dash="dash", line_color="#188038", annotation_text=f"τ*={opt_tau:.2f}")
+                fig_tau.add_vline(x=mc_threshold, line_dash="dot", line_color="#1a73e8", annotation_text=f"Actual={mc_threshold:.2f}")
+                fig_tau.update_layout(height=270, margin=dict(l=20, r=20, t=45, b=20))
+                st.plotly_chart(fig_tau, use_container_width=True)
+
+# -----------------------------------------------------------------------------
+# TAB 3: Resumen Ejecutivo & RFM (GET /customers/summary)
 # -----------------------------------------------------------------------------
 with tab_rfm:
     st.subheader("KPIs del Portafolio (Vista SQL `customer_rfm_features`)")

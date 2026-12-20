@@ -4,8 +4,8 @@
 
 Producto de Machine Learning de extremo a extremo (más allá de un notebook estático) desplegado sobre una **arquitectura de 3 capas Cloud-Native**:
 - **Capa 1 (Datos & ETL):** `Python (Pandas)` → **PostgreSQL 15** con vista analítica **RFM** (`customer_rfm_features`).
-- **Capa 2 (Lógica & ML):** entrenamiento reproducible **Baseline → RandomForest → XGBoost** + API REST **FastAPI** (`POST /predict`, `GET /metrics`, `GET /customers/summary`, `GET /health`, `GET /ready`).
-- **Capa 3 (Presentación):** Dashboard interactivo **Streamlit** consumiendo **únicamente** la API FastAPI (cero acceso directo a base de datos) con simulador *What-If* en USD.
+- **Capa 2 (Lógica & ML):** entrenamiento reproducible **Baseline → RandomForest → XGBoost** + API REST **FastAPI** (`POST /predict`, `POST /simulate`, `GET /metrics`, `GET /customers/summary`, `GET /health`, `GET /ready`).
+- **Capa 3 (Presentación):** Dashboard interactivo **Streamlit** consumiendo **únicamente** la API FastAPI (cero acceso directo a base de datos) con simulador *What-If* por cliente y **Simulación Probabilística Monte Carlo** sobre toda la cartera en USD.
 - **Infraestructura & CI/CD:** **Terraform** (`VPC`, `EKS 1.31`, `RDS PostgreSQL` privado cifrado), manifiestos **Kubernetes** endurecidos y pipeline de GitHub Actions (`terraform validate`, `tflint v0.53.0`, `kubeconform`, **Trivy IaC**).
 
 **Autor:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) *(Senior Data Scientist & MLOps Engineer)*  
@@ -22,7 +22,7 @@ Las empresas de suscripción (Telco, SaaS, Fintech) pierden ingresos recurrentes
 | :--- | :--- |
 | **1. Understand (BI)** | Vista SQL `customer_rfm_features` + pestaña de KPIs y cohortes (`GET /customers/summary`). |
 | **2. Predict (ML)** | Comparativa **Baseline (`LogisticRegression`) → `RandomForest` → `XGBoost`** sin *leakage* + `GET /metrics` (ROC-AUC, PR-AUC, F1, Brier). |
-| **3. Decide (Prescriptiva)** | Simulador *What-If* (`POST /predict`) que calcula la **reducción de probabilidad de fuga y el ingreso anual esperado salvado (`E[USD]`)**. |
+| **3. Decide (Prescriptiva)** | Simulador *What-If* (`POST /predict`) + **Simulación Monte Carlo (`POST /simulate`)** con incertidumbre Beta/Bernoulli, `P(ROI > 0)`, intervalo `P5–P95` y curva de optimización del umbral $\tau^*$ en USD. |
 
 ---
 

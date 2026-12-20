@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Literal
 
 import joblib
+import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -170,6 +171,192 @@ def predict(customer: CustomerFeatures) -> PredictionResponse:
         recommended_action=action,
         key_risk_drivers=drivers,
     )
+
+
+class SimulationRequest(BaseModel):
+    risk_threshold: float = Field(0.50, ge=0.10, le=0.95, description="Umbral mínimo P(churn) para intervenir")
+    discount_pct: float = Field(15.0, ge=0.0, le=40.0, description="Descuento ofrecido en la campaña (%)")
+    offer_acceptance_rate: float = Field(0.55, ge=0.05, le=0.99, description="Tasa media esperada de aceptación")
+    contact_cost_usd: float = Field(15.0, ge=0.0, le=200.0, description="Costo operativo por cliente contactado (USD)")
+    upgrade_to_one_year: bool = Field(True, description="Si el cliente acepta, migra Month-to-Month -> One Year")
+    enable_autopay: bool = Field(True, description="Si el cliente acepta, activa pago automático")
+    n_simulations: int = Field(2000, ge=200, le=10000, description="Número de iteraciones Monte Carlo")
+    horizon_months: int = Field(12, ge=3, le=36, description="Horizonte financiero en meses")
+    seed: int = Field(42, description="Semilla aleatoria reproducible")
+
+
+@app.post("/simulate", tags=["Simulation"])
+def simulate_retention(req: SimulationRequest) -> dict:
+    """Simulación probabilística Monte Carlo de campañas de retención sobre la cartera RFM."""
+    if model_pipeline is None:
+        raise HTTPException(status_code=503, detail="Modelo no cargado. Ejecuta train.py primero.")
+    if db_engine is None:
+        raise HTTPException(status_code=503, detail="DATABASE_URL no configurada.")
+
+    feature_cols = [
+        "tenure_months",
+        "contract_type",
+        "internet_service",
+        "monthly_charges",
+        "total_charges",
+        "discount_pct",
+        "support_tickets_90d",
+        "recency_days",
+        "frequency_orders_12m",
+        "autopay_enabled",
+    ]
+    try:
+        with db_engine.connect() as conn:
+            df = pd.read_sql("SELECT * FROM customer_rfm_features", con=conn)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Error leyendo cartera RFM: {exc}") from exc
+
+    if df.empty:
+        raise HTTPException(status_code=404, detail="No hay clientes en customer_rfm_features.")
+
+    df["autopay_enabled"] = df["autopay_enabled"].astype(int)
+    base_X = df[feature_cols].copy()
+    p_base = model_pipeline.predict_proba(base_X)[:, 1]
+    mrr_base = df["net_monthly_revenue"].astype(float).to_numpy()
+
+    # Construir escenario contrafactual si el cliente acepta la oferta
+    sim_X = base_X.copy()
+    sim_X["discount_pct"] = np.clip(sim_X["discount_pct"].astype(float) + req.discount_pct, 0.0, 50.0)
+    if req.upgrade_to_one_year:
+        sim_X.loc[sim_X["contract_type"] == "Month-to-Month", "contract_type"] = "One Year"
+    if req.enable_autopay:
+        sim_X["autopay_enabled"] = 1
+
+    p_accept = model_pipeline.predict_proba(sim_X)[:, 1]
+    mrr_accept = (
+        df["monthly_charges"].astype(float).to_numpy() * (1.0 - sim_X["discount_pct"].astype(float).to_numpy() / 100.0)
+    )
+
+    # Identificar clientes objetivo
+    targeted = p_base >= req.risk_threshold
+    n_targeted = int(targeted.sum())
+
+    if n_targeted == 0:
+        return {
+            "summary": {
+                "total_customers": int(len(df)),
+                "targeted_customers": 0,
+                "targeted_pct": 0.0,
+                "expected_net_benefit_usd": 0.0,
+                "median_net_benefit_usd": 0.0,
+                "p5_net_benefit_usd": 0.0,
+                "p95_net_benefit_usd": 0.0,
+                "prob_positive_roi": 0.0,
+                "expected_customers_saved": 0.0,
+                "total_campaign_cost_usd": 0.0,
+                "base_revenue_at_risk_usd": round(float((p_base * mrr_base * req.horizon_months).sum()), 2),
+                "strategy_revenue_at_risk_usd": round(float((p_base * mrr_base * req.horizon_months).sum()), 2),
+            },
+            "histogram": {"bin_centers": [], "counts": []},
+            "threshold_curve": [],
+            "optimal_threshold": req.risk_threshold,
+        }
+
+    # Simulación Monte Carlo vectorizada (incertidumbre en aceptación Beta + churn Bernoulli)
+    rng = np.random.default_rng(req.seed)
+    horizon = float(req.horizon_months)
+
+    p_b_t = p_base[targeted]
+    p_a_t = p_accept[targeted]
+    mrr_b_t = mrr_base[targeted]
+    mrr_a_t = mrr_accept[targeted]
+
+    # Parámetros Beta centrados en offer_acceptance_rate (dispersión moderada ~ concentración 20)
+    conc = 20.0
+    alpha = max(req.offer_acceptance_rate * conc, 0.5)
+    beta = max((1.0 - req.offer_acceptance_rate) * conc, 0.5)
+    accept_rates = rng.beta(alpha, beta, size=req.n_simulations)
+
+    # Ingreso retenido esperado por cliente y simulación con varianza binomial
+    p_effective = p_b_t[None, :] * (1.0 - accept_rates[:, None]) + p_a_t[None, :] * accept_rates[:, None]
+    mrr_effective = mrr_b_t[None, :] * (1.0 - accept_rates[:, None]) + mrr_a_t[None, :] * accept_rates[:, None]
+
+    # Varianza del churn agregado vía aproximación normal de suma de Bernoulli (rápida y precisa para N>=30)
+    # y muestreo directo cuando n_targeted es pequeño
+    campaign_cost = n_targeted * req.contact_cost_usd
+    base_rev_mean = float(((1.0 - p_b_t) * mrr_b_t * horizon).sum())
+
+    if n_targeted <= 400:
+        churn_base_draws = rng.binomial(1, np.broadcast_to(p_b_t, (req.n_simulations, n_targeted)))
+        churn_eff_draws = rng.binomial(1, p_effective)
+        rev_base_sim = ((1 - churn_base_draws) * mrr_b_t[None, :] * horizon).sum(axis=1)
+        rev_eff_sim = ((1 - churn_eff_draws) * mrr_effective * horizon).sum(axis=1)
+        saved_customers_sim = (churn_base_draws.sum(axis=1) - churn_eff_draws.sum(axis=1)).astype(float)
+    else:
+        rev_eff_mean = ((1.0 - p_effective) * mrr_effective * horizon).sum(axis=1)
+        rev_eff_std = np.sqrt((p_effective * (1.0 - p_effective) * (mrr_effective * horizon) ** 2).sum(axis=1))
+        rev_base_std = float(np.sqrt((p_b_t * (1.0 - p_b_t) * (mrr_b_t * horizon) ** 2).sum()))
+        rev_base_sim = rng.normal(base_rev_mean, rev_base_std, size=req.n_simulations)
+        rev_eff_sim = rng.normal(rev_eff_mean, rev_eff_std)
+
+        base_churn_mean = float(p_b_t.sum())
+        base_churn_std = float(np.sqrt((p_b_t * (1.0 - p_b_t)).sum()))
+        eff_churn_mean = p_effective.sum(axis=1)
+        eff_churn_std = np.sqrt((p_effective * (1.0 - p_effective)).sum(axis=1))
+        saved_customers_sim = rng.normal(base_churn_mean, base_churn_std, size=req.n_simulations) - rng.normal(
+            eff_churn_mean, eff_churn_std
+        )
+
+    net_benefit_sim = (rev_eff_sim - rev_base_sim) - campaign_cost
+
+    # Histograma compacto (30 bins)
+    counts, bin_edges = np.histogram(net_benefit_sim, bins=30)
+    bin_centers = ((bin_edges[:-1] + bin_edges[1:]) / 2.0).round(2).tolist()
+
+    # Curva determinística de optimización de umbral tau (0.20 a 0.85)
+    thresholds = np.round(np.arange(0.20, 0.90, 0.05), 2)
+    threshold_curve = []
+    for tau in thresholds:
+        mask = p_base >= tau
+        cnt = int(mask.sum())
+        if cnt == 0:
+            exp_net = 0.0
+        else:
+            p_eff_det = p_base[mask] * (1.0 - req.offer_acceptance_rate) + p_accept[mask] * req.offer_acceptance_rate
+            mrr_eff_det = mrr_base[mask] * (1.0 - req.offer_acceptance_rate) + mrr_accept[mask] * req.offer_acceptance_rate
+            gain = ((1.0 - p_eff_det) * mrr_eff_det - (1.0 - p_base[mask]) * mrr_base[mask]) * horizon
+            exp_net = float(gain.sum() - cnt * req.contact_cost_usd)
+        threshold_curve.append(
+            {"threshold": float(tau), "targeted_customers": cnt, "expected_net_benefit_usd": round(exp_net, 2)}
+        )
+
+    optimal_entry = max(threshold_curve, key=lambda x: x["expected_net_benefit_usd"])
+
+    base_var_total = float((p_base * mrr_base * horizon).sum())
+    p_eff_mean_vec = p_base.copy()
+    mrr_eff_mean_vec = mrr_base.copy()
+    p_eff_mean_vec[targeted] = (
+        p_base[targeted] * (1.0 - req.offer_acceptance_rate) + p_accept[targeted] * req.offer_acceptance_rate
+    )
+    mrr_eff_mean_vec[targeted] = (
+        mrr_base[targeted] * (1.0 - req.offer_acceptance_rate) + mrr_accept[targeted] * req.offer_acceptance_rate
+    )
+    strategy_var_total = float((p_eff_mean_vec * mrr_eff_mean_vec * horizon).sum())
+
+    return {
+        "summary": {
+            "total_customers": int(len(df)),
+            "targeted_customers": n_targeted,
+            "targeted_pct": round(100.0 * n_targeted / len(df), 2),
+            "expected_net_benefit_usd": round(float(net_benefit_sim.mean()), 2),
+            "median_net_benefit_usd": round(float(np.median(net_benefit_sim)), 2),
+            "p5_net_benefit_usd": round(float(np.percentile(net_benefit_sim, 5)), 2),
+            "p95_net_benefit_usd": round(float(np.percentile(net_benefit_sim, 95)), 2),
+            "prob_positive_roi": round(float((net_benefit_sim > 0).mean() * 100.0), 2),
+            "expected_customers_saved": round(float(saved_customers_sim.mean()), 1),
+            "total_campaign_cost_usd": round(float(campaign_cost), 2),
+            "base_revenue_at_risk_usd": round(base_var_total, 2),
+            "strategy_revenue_at_risk_usd": round(strategy_var_total, 2),
+        },
+        "histogram": {"bin_centers": bin_centers, "counts": counts.tolist()},
+        "threshold_curve": threshold_curve,
+        "optimal_threshold": optimal_entry["threshold"],
+    }
 
 
 @app.get("/metrics", tags=["Machine Learning"])
