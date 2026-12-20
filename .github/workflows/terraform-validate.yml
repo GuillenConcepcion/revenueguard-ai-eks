@@ -1,4 +1,4 @@
-name: Terraform & K8s Validate
+name: RevenueGuard AI — CI/CD Quality, Security & MLOps
 
 on:
   push:
@@ -6,12 +6,26 @@ on:
     paths:
       - "terraform/**"
       - "k8s/**"
+      - "etl/**"
+      - "backend/**"
+      - "frontend/**"
+      - "monitoring/**"
+      - "scripts/**"
+      - "tests/**"
+      - "README.md"
       - ".github/workflows/terraform-validate.yml"
   pull_request:
     branches: [main, master]
     paths:
       - "terraform/**"
       - "k8s/**"
+      - "etl/**"
+      - "backend/**"
+      - "frontend/**"
+      - "monitoring/**"
+      - "scripts/**"
+      - "tests/**"
+      - "README.md"
       - ".github/workflows/terraform-validate.yml"
   workflow_dispatch:
 
@@ -88,8 +102,8 @@ jobs:
           # Cambiar a "1" cuando quieras bloquear PRs por hallazgos HIGH/CRITICAL
           exit-code: "0"
 
-  python-ci:
-    name: Python Lint (Ruff) & Tests (Pytest)
+  python-mlops-ci:
+    name: Python, MLOps Registry, Drift & Portfolio Audit
     runs-on: ubuntu-latest
 
     steps:
@@ -103,10 +117,23 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -r backend/requirements.txt pytest httpx ruff
+          pip install -r backend/requirements.txt pytest ruff pyyaml
 
       - name: Ruff lint
-        run: ruff check etl/etl_pipeline.py backend/train.py backend/app/main.py tests/
+        run: |
+          ruff check etl/etl_pipeline.py backend/train.py backend/mlops_registry.py backend/app/main.py frontend/app.py tests/
 
-      - name: Run pytest
-        run: pytest -q
+      - name: Validate Prometheus YAML configs
+        run: |
+          python -c "import yaml; [yaml.safe_load(open(f, encoding='utf-8')) for f in ['monitoring/prometheus.yml', 'monitoring/alerts.yml']]; print('Prometheus YAML: OK')"
+
+      - name: Run pytest suite
+        run: python -m pytest -q tests/
+
+      - name: Verify Model Registry (SHA-256) & PSI Drift CLI
+        run: |
+          python backend/mlops_registry.py status
+          python backend/mlops_registry.py check-drift --csv etl/data/customers_clean.csv
+
+      - name: Run DS/MLOps Portfolio Checklist (0 FAIL gate)
+        run: python scripts/ds_project_check.py
