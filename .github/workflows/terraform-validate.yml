@@ -92,15 +92,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install Trivy
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+
       - name: Run Trivy config scan
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: "config"
-          scan-ref: "."
-          format: "table"
-          severity: "HIGH,CRITICAL"
-          # Cambiar a "1" cuando quieras bloquear PRs por hallazgos HIGH/CRITICAL
-          exit-code: "0"
+        run: |
+          trivy config --severity HIGH,CRITICAL --exit-code 0 .
 
   python-mlops-ci:
     name: Python, MLOps Registry, Drift & Portfolio Audit
