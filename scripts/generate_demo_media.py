@@ -194,6 +194,40 @@ def main() -> None:
                 writer.write(blended)
     writer.release()
 
+    # Transcodificar automáticamente a H.264 (yuv420p + faststart) si imageio-ffmpeg está disponible
+    try:
+        import subprocess
+        import imageio_ffmpeg
+
+        ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+        tmp_h264 = ROOT / "docs" / "demo_h264_tmp.mp4"
+        subprocess.run(
+            [
+                ffmpeg_exe,
+                "-y",
+                "-i",
+                str(OUT_MP4),
+                "-c:v",
+                "libx264",
+                "-preset",
+                "medium",
+                "-crf",
+                "23",
+                "-pix_fmt",
+                "yuv420p",
+                "-movflags",
+                "+faststart",
+                str(tmp_h264),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        tmp_h264.replace(OUT_MP4)
+        print(f"Transcoded {OUT_MP4} to H.264 yuv420p + faststart")
+    except Exception as exc:
+        print(f"Skipped H.264 transcode: {exc}")
+
     # 2. Guardar GIF optimizado (800x450 para carga rápida en GitHub README)
     gif_frames = [s.resize((800, 450), Image.Resampling.LANCZOS).convert("P", palette=Image.Palette.ADAPTIVE, colors=128) for s in slides]
     gif_frames[0].save(
