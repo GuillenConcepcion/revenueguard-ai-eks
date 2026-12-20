@@ -1,0 +1,28 @@
+﻿{
+    "ci_sha":  "726d2dc",
+    "pages_conclusion":  "success",
+    "pages_run_number":  6,
+    "jobs":  [
+                 {
+                     "conclusion":  "success",
+                     "name":  "Kubernetes Manifests (kubeconform)",
+                     "duration_s":  5
+                 },
+                 {
+                     "conclusion":  "success",
+                     "name":  "Security Scan (Trivy IaC)",
+                     "duration_s":  9
+                 },
+                 {
+                     "conclusion":  "success",
+                     "name":  "Python, MLOps Registry, Drift \u0026 Portfolio Audit",
+                     "duration_s":  42
+                 },
+                 {
+                     "conclusion":  "success",
+                     "name":  "Terraform (fmt, validate \u0026 tflint)",
+                     "duration_s":  16
+                 }
+             ],
+    "ci_run_number":  3
+}

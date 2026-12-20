@@ -17,6 +17,7 @@ CSV_PATH = ROOT / "etl" / "data" / "customers_clean.csv"
 METRICS_PATH = ROOT / "backend" / "artifacts" / "model_metrics.json"
 FIG_DIR = ROOT / "reports" / "figures"
 BANNER_PATH = ROOT / "docs" / "banner.jpg"
+CI_IMG_PATH = ROOT / "docs" / "ci-cd-green.png"
 OUT_MP4 = ROOT / "docs" / "demo.mp4"
 OUT_GIF = ROOT / "docs" / "demo.gif"
 
@@ -91,7 +92,7 @@ def make_closing_slide(stats_dict: dict) -> Image.Image:
         ("DATASET REAL", f"{stats_dict['rows']:,} clientes", f"Churn real: {stats_dict['churn_pct']:.2f}%"),
         ("MRR EXPUESTO", f"${stats_dict['lost_mrr']:,.0f}/mes", f"{stats_dict['mtm_fiber_share']:.1f}% en MtM Fiber"),
         ("MODELO PROMOVIDO", stats_dict["model_short"], f"ROC-AUC {stats_dict['roc_auc']:.4f} · ECE {stats_dict['ece']:.4f}"),
-        ("CI/CD & CALIDAD", "49 PASS | 0 FAIL", "Ruff · Pytest · TFLint · Trivy"),
+        ("CI/CD & CALIDAD", "57 PASS | 0 FAIL", "Ruff · Pytest · TFLint · Trivy"),
     ]
     cw, ch, gap = 270, 150, 22
     sx = 70
@@ -170,6 +171,13 @@ def main() -> None:
             "4 cuadrantes operativos para asignar presupuesto sin subsidiar clientes leales",
             FIG_DIR / "06_risk_vs_clv_matrix.png",
             "Fuente: Notebook 01_ · FastAPI /predict & /simulate",
+        ),
+        make_figure_slide(
+            "6 · CI/CD & MLOps (GitHub Actions)",
+            "Pipeline Completo en Verde + GitHub Pages Live",
+            "Terraform · Kubeconform · Trivy IaC · Ruff · Pytest (6 passed) · SHA-256 Registry · PSI Drift",
+            CI_IMG_PATH,
+            "Evidencia real: github.com/GuillenConcepcion/revenueguard-ai-eks/actions",
         ),
         make_closing_slide(stats_dict),
     ]
