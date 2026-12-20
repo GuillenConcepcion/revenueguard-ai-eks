@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_FILES = [
     "README.md",
     "notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb",
+    "notebooks/01_impacto_financiero_clv_y_segmentacion_accionable.ipynb",
     "docs/RECRUITER_AND_DS_STRATEGY.md",
     "docs/EXECUTIVE_ACTION_PLAN.md",
     "docs/ARCHITECTURE_AND_ROADMAP.md",
@@ -20,6 +21,8 @@ REQUIRED_FILES = [
     "reports/figures/02_comparativa_modelos.png",
     "reports/figures/03_feature_importance.png",
     "reports/figures/04_calibration_curve.png",
+    "reports/figures/05_threshold_profit_curve.png",
+    "reports/figures/06_risk_vs_clv_matrix.png",
     "etl/Dockerfile",
     "etl/data/telco_churn_raw.csv",
     "etl/etl_pipeline.py",
