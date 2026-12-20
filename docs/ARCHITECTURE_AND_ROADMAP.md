@@ -8,8 +8,8 @@
 ## 1. Roadmap por Fases
 
 - **Fase 1 — Infraestructura Base & Seguridad (Completada):** VPC en 2 AZs, EKS `1.31` con IRSA, Access Entries y *control plane logs*, RDS PostgreSQL `15` privado/cifrado, SG restringido al *Cluster Primary SG* y CI/CD con `terraform validate`, `tflint v0.53.0`, `kubeconform` y **Trivy IaC**.
-- **Fase 2 — Producto ML End-to-End de 3 Capas (Completada):** ETL idempotente + vista SQL `customer_rfm_features`, entrenamiento `Baseline → RandomForest → XGBoost` sin *leakage* (`ROC-AUC=0.8622`, `PR-AUC=0.6591`, `Brier=0.1215`), API **FastAPI** (`POST /predict`, `GET /metrics`, `GET /customers/summary`, `/health`, `/ready`) y Dashboard **Streamlit** (*API-first*, cero acceso directo a DB).
-- **Fase 3 — Simulación Probabilística & Decisión (Completada):** Endpoint `POST /simulate` con Monte Carlo vectorizado (**Beta-Bernoulli**), `P(ROI > 0) = 100%`, intervalo `P5–P95` (`\$39,323`–`\$101,977`), beneficio neto esperado **`\$71,737`** y curva de optimización del umbral $\tau^* = 0.25$.
+- **Fase 2 — Producto ML End-to-End de 3 Capas (Completada):** ETL idempotente sobre **IBM Telco Customer Churn (Kaggle, `7,043` clientes)** + vista SQL `customer_rfm_features`, entrenamiento con **5-Fold Stratified CV + tuning** (`Baseline → RandomForest → XGBoost`, promovido **`XGBoost (Tuned)`**: `CV PR-AUC=0.6652±0.0198`, `ROC-AUC=0.8449`, `PR-AUC=0.6602`, `Brier=0.1358`, `ECE=0.0193`), API **FastAPI** (`POST /predict` con **SHAP local**, `GET /metrics`, `GET /customers/summary`, `/health`, `/ready`) y Dashboard **Streamlit** (*API-first*, cero acceso directo a DB).
+- **Fase 3 — Simulación Probabilística & Decisión (Completada):** Endpoint `POST /simulate` con Monte Carlo vectorizado (**Beta-Bernoulli**), `P(ROI > 0) = 100%`, intervalo `P5–P95` (`$297,310`–`$612,660`), beneficio neto esperado **`$459,333.37`**, `702.5` salvados y curva de optimización del umbral `τ* = 0.35`.
 - **Fase 4 — Portafolio Ejecutivo & Auditoría (Completada):** Notebook raíz `00_` con descriptiva `1.5×IQR`, boxplots y pruebas de hipótesis, Canvas AST-driven (`docs/architecture.canvas` + `docs/canvas.html`) y checklist `scripts/ds_project_check.py` (**`30 PASS | 0 FAIL`**).
 - **Fase 5 — Producción Enterprise (Siguiente paso):** MLflow Model Registry, monitoreo de *drift* (`PSI >= 0.25`) con *auto-retrain*, `/metrics` Prometheus, TLS con ACM y `NetworkPolicy` interna.
 
@@ -43,7 +43,7 @@ flowchart TB
     subgraph PrivateApp["Capa 2: App / Compute (EKS 1.31 — 10.0.1-2.0/24)"]
         FE["Streamlit Dashboard (:8501)\n4 Tabs · non-root · API-only\nProbe: /_stcore/health"]
         API["FastAPI ML Service (:8000)\nnon-root · /predict · /simulate\n/metrics · /customers/summary\nProbes: /health & /ready"]
-        MODEL["Artefacto Promovido\nchurn_model.joblib\n(LogisticRegression Baseline)"]
+        MODEL["Artefacto Promovido\nchurn_model.joblib\n(XGBoost Tuned + SHAP)"]
         ETL["K8s Job: etl-rfm-load\nPandas -> RFM Load"]
     end
 
@@ -64,7 +64,7 @@ flowchart TB
 ```mermaid
 flowchart LR
     subgraph Understand["1. Understand (BI & EDA)"]
-        A["etl/etl_pipeline.py\n(2,500 clientes)"] --> B["PostgreSQL\ncustomer_rfm_features\n(NTILE(5) RFM)"]
+        A["etl/etl_pipeline.py\n(7,043 clientes Kaggle)"] --> B["PostgreSQL\ncustomer_rfm_features\n(NTILE(5) RFM)"]
         B --> C["Notebook 00_ & Figures\n(Boxplots 1.5xIQR + Tests)"]
     end
 
@@ -78,7 +78,7 @@ flowchart LR
         F --> G["POST /predict\n(What-If Cliente)"]
         F --> H["POST /simulate\n(Monte Carlo 2,000 iters)"]
         B --> H
-        G --> I["Streamlit UI\nAcción + E[USD] Salvado\nτ* = 0.25"]
+        G --> I["Streamlit UI\nAcción + SHAP + E[USD]\nτ* = 0.35"]
         H --> I
     end
 ```
@@ -104,7 +104,7 @@ sequenceDiagram
     U->>FE: Define τ, descuento, aceptación, costo, iters
     FE->>API: POST /simulate (JSON)
     API->>DB: SELECT * FROM customer_rfm_features
-    DB-->>API: 2,500 clientes + scores RFM
+    DB-->>API: 7,043 clientes + scores RFM
     API->>M: Scoring base vs contrafactual
     API->>API: Beta(α,β) + Bernoulli + Curva τ (0.20–0.85)
     API-->>FE: P5/P50/P95, P(ROI>0), E[Salvados], τ*

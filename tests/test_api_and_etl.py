@@ -13,14 +13,14 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from backend.app.main import (
+from backend.app.main import (  # noqa: E402
     METRICS_PATH,
     CustomerFeatures,
     build_feature_row,
     recommend_action,
 )
-from backend.train import compute_ece
-from etl.etl_pipeline import clean_telco_dataset
+from backend.train import compute_ece  # noqa: E402
+from etl.etl_pipeline import clean_telco_dataset  # noqa: E402
 
 
 def test_etl_cleans_blank_total_charges_and_deduplicates():

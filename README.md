@@ -42,7 +42,7 @@ La mayoría de los modelos de *churn* en la industria nunca salen de un notebook
 | :--- | :--- |
 | **1. Understand (BI)** | Vista SQL `customer_rfm_features` + EDA con boxplots (`1.5×IQR`) + pestaña de KPIs y cohortes (`GET /customers/summary`). |
 | **2. Predict (ML)** | Comparativa **Baseline (`LogisticRegression`) → `RandomForest` → `XGBoost`** sin *leakage* + `GET /metrics` (ROC-AUC, PR-AUC, F1, Brier). |
-| **3. Decide (Prescriptiva)** | Simulador *What-If* (`POST /predict`) + **Simulación Monte Carlo (`POST /simulate`)** con incertidumbre Beta/Bernoulli, `P(ROI > 0) = 100%`, Beneficio Neto Esperado **`\$71,737`**, IC 90% (`\$39,323`–`\$101,977`) y umbral óptimo $\tau^* = 0.25$. |
+| **3. Decide (Prescriptiva)** | Simulador *What-If* + **SHAP local** (`POST /predict`) + **Monte Carlo (`POST /simulate`)** con incertidumbre Beta/Bernoulli, `P(ROI > 0) = 100%`, Beneficio Neto Esperado **`$459,333`**, IC 90% (`$297,310`–`$612,660`), **`702.5` salvados** y umbral óptimo **`τ* = 0.35`**. |
 
 ---
 
@@ -54,10 +54,10 @@ flowchart TB
     ALB -->|"/ -> :8501"| FE["Capa 3: Presentación\nStreamlit Dashboard (non-root)\nWhat-If · Monte Carlo · RFM · Gobernanza\nSin acceso directo a DB"]
     FE -->|"REST JSON"| BE["Capa 2: Lógica y ML\nFastAPI (:8000, non-root)\n/predict · /simulate · /metrics\n/customers/summary · /health · /ready"]
     ALB -->|"/predict · /metrics"| BE
-    BE -->|"joblib"| MODEL["churn_model.joblib\n(LogisticRegression Baseline)"]
-    TRAIN["backend/train.py\n(Baseline -> RF -> XGB)"] -->|"Promotion Gate\n(PR-AUC / Brier)"| MODEL
+    BE -->|"joblib"| MODEL["churn_model.joblib\n(XGBoost Tuned · ECE 0.0193)"]
+    TRAIN["backend/train.py\n(5-Fold CV + Tuning + SHAP)"] -->|"Promotion Gate\n(CV PR-AUC / Brier)"| MODEL
     BE -->|"TCP 5432\n(solo Cluster Primary SG)"| RDS["Capa 1: Datos Aislados\nAmazon RDS PostgreSQL 15\nVista SQL: customer_rfm_features"]
-    ETL["ETL Job (Pandas)\netl/etl_pipeline.py"] -->|"2,500 clientes + RFM"| RDS
+    ETL["ETL Job (Pandas)\netl/etl_pipeline.py"] -->|"7,043 clientes Kaggle + RFM"| RDS
     RDS -.-> TRAIN
     CI["GitHub Actions CI/CD\nfmt · validate · tflint\nkubeconform · Trivy IaC"] -.-> ALB
 ```
