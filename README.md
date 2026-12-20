@@ -2,7 +2,7 @@
 
 ### *End-to-End 3-Tier Decision Intelligence Platform · PostgreSQL RFM → FastAPI/ML → Streamlit What-If → Terraform IaC*
 
-> 💼 **Estrategia Reclutadores:** [RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md) · **Plan Gerencial (30-60-90d):** [EXECUTIVE_ACTION_PLAN.md](docs/EXECUTIVE_ACTION_PLAN.md) · **Arquitectura:** [ARCHITECTURE_AND_ROADMAP.md](docs/ARCHITECTURE_AND_ROADMAP.md) · **Canvas AST:** [canvas.html](docs/canvas.html) · **Notebooks:** [`00_`](notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb) · [`01_`](notebooks/01_impacto_financiero_clv_y_segmentacion_accionable.ipynb) · [`02_`](notebooks/02_estrategias_desbalance_y_calibracion_probabilistica.ipynb)
+> 💼 **Estrategia:** [RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md) · **Plan Gerencial (30-60-90d):** [EXECUTIVE_ACTION_PLAN.md](docs/EXECUTIVE_ACTION_PLAN.md) · **Arquitectura:** [ARCHITECTURE_AND_ROADMAP.md](docs/ARCHITECTURE_AND_ROADMAP.md) · **Canvas AST:** [canvas.html](docs/canvas.html) · **Notebooks:** [`00_`](notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb) · [`01_`](notebooks/01_impacto_financiero_clv_y_segmentacion_accionable.ipynb) · [`02_`](notebooks/02_estrategias_desbalance_y_calibracion_probabilistica.ipynb) · [`03_`](notebooks/03_business_analytics_eda_profundo.ipynb)
 
 **RevenueGuard AI** *(Proyecto Odysseus)* entrena, calibra, explica (**SHAP**) y despliega un sistema de retención de clientes sobre el dataset **real de Kaggle `IBM Telco Customer Churn` (7,043 clientes, `11` valores en blanco imputados, `26.54%` churn real)** usando una **arquitectura de 3 capas Cloud-Native**:
 - **Capa 1 (Datos & ETL):** `Python (Pandas)` → **PostgreSQL 15** con vista analítica **RFM** (`customer_rfm_features`).
