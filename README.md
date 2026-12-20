@@ -4,6 +4,11 @@
 
 ### *End-to-End 3-Tier Decision Intelligence Platform · PostgreSQL RFM → FastAPI/ML → Streamlit What-If → Terraform IaC*
 
+[![CI/CD](https://github.com/GuillenConcepcion/revenueguard-ai-eks/actions/workflows/terraform-validate.yml/badge.svg)](https://github.com/GuillenConcepcion/revenueguard-ai-eks/actions)
+[![Live Canvas](https://img.shields.io/badge/GitHub%20Pages-Interactive%20AST%20Canvas-0ea5e9)](https://guillenconcepcion.github.io/revenueguard-ai-eks/canvas.html)
+[![Dataset](https://img.shields.io/badge/Dataset-IBM%20Telco%20Kaggle%20(7%2C043)-10b981)](etl/data/telco_churn_raw.csv)
+[![Audit](https://img.shields.io/badge/DS%2FMLOps%20Audit-57%20PASS%20%7C%200%20FAIL-16a34a)](scripts/ds_project_check.py)
+
 > 💼 **Estrategia:** [RECRUITER_AND_DS_STRATEGY.md](docs/RECRUITER_AND_DS_STRATEGY.md) · **Plan Gerencial (30-60-90d):** [EXECUTIVE_ACTION_PLAN.md](docs/EXECUTIVE_ACTION_PLAN.md) · **Arquitectura:** [ARCHITECTURE_AND_ROADMAP.md](docs/ARCHITECTURE_AND_ROADMAP.md) · **Canvas AST:** [canvas.html](docs/canvas.html) · **Notebooks:** [`00_`](notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb) · [`01_`](notebooks/01_impacto_financiero_clv_y_segmentacion_accionable.ipynb) · [`02_`](notebooks/02_estrategias_desbalance_y_calibracion_probabilistica.ipynb) · [`03_`](notebooks/03_business_analytics_eda_profundo.ipynb)
 
 **RevenueGuard AI** *(Proyecto Odysseus)* entrena, calibra, explica (**SHAP**) y despliega un sistema de retención de clientes sobre el dataset **real de Kaggle `IBM Telco Customer Churn` (7,043 clientes, `11` valores en blanco imputados, `26.54%` churn real)** usando una **arquitectura de 3 capas Cloud-Native**:
@@ -50,6 +55,91 @@ La mayoría de los modelos de *churn* en la industria nunca salen de un notebook
 
 ---
 
+## Stack Tecnológico Completo
+
+```mermaid
+flowchart TB
+    subgraph Data["1. Datos & ETL"]
+        D1["IBM Telco Churn\n(Kaggle · 7,043 filas)"]
+        D2["Python 3.11 + Pandas"]
+        D3["SQLAlchemy 2 + psycopg2"]
+        D4["PostgreSQL 15 / Amazon RDS\n(Vista SQL RFM NTILE)"]
+    end
+
+    subgraph ML["2. ML, Calibración & XAI"]
+        M1["scikit-learn\n(5-Fold CV + Pipelines)"]
+        M2["XGBoost (Tuned)\n(Promovido)"]
+        M3["RandomForest & LogReg\n(Baseline)"]
+        M4["SHAP 0.50\n(Tree / Linear Explainer)"]
+        M5["SciPy / NumPy\n(Monte Carlo Beta-Bernoulli)"]
+    end
+
+    subgraph App["3. API & Presentación"]
+        A1["FastAPI + Uvicorn\n(/predict · /simulate · /ready)"]
+        A2["Pydantic v2"]
+        A3["Streamlit + Plotly\n(API-only · 4 Tabs)"]
+    end
+
+    subgraph Obs["4. MLOps & Observabilidad"]
+        O1["Model Registry\n(SHA-256 + Rollback)"]
+        O2["PSI Drift Detector\n(Alerta >= 0.25)"]
+        O3["Logs JSON +\nX-Request-ID"]
+        O4["Prometheus :9090 +\nGrafana :3001 + Alerts"]
+    end
+
+    subgraph Infra["5. Cloud-Native, IaC & CI/CD"]
+        I1["Terraform >= 1.5\n(VPC · EKS 1.31 · RDS)"]
+        I2["Kubernetes\n(non-root · Probes · Ingress ALB)"]
+        I3["Podman / Docker Compose"]
+        I4["GitHub Actions\n(TFLint · Kubeconform · Trivy)"]
+        I5["Ruff · Pytest · AST Canvas\nFFmpeg H.264 / Pillow"]
+    end
+
+    Data --> ML --> App --> Obs
+    App --> Infra
+    Obs --> Infra
+```
+
+| Capa | Tecnologías Principales |
+| :--- | :--- |
+| **Datos & ETL** | `IBM Telco Customer Churn (Kaggle)`, `Python 3.11`, `Pandas`, `SQLAlchemy 2`, `psycopg2`, `PostgreSQL 15 / Amazon RDS` |
+| **Machine Learning & XAI** | `scikit-learn` (`StratifiedKFold`, `Grid/RandomizedSearchCV`), `XGBoost`, `RandomForest`, `LogisticRegression`, **`SHAP`**, `SciPy`, `NumPy` |
+| **API & Dashboard** | `FastAPI`, `Uvicorn`, `Pydantic v2`, `Streamlit`, `Plotly` (estrictamente *API-first*, cero acceso directo a DB) |
+| **Observabilidad & MLOps** | `Model Registry` (`SHA-256`, rollback), **`PSI Drift` (`>= 0.25`)**, logs **JSON** + `X-Request-ID`, `Prometheus v2.55`, `Grafana 11.3`, `alerts.yml` |
+| **Cloud-Native & CI/CD** | `Terraform` (`VPC`, `EKS 1.31`, `RDS` cifrado), `Kubernetes`, `Podman / Docker Compose`, `GitHub Actions`, `TFLint`, `kubeconform`, **`Trivy IaC`**, `Ruff`, `Pytest`, `AST Canvas`, `FFmpeg H.264` |
+
+---
+
+## Notebooks Ejecutivos (`00_` – `03_`)
+
+| Notebook | Enfoque | Hallazgo Principal Verificado |
+| :--- | :--- | :--- |
+| [`00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb`](notebooks/00_business_case_eda_inferencia_hipotesis_y_simulacion.ipynb) | Business Case, auditoría descriptiva (`1.5×IQR`), boxplots, hipótesis, 5-Fold CV y calibración | **`XGBoost (Tuned)`** promovido (`CV PR-AUC=0.6652±0.0198`, `ROC-AUC=0.8449`, `ECE=0.0193`) |
+| [`01_impacto_financiero_clv_y_segmentacion_accionable.ipynb`](notebooks/01_impacto_financiero_clv_y_segmentacion_accionable.ipynb) | CLV perdido, matriz de costo-beneficio, *threshold tuning* en USD, matriz `Riesgo × CLV` y `PSI` | CLV perdido medio **`$1,161.28`** · tuning económico: **`$76,391` → `$119,845`** (`+$43,454` en holdout) |
+| [`02_estrategias_desbalance_y_calibracion_probabilistica.ipynb`](notebooks/02_estrategias_desbalance_y_calibracion_probabilistica.ipynb) | 5 estrategias de desbalance (`Natural`, `class_weight`, `Undersampling`, `Oversampling`, `SMOTE`) | *Resampling* sube `Recall` pero degrada **`ECE` entre 5× y 8×** (`0.0183` → `0.09–0.14`) |
+| [`03_business_analytics_eda_profundo.ipynb`](notebooks/03_business_analytics_eda_profundo.ipynb) | Heatmaps, correlación `Spearman/Pearson`, boxplots por churn, curva de retención, Pareto y *storytelling* | **`Month-to-month \| Fiber optic`** = **`$100,482/mes`** (**`72.2%`** del MRR perdido) · *bundling* baja churn **`33.4% → 9.0%`** |
+
+---
+
+## Observabilidad, Monitoreo y MLOps Enterprise
+
+- **Trazabilidad & Logs Estructurados:** middleware **`X-Request-ID`** + logs **JSON** por request (`timestamp`, `request_id`, `method`, `path`, `status_code`, `latency_ms`, `model`).
+- **Integridad de Artefactos:** `GET /ready` valida en vivo el **`SHA-256` real** de `churn_model.joblib` contra `model_metrics.json` (devuelve `503` ante alteración).
+- **Métricas Prometheus (`GET /prometheus/metrics`):** `revenueguard_model_ready`, `revenueguard_http_requests_total`, `revenueguard_predictions_total{risk_tier}`, `revenueguard_inference_latency_ms_avg`, **`revenueguard_inference_latency_ms_p95`** y **`revenueguard_data_drift_psi_max`**.
+- **Alertas ([alerts.yml](monitoring/alerts.yml)):** `RevenueGuardApiDown`, `RevenueGuardModelNotReady`, `RevenueGuardHighInferenceP95Latency` (`> 250 ms`) y `RevenueGuardDataDriftDetected` (`PSI >= 0.25`).
+- **Dashboards listos:** `Prometheus` (`:9090`) y **`Grafana`** (`:3001`, *provisioning* automático de [revenueguard.json](monitoring/grafana/dashboards/revenueguard.json)) integrados en [docker-compose.yml](docker-compose.yml).
+
+---
+
+## CI/CD Verificado en Verde (GitHub Actions)
+
+![CI/CD Green Status](docs/ci-cd-green.png)
+
+- **Pipeline:** [.github/workflows/terraform-validate.yml](.github/workflows/terraform-validate.yml) — 4 jobs automatizados (`Terraform`, `Kubernetes kubeconform`, `Trivy IaC`, `Python/MLOps CI: Ruff + Pytest + SHA-256 Registry + PSI Drift + 57 PASS | 0 FAIL`).
+- **GitHub Pages (Canvas Interactivo AST):** https://guillenconcepcion.github.io/revenueguard-ai-eks/canvas.html
+
+---
+
 ## Arquitectura (3 Capas en AWS EKS)
 
 ```mermaid
@@ -85,34 +175,39 @@ flowchart TB
 ## Estructura del Repositorio
 
 ```text
-3-tier-app-eks-terraform/
+revenueguard-ai-eks/
 ├── .github/workflows/
-│   └── terraform-validate.yml    # fmt, validate, tflint, kubeconform, Trivy IaC
+│   └── terraform-validate.yml    # Terraform, Kubeconform, Trivy IaC, Ruff, Pytest & Audit
 ├── etl/
+│   ├── data/                     # telco_churn_raw.csv (Kaggle) + customers_clean.csv
 │   ├── sql/views.sql             # Tabla customers + vista RFM (NTILE quintiles)
-│   ├── etl_pipeline.py           # Ingesta, limpieza y carga idempotente a PostgreSQL
+│   ├── etl_pipeline.py           # Limpieza real (TotalCharges) y carga idempotente
+│   ├── Dockerfile                # Imagen non-root
 │   └── requirements.txt
 ├── backend/
-│   ├── app/main.py               # FastAPI (/predict, /metrics, /customers/summary, /health, /ready)
-│   ├── train.py                  # Baseline -> RandomForest -> XGBoost -> joblib + JSON metrics
-│   ├── artifacts/                # churn_model.joblib + model_metrics.json
+│   ├── app/main.py               # FastAPI (/predict+SHAP, /simulate, /ready SHA-256, /prometheus/metrics)
+│   ├── train.py                  # 5-Fold CV + Tuning + ECE + SHAP
+│   ├── mlops_registry.py         # Model Registry, SHA-256, PSI drift & rollback CLI
+│   ├── artifacts/                # churn_model.joblib, model_metrics.json, registry.json, versions/v1/
 │   ├── Dockerfile                # Imagen non-root
 │   └── requirements.txt
 ├── frontend/
-│   ├── app.py                    # Streamlit (Simulador What-If, Resumen RFM, Gobernanza)
+│   ├── app.py                    # Streamlit (What-If+SHAP, Monte Carlo, RFM, Gobernanza)
 │   ├── Dockerfile                # Imagen non-root
 │   └── requirements.txt
-├── terraform/
-│   ├── versions.tf               # Terraform >= 1.5, backend S3 comentado
-│   ├── variables.tf              # Perfiles dev vs prod
-│   ├── vpc.tf                    # VPC + etiquetas ALB/EKS
-│   ├── eks.tf                    # EKS 1.31 + IRSA + Access Entries + logs
-│   ├── rds.tf                    # RDS PostgreSQL 15 cifrado + SG aislado
-│   └── outputs.tf
+├── monitoring/
+│   ├── prometheus.yml            # Scrape config (:8000/prometheus/metrics)
+│   ├── alerts.yml                # Alertas SLA P95, API down, SHA-256 & PSI >= 0.25
+│   └── grafana/                  # Provisioning + dashboard revenueguard.json
+├── notebooks/                    # 00_ · 01_ · 02_ · 03_ (Business Case, CLV, Desbalance, Deep EDA)
+├── reports/figures/              # 13 figuras ejecutivas exportadas (01–13)
+├── scripts/                      # Generadores de notebooks, canvas AST, media HD y ds_project_check.py
+├── tests/                        # test_api_and_etl.py + test_mlops_phase5.py (6 passed)
+├── terraform/                    # VPC, EKS 1.31, RDS PostgreSQL 15 cifrado (dev/prod)
 ├── k8s/                          # 9 manifiestos endurecidos (non-root, probes HTTP, secrets.example)
-├── docs/
-│   └── RECRUITER_AND_DS_STRATEGY.md
-├── docker-compose.yml            # Stack local completo (db + etl + backend + frontend)
+├── docs/                         # banner.jpg, demo.mp4, demo.gif, ci-cd-green.png, canvas.html & docs MD
+├── pyproject.toml                # Configuración Ruff reproducible
+├── docker-compose.yml            # db + etl + backend + frontend + prometheus + grafana
 └── README.md
 ```
 
